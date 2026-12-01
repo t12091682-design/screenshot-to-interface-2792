@@ -39,4 +39,3 @@ use the editor.
 - Keep the complete reference catalogue and its coverage manifest separate from established price data; preserve existing device IDs and quote values when adding source models.
 - Paginate phone discovery at 24 models and filter/search before pagination so every imported model remains reachable without loading hundreds of image elements at once.
 - Keep mobile navigation in the shared shell and hide its bottom bar during valuation so it never competes with the selling journey's sticky actions.
-- Keep catalogue letter filters in a native disclosure and style product displays through shared semantic CSS tokens so mobile browsing stays compact and consistent.
