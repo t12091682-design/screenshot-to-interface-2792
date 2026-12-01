@@ -1511,3 +1511,45 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+.catalogue-brand-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.alphabet-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 18px;
+}
+.alphabet-filter button {
+  width: 28px;
+  padding: 0;
+  height: 28px;
+  font-size: 10px;
+}
+.alphabet-filter button:first-child {
+  width: 36px;
+}
+.catalogue-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 24px;
+}
+.catalogue-pagination > span {
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+@media (max-width: 640px) {
+  .catalogue-brand-heading h2 {
+    font-size: 18px;
+  }
+  .catalogue-brand-heading button {
+    padding: 0;
+    font-size: 11px;
+  }
+}

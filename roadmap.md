@@ -15,3 +15,10 @@
 - [x] Add individual device images, richer catalogue and brand navigation
 - [x] Improve category selection, condition questions and pickup controls
 - [x] Verify updated mobile/desktop selling journey
+
+## Complete phone catalogue
+- [x] Enumerate every reference brand, series and catalogue page
+- [x] Import all listed phone models with their matching photos
+- [x] Add A–Z browsing and verify catalogue coverage
+
+Reference coverage: 113 pages, 779 listings / 778 unique phone models across 14 brands; duplicate Infinix Note 40X listing consolidated. All photos imported without failures.

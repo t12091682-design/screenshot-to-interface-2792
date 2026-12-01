@@ -26,6 +26,7 @@ import {
 import { useSellSession, downloadReceipt, type Booking } from "./session";
 import { BrandMark } from "./brand-mark";
 import { DeviceImage } from "./device-image";
+import { browseDevices, cataloguePageSize } from "@/data/catalogue";
 export function Valuation({
   category,
   deviceId,
@@ -41,7 +42,9 @@ export function Valuation({
   const [device, setDevice] = useState<Device | undefined>(preset);
   const [storage, setStorage] = useState(preset?.storage[0] ?? "");
   const [filter, setFilter] = useState("");
-  const [sort, setSort] = useState("popular");
+  const [sort, setSort] = useState("name");
+  const [letter, setLetter] = useState("All");
+  const [cataloguePage, setCataloguePage] = useState(1);
   const [brandFilter, setBrandFilter] = useState("");
   const [condition, setCondition] = useState<Condition>({ ...initialCondition });
   const [promo, setPromo] = useState("");
@@ -73,6 +76,13 @@ export function Valuation({
   const price = device ? quote(device, storage, condition, applied) : undefined;
   const eligibleBrands = brands.filter((b) =>
     devices.some((d) => d.category === category && d.brand === b),
+  );
+  const matches = browseDevices(devices, category, brand, filter, sort, letter);
+  const pageCount = Math.max(1, Math.ceil(matches.length / cataloguePageSize));
+  const activePage = Math.min(cataloguePage, pageCount);
+  const visibleModels = matches.slice(
+    (activePage - 1) * cataloguePageSize,
+    activePage * cataloguePageSize,
   );
   const setList = (key: "issues" | "accessories", item: string) =>
     setCondition((old) => ({
@@ -140,6 +150,17 @@ export function Valuation({
               <p className="text-muted-foreground text-xs mb-5">
                 Choose a brand to find your model and get an instant quote.
               </p>
+              <Button
+                variant="outline"
+                className="mb-5"
+                onClick={() => {
+                  setBrand("All brands");
+                  setStep(1);
+                  setCataloguePage(1);
+                }}
+              >
+                Browse all phone models A–Z <ArrowRight />
+              </Button>
               <input
                 aria-label="Search brands"
                 placeholder="Search your brand..."
@@ -148,7 +169,8 @@ export function Valuation({
                 className="mb-6"
               />
               <div className="brand-options">
-                {eligibleBrands
+                {[...eligibleBrands]
+                  .sort((a, b) => a.localeCompare(b))
                   .filter((b) => b.toLowerCase().includes(brandFilter.toLowerCase()))
                   .map((b) => (
                     <Button
@@ -162,7 +184,11 @@ export function Valuation({
                       }}
                     >
                       <BrandMark brand={b} />
-                      <span className="brand-option-label">{b}</span>
+                      <span className="brand-option-label">
+                        {b} ·{" "}
+                        {devices.filter((d) => d.category === category && d.brand === b).length}{" "}
+                        models
+                      </span>
                     </Button>
                   ))}
               </div>
@@ -170,29 +196,57 @@ export function Valuation({
           )}
           {step === 1 && (
             <>
-              <h2>Select your {brand} device</h2>
+              <div className="catalogue-brand-heading">
+                <h2>Select your {brand === "All brands" ? "phone" : brand} device</h2>
+                <Button
+                  variant="link"
+                  onClick={() => {
+                    setStep(0);
+                    setFilter("");
+                    setLetter("All");
+                    setCataloguePage(1);
+                  }}
+                >
+                  Change brand
+                </Button>
+              </div>
+              <select
+                aria-label="Browse phone brand"
+                value={brand}
+                onChange={(e) => {
+                  setBrand(e.target.value);
+                  setFilter("");
+                  setLetter("All");
+                  setCataloguePage(1);
+                }}
+                className="mb-3"
+              >
+                <option>All brands</option>
+                {eligibleBrands
+                  .slice()
+                  .sort((a, b) => a.localeCompare(b))
+                  .map((b) => (
+                    <option key={b}>{b}</option>
+                  ))}
+              </select>
               <input
                 aria-label="Filter device models"
                 value={filter}
-                onChange={(e) => setFilter(e.target.value)}
+                onChange={(e) => {
+                  setFilter(e.target.value);
+                  setCataloguePage(1);
+                }}
                 placeholder="Search model name..."
               />
               <div className="catalogue-toolbar">
-                <span>
-                  {
-                    devices.filter(
-                      (d) =>
-                        d.category === category &&
-                        d.brand === brand &&
-                        d.name.toLowerCase().includes(filter.toLowerCase()),
-                    ).length
-                  }{" "}
-                  models available
-                </span>
+                <span>{matches.length} models available</span>
                 <select
                   aria-label="Sort device models"
                   value={sort}
-                  onChange={(e) => setSort(e.target.value)}
+                  onChange={(e) => {
+                    setSort(e.target.value);
+                    setCataloguePage(1);
+                  }}
                 >
                   <option value="popular">Recommended</option>
                   <option value="high">Price: high to low</option>
@@ -200,51 +254,71 @@ export function Valuation({
                   <option value="name">Name: A to Z</option>
                 </select>
               </div>
-              <div className="model-options">
-                {devices
-                  .filter(
-                    (d) =>
-                      d.category === category &&
-                      d.brand === brand &&
-                      d.name.toLowerCase().includes(filter.toLowerCase()),
-                  )
-                  .sort((a, b) =>
-                    sort === "high"
-                      ? b.price - a.price
-                      : sort === "low"
-                        ? a.price - b.price
-                        : sort === "name"
-                          ? a.name.localeCompare(b.name)
-                          : 0,
-                  )
-                  .map((d) => (
-                    <Button
-                      key={d.id}
-                      aria-label={`Select ${d.name}`}
-                      variant="outline"
-                      className={`model-option ${device?.id === d.id ? "choice-selected" : ""}`}
-                      onClick={() => {
-                        setDevice(d);
-                        setStorage(d.storage[0] ?? "");
-                      }}
-                    >
-                      <DeviceImage device={d} />
-                      <strong>{d.name}</strong>
-                      <span className="text-xs text-primary tabular-nums">
-                        Up to {money(d.price)}
-                      </span>
-                    </Button>
-                  ))}
+              <div className="alphabet-filter" aria-label="Filter models A to Z">
+                {["All", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((l) => (
+                  <Button
+                    key={l}
+                    variant="ghost"
+                    size="sm"
+                    className={letter === l ? "choice-selected" : ""}
+                    onClick={() => {
+                      setLetter(l);
+                      setCataloguePage(1);
+                    }}
+                  >
+                    {l}
+                  </Button>
+                ))}
               </div>
-              {!devices.some(
-                (d) =>
-                  d.category === category &&
-                  d.brand === brand &&
-                  d.name.toLowerCase().includes(filter.toLowerCase()),
-              ) && (
+              <div className="model-options">
+                {visibleModels.map((d) => (
+                  <Button
+                    key={d.id}
+                    aria-label={`Select ${d.name}`}
+                    variant="outline"
+                    className={`model-option ${device?.id === d.id ? "choice-selected" : ""}`}
+                    onClick={() => {
+                      setDevice(d);
+                      setStorage(d.storage[0] ?? "");
+                    }}
+                  >
+                    <DeviceImage device={d} />
+                    <strong>{d.name}</strong>
+                    <span className="text-xs text-primary tabular-nums">
+                      Up to {money(d.price)}
+                    </span>
+                  </Button>
+                ))}
+              </div>
+              {matches.length === 0 && (
                 <p className="py-7 text-muted-foreground">
-                  No models match your search. Try another model name.
+                  No models match your search. Try another name or letter.
                 </p>
+              )}
+              {pageCount > 1 && (
+                <div className="catalogue-pagination">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={activePage === 1}
+                    onClick={() => setCataloguePage(activePage - 1)}
+                  >
+                    <ArrowLeft />
+                    Previous
+                  </Button>
+                  <span>
+                    Page {activePage} of {pageCount}
+                  </span>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={activePage === pageCount}
+                    onClick={() => setCataloguePage(activePage + 1)}
+                  >
+                    Next
+                    <ArrowRight />
+                  </Button>
+                </div>
               )}
               {device && (
                 <div className="field-group">

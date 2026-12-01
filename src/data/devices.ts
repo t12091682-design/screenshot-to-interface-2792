@@ -1,4 +1,5 @@
 import { expandedDevices } from "./expanded-devices";
+import { referenceDevices } from "./reference-devices";
 export type Category = "phone" | "laptop" | "tablet" | "watch";
 export const categories: { id: Category; name: string; label: string }[] = [
   { id: "phone", name: "Phones", label: "Sell Phone" },
@@ -77,10 +78,16 @@ const primaryDevices: Device[] = [
         ? ["256 GB", "512 GB", "1 TB"]
         : ["128 GB", "256 GB", "512 GB"],
 }));
-export const devices: Device[] = [
+const establishedDevices: Device[] = [
   ...primaryDevices,
   ...expandedDevices
     .filter((d) => !primaryDevices.some((p) => p.id === d.id))
+    .map((d) => ({ ...d, storage: [...d.storage] })),
+];
+export const devices: Device[] = [
+  ...establishedDevices,
+  ...referenceDevices
+    .filter((d) => !establishedDevices.some((p) => p.id === d.id))
     .map((d) => ({ ...d, storage: [...d.storage] })),
 ];
 export const money = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
