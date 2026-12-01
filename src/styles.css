@@ -32,18 +32,31 @@
 }
 :root {
   --background: oklch(1 0 0);
-  --foreground: oklch(0.21 0.034 265);
+  --foreground: oklch(0.232 0.004 286);
   --card: oklch(1 0 0);
-  --primary: oklch(0.508 0.118 165.6);
+  --primary: oklch(0.546 0.198 256);
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.982 0.002 248);
-  --muted-foreground: oklch(0.446 0.026 257);
-  --accent: oklch(0.979 0.021 166);
-  --border: oklch(0.928 0.006 264);
+  --secondary: oklch(0.97 0.003 286);
+  --muted-foreground: oklch(0.535 0.008 286);
+  --accent: oklch(0.965 0.015 256);
+  --border: oklch(0.87 0.003 286);
   --destructive: oklch(0.58 0.22 27);
   --star: oklch(0.77 0.15 80);
   --radius: 6px;
-  --shadow-search: 0 4px 18px oklch(0.2 0.02 260 / 0.045);
+  --shadow-search: 0 4px 18px oklch(0.232 0.004 286 / 0.045);
+}
+.dark {
+  --background: oklch(0.18 0.003 286);
+  --foreground: oklch(0.97 0.003 286);
+  --card: oklch(0.232 0.004 286);
+  --primary: oklch(0.7 0.16 250);
+  --primary-foreground: oklch(0.18 0.003 286);
+  --secondary: oklch(0.25 0.004 286);
+  --muted-foreground: oklch(0.73 0.008 286);
+  --accent: oklch(0.28 0.035 256);
+  --border: oklch(0.37 0.004 286);
+  --destructive: oklch(0.72 0.17 27);
+  --shadow-search: 0 4px 18px oklch(0.1 0 0 / 0.2);
 }
 @layer base {
   * {
@@ -97,8 +110,8 @@
   margin-inline: auto;
 }
 .top-strip {
-  background: var(--primary);
-  color: var(--primary-foreground);
+  background: var(--secondary);
+  color: var(--foreground);
   text-align: center;
   padding: 9px 15px;
   font-size: 11px;
