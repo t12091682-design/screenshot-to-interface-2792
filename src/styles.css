@@ -42,6 +42,23 @@
   --border: oklch(0.87 0.003 286);
   --destructive: oklch(0.58 0.22 27);
   --star: oklch(0.77 0.15 80);
+  --brand-samsung: oklch(0.3 0.168 266);
+  --brand-oneplus: oklch(0.59 0.237 27);
+  --brand-google-blue: oklch(0.63 0.18 260);
+  --brand-google-red: oklch(0.6 0.2 29);
+  --brand-google-yellow: oklch(0.8 0.166 85);
+  --brand-google-green: oklch(0.59 0.147 151);
+  --brand-xiaomi: oklch(0.69 0.205 43);
+  --brand-vivo: oklch(0.51 0.245 267);
+  --brand-oppo: oklch(0.48 0.122 156);
+  --brand-realme: oklch(0.88 0.183 97);
+  --brand-iqoo: oklch(0.83 0.17 85);
+  --brand-poco: oklch(0.88 0.177 96);
+  --brand-motorola: oklch(0.3 0.12 254);
+  --brand-tecno: oklch(0.52 0.22 263);
+  --brand-infinix: oklch(0.59 0.17 137);
+  --brand-logo-ink: oklch(0.2 0 0);
+  --brand-logo-paper: oklch(1 0 0);
   --radius: 6px;
   --shadow-search: 0 4px 18px oklch(0.232 0.004 286 / 0.045);
 }
@@ -1006,6 +1023,7 @@
   height: 32px;
 }
 .brand-samsung {
+  color: var(--brand-samsung);
   font-size: 14px;
   font-weight: 800;
 }
@@ -1018,6 +1036,30 @@
   font-family: monospace;
   font-size: 19px;
 }
+.brand-oneplus { color: var(--brand-oneplus); }
+.brand-google { color: var(--muted-foreground); }
+.brand-vivo { color: var(--brand-vivo); }
+.brand-oppo { color: var(--brand-oppo); }
+.brand-xiaomi { color: var(--brand-xiaomi); }
+.brand-motorola { color: var(--brand-motorola); }
+.brand-tecno { color: var(--brand-tecno); }
+.brand-infinix { color: var(--brand-infinix); }
+.brand-realme,
+.brand-iqoo,
+.brand-poco {
+  color: var(--brand-logo-ink);
+  padding: 4px 8px;
+  border-radius: 3px;
+}
+.brand-realme { background: var(--brand-realme); }
+.brand-iqoo { background: var(--brand-iqoo); }
+.brand-poco { background: var(--brand-poco); }
+.google-blue { fill: var(--brand-google-blue); }
+.google-red { fill: var(--brand-google-red); }
+.google-yellow { fill: var(--brand-google-yellow); }
+.google-green { fill: var(--brand-google-green); }
+.dark .brand-samsung,
+.dark .brand-motorola { background: var(--brand-logo-paper); padding: 4px 8px; border-radius: 3px; }
 .oneplus-symbol {
   border: 1px solid currentColor;
   padding: 2px;
@@ -1027,8 +1069,8 @@
   font-size: 28px;
 }
 .mi-symbol {
-  background: var(--foreground);
-  color: var(--background);
+  background: var(--brand-xiaomi);
+  color: var(--brand-logo-paper);
   border-radius: 5px;
   width: 30px;
   height: 29px;
