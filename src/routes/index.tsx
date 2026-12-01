@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Home } from "@/components/sellmyphone/home";
-import hero from "@/assets/products.png.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -17,8 +16,6 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: hero.url },
-      { name: "twitter:image", content: hero.url },
     ],
   }),
   component: Home,

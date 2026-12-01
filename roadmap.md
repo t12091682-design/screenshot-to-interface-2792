@@ -26,3 +26,9 @@ Reference coverage: 113 pages, 779 listings / 778 unique phone models across 14 
 ## Mobile version
 - [x] Adapt phone navigation, homepage and catalogue controls for touch
 - [x] Verify phone-sized discovery, quote, demo pickup and account read-back
+
+## Homepage polish
+- [x] Add scroll-aware glass navigation and search visibility
+- [x] Add staggered hero motion, floating illustrative cards and interactive search
+- [x] Merge trust signals and upgrade category cards with scroll reveals
+- [x] Verify mobile/desktop interactions and reduced-motion behavior

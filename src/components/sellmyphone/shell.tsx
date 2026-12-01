@@ -11,7 +11,8 @@ import {
   Home as HomeIcon,
   X,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { categories, cities, devices } from "@/data/devices";
 import { DeviceSearch } from "./search";
@@ -34,6 +35,31 @@ export function Header() {
   const [city, setCity] = useState("Delhi");
   const [cityOpen, setCityOpen] = useState(false);
   const { pathname } = useLocation();
+  const [scrolled, setScrolled] = useState(false);
+  const [heroPassed, setHeroPassed] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+  const showSearch = pathname !== "/" || heroPassed;
+  useEffect(() => {
+    const updateScroll = () => setScrolled(window.scrollY > 12);
+    updateScroll();
+    window.addEventListener("scroll", updateScroll, { passive: true });
+    const heroElement = document.getElementById("home-hero");
+    let observer: IntersectionObserver | undefined;
+    if (pathname === "/" && heroElement) {
+      const headerHeight = headerRef.current?.offsetHeight ?? 0;
+      observer = new IntersectionObserver(([entry]) => {
+        if (entry) setHeroPassed(!entry.isIntersecting && entry.boundingClientRect.bottom <= headerHeight);
+      }, { rootMargin: `-${headerHeight}px 0px 0px 0px`, threshold: 0 });
+      observer.observe(heroElement);
+    } else {
+      setHeroPassed(false);
+    }
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("scroll", updateScroll);
+    };
+  }, [pathname]);
   return (
     <>
       <div className="top-strip">
@@ -42,12 +68,12 @@ export function Header() {
           Get your free quote <ArrowUpRight size={11} />
         </span>
       </div>
-      <header className="main-header">
+      <header ref={headerRef} className={`main-header premium-header ${scrolled ? "header-scrolled" : ""}`}>
         <div className="container-smp header-main">
           <Wordmark />
-          <div className="header-search">
+          <motion.div className={`header-search ${showSearch ? "header-search-visible" : ""}`} initial={false} animate={{ opacity: showSearch ? 1 : 0, y: showSearch || reduced ? 0 : -6 }} transition={{ duration: reduced ? 0 : 0.3 }} inert={!showSearch} aria-hidden={!showSearch}>
             <DeviceSearch />
-          </div>
+          </motion.div>
           <Button variant="ghost" className="header-city" onClick={() => setCityOpen(true)}>
             <MapPin size={15} />
             {city}

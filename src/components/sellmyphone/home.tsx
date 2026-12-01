@@ -5,7 +5,6 @@ import {
   Zap,
   Truck,
   BadgeCheck,
-  Wallet,
   Leaf,
   IndianRupee,
   LockKeyhole,
@@ -14,8 +13,8 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { brands, categories, cities, serviceable } from "@/data/devices";
-import { DeviceSearch } from "./search";
+import { brands, cities, serviceable } from "@/data/devices";
+import { HomeHero } from "./home-hero";
 import {
   CategoryShortcuts,
   PopularDevices,
@@ -23,13 +22,6 @@ import {
   OfferBand,
   ServicePromises,
 } from "./discovery";
-import hero from "@/assets/products.png.asset.json";
-import mobileHero from "@/assets/products-mobile.png.asset.json";
-import phone from "@/assets/phone.png.asset.json";
-import laptop from "@/assets/laptop.png.asset.json";
-import tablet from "@/assets/tablet.png.asset.json";
-import watch from "@/assets/watch.png.asset.json";
-const pictures = { phone, laptop, tablet, watch };
 export const steps = [
   {
     title: "Get your best price",
@@ -128,86 +120,8 @@ export function PincodeChecker() {
 export function Home() {
   return (
     <>
-      <section className="hero-smp">
-        <picture>
-          <source media="(max-width: 640px)" srcSet={mobileHero.url} />
-          <img
-            src={hero.url}
-            alt="Titanium iPhone, Samsung Galaxy, silver laptop and smartwatch"
-            className="hero-photo"
-          />
-        </picture>
-        <div className="container-smp hero-content">
-          <div className="hero-copy">
-            <span className="eyebrow">
-              <Zap size={12} />
-              SELL SMART. UPGRADE BETTER.
-            </span>
-            <h1>
-              Sell your old phone.
-              <br />
-              <span>Get the value it deserves.</span>
-            </h1>
-            <p className="hero-subtitle">
-              An instant quote. A free doorstep pickup. Money in your account. Selling your old tech
-              should be this simple.
-            </p>
-            <DeviceSearch hero />
-            <div className="trending">
-              <span className="muted">Popular:</span>
-              {[
-                ["iphone15pro", "iPhone 15 Pro", "phone"],
-                ["s24ultra", "S24 Ultra", "phone"],
-                ["oneplus12", "OnePlus 12", "phone"],
-                ["macbookm2", "MacBook Air M2", "laptop"],
-              ].map(
-                ([id, label, category]) =>
-                  id &&
-                  category && (
-                    <Link
-                      key={id}
-                      to="/sell/$category"
-                      params={{ category }}
-                      search={{ device: id }}
-                    >
-                      {label}
-                    </Link>
-                  ),
-              )}
-            </div>
-            <div className="hero-guarantees">
-              <span>
-                <Wallet />
-                Instant UPI / Cash
-              </span>
-              <span>
-                <Truck />
-                Free 2-hour pickup
-              </span>
-              <span>
-                <ShieldCheck />
-                100% data wipe
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HomeHero />
       <ServicePromises />
-      <div className="container-smp trust-row">
-        <div>
-          <span className="stars">★★★★★</span>
-          <strong>4.8/5</strong>
-          <span className="muted">from 12,000+ sellers*</span>
-        </div>
-        <div>
-          <BadgeCheck size={17} className="text-primary" />
-          Instant UPI / Bank Transfer
-        </div>
-        <div>
-          <ShieldCheck size={17} className="text-primary" />
-          Zero hidden deductions
-        </div>
-      </div>
       <CategoryShortcuts />
       <BrandDiscovery />
       <PopularDevices />

@@ -1,45 +1,47 @@
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
-  Smartphone,
-  Laptop,
-  Tablet,
-  Watch,
   Truck,
   ShieldCheck,
   Zap,
+  Star,
 } from "lucide-react";
+import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { devices, categories, money } from "@/data/devices";
 import { DeviceImage } from "./device-image";
 import { BrandMark } from "./brand-mark";
-const icons = { phone: Smartphone, laptop: Laptop, tablet: Tablet, watch: Watch };
+import { useHomeMotion } from "./home-motion";
+import phone from "@/assets/phone.png.asset.json";
+import laptop from "@/assets/laptop.png.asset.json";
+import tablet from "@/assets/tablet.png.asset.json";
+import watch from "@/assets/watch.png.asset.json";
+const pictures = { phone, laptop, tablet, watch };
 export function CategoryShortcuts() {
+  const { reduced, reveal, stagger } = useHomeMotion();
   return (
-    <section className="container-smp category-shortcuts">
+    <section className="container-smp category-shortcuts premium-categories">
       <div className="category-shortcut-heading">
         <h2>Sell your old device</h2>
         <p>Pick a category. Get your price.</p>
       </div>
-      <div className="shortcut-grid">
+      <motion.div className="shortcut-grid" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.15 }} variants={stagger}>
         {categories.map((c) => {
-          const Icon = icons[c.id];
           return (
+            <motion.div key={c.id} variants={reveal} whileHover={{ y: reduced ? 0 : -6 }} whileTap={{ scale: reduced ? 1 : 0.985 }}>
+            <Button asChild variant="ghost" className="shortcut-item">
             <Link
-              key={c.id}
               to="/sell/$category"
               params={{ category: c.id }}
-              className="shortcut-item"
             >
-              <span className="shortcut-icon">
-                <Icon />
-              </span>
-              <span>{c.label}</span>
-              <ArrowRight size={14} />
+              <img src={pictures[c.id].url} alt="" className="shortcut-photo" loading="lazy" />
+              <span className="shortcut-card-bottom"><span>{c.label}</span><ArrowRight size={16} /></span>
             </Link>
+            </Button>
+            </motion.div>
           );
         })}
-      </div>
+      </motion.div>
     </section>
   );
 }
@@ -139,25 +141,22 @@ export function OfferBand() {
   );
 }
 export function ServicePromises() {
+  const { reveal, stagger } = useHomeMotion();
   return (
-    <div className="container-smp service-promises">
-      {[
-        [Truck, "Free doorstep pickup", "At home or at work"],
-        [Zap, "Instant payment", "UPI, bank transfer or cash"],
-        [ShieldCheck, "Safe data removal", "Your privacy comes first"],
-      ].map(
-        ([Icon, title, text]) =>
-          Icon &&
-          typeof Icon !== "string" && (
-            <div key={String(title)}>
-              <Icon />
-              <span>
-                <strong>{String(title)}</strong>
-                <small>{String(text)}</small>
-              </span>
-            </div>
-          ),
-      )}
-    </div>
+    <section className="premium-trust-band" aria-label="Seller benefits">
+      <motion.div className="container-smp premium-trust" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={stagger}>
+        {[
+          { Icon: Truck, title: "Free doorstep pickup", text: "At home or at work" },
+          { Icon: Zap, title: "Instant payment", text: "UPI, bank transfer or cash" },
+          { Icon: ShieldCheck, title: "Safe data removal", text: "Your privacy comes first" },
+          { Icon: Star, title: "4.8/5 seller rating*", text: "From 12,000+ sellers*" },
+        ].map(({ Icon, title, text }) => (
+          <motion.div className="premium-trust-item" key={title} variants={reveal}>
+            <span className="trust-icon-badge"><Icon /></span>
+            <div><strong>{title}</strong><small>{text}</small></div>
+          </motion.div>
+        ))}
+      </motion.div>
+    </section>
   );
 }
