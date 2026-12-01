@@ -139,19 +139,27 @@ export function Home() {
         </picture>
         <div className="container-smp hero-content">
           <div className="hero-copy">
-            <span className="eyebrow">
-              <Zap size={12} />
-              SELL SMART. UPGRADE BETTER.
-            </span>
+            <span className="hero-overline">SellMyPhone</span>
             <h1>
               Sell your old phone.
               <br />
-              <span>Get the value it deserves.</span>
+              <span>Make room for what’s next.</span>
             </h1>
             <p className="hero-subtitle">
-              An instant quote. A free doorstep pickup. Money in your account. Selling your old tech
-              should be this simple.
+              A good price for your old tech. Free pickup at your door.
             </p>
+            <div className="hero-actions">
+              <Button asChild size="lg">
+                <Link to="/sell/$category" params={{ category: "phone" }}>
+                  Find my price <ArrowRight />
+                </Link>
+              </Button>
+              <Button asChild variant="link" size="lg">
+                <Link to="/how-it-works">
+                  How it works <ArrowRight />
+                </Link>
+              </Button>
+            </div>
             <DeviceSearch hero />
             <div className="trending">
               <span className="muted">Popular:</span>

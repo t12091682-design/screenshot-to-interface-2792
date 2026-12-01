@@ -1,19 +1,19 @@
 import { Link } from "@tanstack/react-router";
-import {
-  ArrowRight,
-  Smartphone,
-  Laptop,
-  Tablet,
-  Watch,
-  Truck,
-  ShieldCheck,
-  Zap,
-} from "lucide-react";
+import { ArrowRight, Truck, ShieldCheck, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { devices, categories, money } from "@/data/devices";
 import { DeviceImage } from "./device-image";
 import { BrandMark } from "./brand-mark";
-const icons = { phone: Smartphone, laptop: Laptop, tablet: Tablet, watch: Watch };
+import phonePicture from "@/assets/phone.png.asset.json";
+import laptopPicture from "@/assets/laptop.png.asset.json";
+import tabletPicture from "@/assets/tablet.png.asset.json";
+import watchPicture from "@/assets/watch.png.asset.json";
+const categoryPictures = {
+  phone: phonePicture,
+  laptop: laptopPicture,
+  tablet: tabletPicture,
+  watch: watchPicture,
+};
 export function CategoryShortcuts() {
   return (
     <section className="container-smp category-shortcuts">
@@ -23,7 +23,6 @@ export function CategoryShortcuts() {
       </div>
       <div className="shortcut-grid">
         {categories.map((c) => {
-          const Icon = icons[c.id];
           return (
             <Link
               key={c.id}
@@ -32,7 +31,7 @@ export function CategoryShortcuts() {
               className="shortcut-item"
             >
               <span className="shortcut-icon">
-                <Icon />
+                <img src={categoryPictures[c.id].url} alt="" loading="lazy" />
               </span>
               <span>{c.label}</span>
               <ArrowRight size={14} />

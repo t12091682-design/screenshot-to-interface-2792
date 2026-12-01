@@ -8,6 +8,8 @@ import {
   Truck,
   Download,
   Smartphone,
+  SlidersHorizontal,
+  Check,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -40,7 +42,9 @@ export function Valuation({
   const [step, setStep] = useState(preset ? 1 : brandName ? 1 : 0);
   useEffect(() => {
     if (window.matchMedia("(max-width: 640px)").matches) {
-      document.getElementById("valuation-start")?.scrollIntoView({ block: "start", behavior: "instant" });
+      document
+        .getElementById("valuation-start")
+        ?.scrollIntoView({ block: "start", behavior: "instant" });
     }
   }, [step]);
   const [brand, setBrand] = useState(preset?.brand ?? brandName ?? "");
@@ -129,13 +133,19 @@ export function Valuation({
   }
   return (
     <div className="container-smp">
-      <div className="valuation-layout">
+      <div className={`valuation-layout valuation-step-${step}`}>
         <div className="valuation-main" id="valuation-start">
           <Link to="/" className="inline-flex items-center gap-2 text-xs text-muted-foreground">
             <ArrowLeft size={14} />
             Back to home
           </Link>
-          <h1 className="mt-5">Sell your old {category}.</h1>
+          <h1 className="mt-5">
+            {step === 1
+              ? brand === "All brands"
+                ? "Phones."
+                : `${brand}.`
+              : `Sell your old ${category}.`}
+          </h1>
           <div className="flow-progress" aria-label={`Step ${step + 1} of 6`}>
             {[0, 1, 2, 3, 4, 5].map((s) => (
               <span key={s} className={step >= s ? "active" : ""} />
@@ -202,7 +212,7 @@ export function Valuation({
           {step === 1 && (
             <>
               <div className="catalogue-brand-heading">
-                <h2>Select your {brand === "All brands" ? "phone" : brand} device</h2>
+                <h2>Which {category} is yours?</h2>
                 <Button
                   variant="link"
                   onClick={() => {
@@ -215,34 +225,36 @@ export function Valuation({
                   Change brand
                 </Button>
               </div>
-              <select
-                aria-label="Browse phone brand"
-                value={brand}
-                onChange={(e) => {
-                  setBrand(e.target.value);
-                  setFilter("");
-                  setLetter("All");
-                  setCataloguePage(1);
-                }}
-                className="mb-3"
-              >
-                <option>All brands</option>
-                {eligibleBrands
-                  .slice()
-                  .sort((a, b) => a.localeCompare(b))
-                  .map((b) => (
-                    <option key={b}>{b}</option>
-                  ))}
-              </select>
-              <input
-                aria-label="Filter device models"
-                value={filter}
-                onChange={(e) => {
-                  setFilter(e.target.value);
-                  setCataloguePage(1);
-                }}
-                placeholder="Search model name..."
-              />
+              <div className="catalogue-search-controls">
+                <select
+                  aria-label="Browse phone brand"
+                  value={brand}
+                  onChange={(e) => {
+                    setBrand(e.target.value);
+                    setFilter("");
+                    setLetter("All");
+                    setCataloguePage(1);
+                  }}
+                  className="mb-3"
+                >
+                  <option>All brands</option>
+                  {eligibleBrands
+                    .slice()
+                    .sort((a, b) => a.localeCompare(b))
+                    .map((b) => (
+                      <option key={b}>{b}</option>
+                    ))}
+                </select>
+                <input
+                  aria-label="Filter device models"
+                  value={filter}
+                  onChange={(e) => {
+                    setFilter(e.target.value);
+                    setCataloguePage(1);
+                  }}
+                  placeholder="Search model name..."
+                />
+              </div>
               <div className="catalogue-toolbar">
                 <span>{matches.length} models available</span>
                 <select
@@ -259,27 +271,34 @@ export function Valuation({
                   <option value="name">Name: A to Z</option>
                 </select>
               </div>
-              <div className="alphabet-filter" aria-label="Filter models A to Z">
-                {["All", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((l) => (
-                  <Button
-                    key={l}
-                    variant="ghost"
-                    size="sm"
-                    className={letter === l ? "choice-selected" : ""}
-                    onClick={() => {
-                      setLetter(l);
-                      setCataloguePage(1);
-                    }}
-                  >
-                    {l}
-                  </Button>
-                ))}
-              </div>
+              <details className="catalogue-letter-panel">
+                <summary>
+                  <SlidersHorizontal size={15} /> Browse A–Z{" "}
+                  <span>{letter === "All" ? "All models" : letter}</span>
+                </summary>
+                <div className="alphabet-filter" aria-label="Filter models A to Z">
+                  {["All", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((l) => (
+                    <Button
+                      key={l}
+                      variant="ghost"
+                      size="sm"
+                      className={letter === l ? "choice-selected" : ""}
+                      onClick={() => {
+                        setLetter(l);
+                        setCataloguePage(1);
+                      }}
+                    >
+                      {l}
+                    </Button>
+                  ))}
+                </div>
+              </details>
               <div className="model-options">
                 {visibleModels.map((d) => (
                   <Button
                     key={d.id}
                     aria-label={`Select ${d.name}`}
+                    aria-pressed={device?.id === d.id}
                     variant="outline"
                     className={`model-option ${device?.id === d.id ? "choice-selected" : ""}`}
                     onClick={() => {
@@ -287,11 +306,18 @@ export function Valuation({
                       setStorage(d.storage[0] ?? "");
                       if (window.matchMedia("(max-width: 640px)").matches) {
                         requestAnimationFrame(() =>
-                          document.getElementById("storage-variants")?.scrollIntoView({ block: "center", behavior: "instant" }),
+                          document
+                            .getElementById("storage-variants")
+                            ?.scrollIntoView({ block: "center", behavior: "instant" }),
                         );
                       }
                     }}
                   >
+                    {device?.id === d.id && (
+                      <span className="model-selected-mark">
+                        <Check size={14} />
+                      </span>
+                    )}
                     <DeviceImage device={d} />
                     <strong>{d.name}</strong>
                     <span className="text-xs text-primary tabular-nums">

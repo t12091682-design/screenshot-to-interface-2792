@@ -26,3 +26,7 @@ Reference coverage: 113 pages, 779 listings / 778 unique phone models across 14 
 ## Mobile version
 - [x] Adapt phone navigation, homepage and catalogue controls for touch
 - [x] Verify phone-sized discovery, quote, demo pickup and account read-back
+
+## Apple-inspired mobile refinement
+- [x] Refine navigation, product-led home and catalogue presentation
+- [x] Verify mobile layouts and selling journey without changing quote rules
