@@ -30,6 +30,11 @@ describe("Device pricing", () => {
       expect(serviceable(pin)).toBe(true);
     for (const pin of ["400001", "11000", "11000x"]) expect(serviceable(pin)).toBe(false);
   });
+  it("preserves existing values when expanding the reference catalogue", () => {
+    expect(devices.find((d) => d.id === "iphone15pro")?.price).toBe(52000);
+    expect(devices.find((d) => d.id === "iphone11")?.name).toBe("iPhone 11");
+    expect(new Set(devices.map((d) => d.id)).size).toBe(devices.length);
+  });
   it("offers two-hour pickup windows", () => {
     expect(timeSlots).toEqual(["10 AM – 12 PM", "12 PM – 2 PM", "2 PM – 4 PM", "4 PM – 6 PM"]);
   });

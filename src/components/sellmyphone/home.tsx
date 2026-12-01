@@ -16,6 +16,13 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { brands, categories, cities, serviceable } from "@/data/devices";
 import { DeviceSearch } from "./search";
+import {
+  CategoryShortcuts,
+  PopularDevices,
+  BrandDiscovery,
+  OfferBand,
+  ServicePromises,
+} from "./discovery";
 import hero from "@/assets/products.png.asset.json";
 import mobileHero from "@/assets/products-mobile.png.asset.json";
 import phone from "@/assets/phone.png.asset.json";
@@ -132,18 +139,16 @@ export function Home() {
           <div className="hero-copy">
             <span className="eyebrow">
               <Zap size={12} />
-              YOUR OLD TECH. YOUR NEXT PAYDAY.
+              SELL SMART. UPGRADE BETTER.
             </span>
             <h1>
-              Sell your old phone
+              Sell your old phone.
               <br />
-              in 60 seconds.
-              <br />
-              <span>Get paid at your doorstep.</span>
+              <span>Get the value it deserves.</span>
             </h1>
             <p className="hero-subtitle">
-              Your phone has more to give. Get the best price for your old devices, with free pickup
-              and payment on the spot.
+              An instant quote. A free doorstep pickup. Money in your account. Selling your old tech
+              should be this simple.
             </p>
             <DeviceSearch hero />
             <div className="trending">
@@ -185,6 +190,7 @@ export function Home() {
           </div>
         </div>
       </section>
+      <ServicePromises />
       <div className="container-smp trust-row">
         <div>
           <span className="stars">★★★★★</span>
@@ -200,34 +206,10 @@ export function Home() {
           Zero hidden deductions
         </div>
       </div>
-      <section className="section-smp container-smp">
-        <div className="section-head">
-          <div>
-            <h2>What are you selling today?</h2>
-            <p>From your pocket to your desk. We take care of it all.</p>
-          </div>
-          <span className="hidden sm:flex items-center gap-1 text-xs text-primary">
-            Find your device <ArrowRight size={14} />
-          </span>
-        </div>
-        <div className="category-grid">
-          {categories.map((c) => (
-            <Link
-              to="/sell/$category"
-              params={{ category: c.id }}
-              key={c.id}
-              className="category-card"
-            >
-              <div>
-                <h3>{c.label}</h3>
-                <p>Get the best price</p>
-                <ArrowRight size={16} className="mt-3" />
-              </div>
-              <img className="category-device" src={pictures[c.id].url} alt={c.name} />
-            </Link>
-          ))}
-        </div>
-      </section>
+      <CategoryShortcuts />
+      <BrandDiscovery />
+      <PopularDevices />
+      <OfferBand />
       <section className="soft-band section-smp">
         <div className="container-smp">
           <div className="section-head">
@@ -261,7 +243,7 @@ export function Home() {
         <div className="section-head">
           <div>
             <div className="section-kicker">A better way to sell</div>
-            <h2>Good price. Great peace of mind.</h2>
+            <h2>Why sell with SellMyPhone?</h2>
             <p>Everything you need. Nothing you don’t.</p>
           </div>
         </div>
@@ -336,7 +318,7 @@ export function Home() {
         <div className="section-head">
           <div>
             <div className="section-kicker">Right around the corner</div>
-            <h2>Coming to a doorstep near you.</h2>
+            <h2>Free pickup across Delhi NCR.</h2>
             <p>Now picking up across Delhi NCR and Aligarh.</p>
           </div>
           <MapPinIcon />
@@ -366,7 +348,7 @@ export function Home() {
           <div className="section-head">
             <div>
               <div className="section-kicker">From phones to happy stories</div>
-              <h2>A little trust goes a long way.</h2>
+              <h2>What our sellers say</h2>
             </div>
             <span className="text-xs text-muted-foreground">Illustrative seller stories</span>
           </div>
@@ -422,7 +404,7 @@ export function Home() {
       <section className="section-smp container-smp">
         <div className="section-head">
           <div>
-            <h2>Good questions. Straight answers.</h2>
+            <h2>Frequently asked questions</h2>
             <p>Everything you might want to know before you sell.</p>
           </div>
         </div>

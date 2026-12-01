@@ -34,3 +34,5 @@ use the editor.
 - Use the shared SellSession provider for explicitly simulated accounts and bookings; no real authentication, payments or pickup dispatch is implied.
 - Keep the shared header/footer in the root route and the valuation journey in a category-specific route so all device entry points use the same calculator.
 - Legal and information content uses the `/info/$page` route with page-specific metadata; draft policies remain clearly labeled until business approval.
+- Store reference-imported model photography in CDN asset pointers and map it by device ID; never hotlink external product photos or substitute another phone model's image.
+- Keep additional reference-catalogue models separate from the primary device values and merge without overriding existing estimates, so expanding discovery preserves established pricing.

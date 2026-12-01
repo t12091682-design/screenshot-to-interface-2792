@@ -114,7 +114,7 @@
   display: flex;
   align-items: center;
   gap: 30px;
-  height: 80px;
+  height: 72px;
 }
 .wordmark {
   font-family: var(--font-display);
@@ -142,10 +142,11 @@
   align-items: center;
   justify-content: space-between;
   height: 48px;
-  font-size: 12px;
+  font-size: 13px;
 }
 .nav-links {
   display: flex;
+  align-items: center;
   gap: 30px;
 }
 .nav-links a {
@@ -200,20 +201,20 @@
   background: var(--secondary);
   position: relative;
   overflow: hidden;
-  min-height: 490px;
+  min-height: 390px;
 }
 .hero-photo {
   position: absolute;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
+  object-fit: contain;
+  object-position: right center;
   inset: 0;
 }
 .hero-content {
   position: relative;
-  padding-top: 49px;
-  padding-bottom: 46px;
+  padding-top: 35px;
+  padding-bottom: 35px;
 }
 .hero-copy {
   max-width: 600px;
@@ -231,7 +232,7 @@
   font-weight: 600;
 }
 .hero-smp h1 {
-  font-size: 44px;
+  font-size: 40px;
   line-height: 1.22;
   font-weight: 750;
   margin: 18px 0 15px;
@@ -615,7 +616,7 @@
   padding: 24px;
   height: fit-content;
   position: sticky;
-  top: 160px;
+  top: 140px;
 }
 .flow-progress {
   display: flex;
@@ -633,23 +634,31 @@
 }
 .brand-options {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
 }
 .brand-options button {
-  min-height: 66px;
+  min-height: 122px;
   font-family: var(--font-display);
+  flex-direction: column;
+  gap: 17px;
+  box-shadow: none;
 }
 .model-options {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
   margin-top: 20px;
 }
 .model-option {
-  min-height: 82px;
+  min-height: 246px;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  padding: 18px 10px;
+  gap: 12px;
+  box-shadow: none;
+  white-space: normal;
+  text-align: center;
 }
 .flow-actions {
   display: flex;
@@ -776,11 +785,11 @@
     align-items: center;
   }
   .hero-smp {
-    min-height: 630px;
+    min-height: 540px;
   }
   .hero-content {
     padding-top: 30px;
-    padding-bottom: 210px;
+    padding-bottom: 190px;
   }
   .hero-copy {
     max-width: none;
@@ -794,7 +803,7 @@
   }
   .hero-photo {
     opacity: 1;
-    height: 215px;
+    height: 190px;
     top: auto;
     object-fit: contain;
     object-position: center;
@@ -938,7 +947,7 @@
     grid-template-columns: repeat(2, 1fr);
   }
   .model-options {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .flow-actions {
     position: sticky;
@@ -965,5 +974,540 @@
   * {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+/* Device-led commerce discovery */
+.brand-mark {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 750;
+  color: var(--foreground);
+}
+.brand-mark svg {
+  width: 29px;
+  height: 32px;
+}
+.brand-samsung {
+  font-size: 14px;
+  font-weight: 800;
+}
+.brand-vivo,
+.brand-oppo {
+  font-size: 25px;
+  font-weight: 600;
+}
+.brand-nothing {
+  font-family: monospace;
+  font-size: 19px;
+}
+.oneplus-symbol {
+  border: 1px solid currentColor;
+  padding: 2px;
+  font-size: 15px;
+}
+.google-symbol {
+  font-size: 28px;
+}
+.mi-symbol {
+  background: var(--foreground);
+  color: var(--background);
+  border-radius: 5px;
+  width: 30px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+.brand-option-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 450;
+  color: var(--muted-foreground);
+}
+.device-photo {
+  display: block;
+  width: 110px;
+  height: 135px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  flex-shrink: 0;
+}
+.device-photo-missing {
+  display: grid;
+  place-items: center;
+  color: var(--muted-foreground);
+}
+.device-photo-missing svg {
+  width: 62px;
+  height: 90px;
+}
+.summary-device-image {
+  width: 65px;
+  height: 75px;
+  display: grid;
+  place-items: center;
+  background: var(--secondary);
+  border-radius: 6px;
+}
+.summary-device-image .device-photo {
+  width: 50px;
+  height: 65px;
+}
+.catalogue-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 22px;
+  gap: 12px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+.catalogue-toolbar select {
+  width: 160px;
+  font-size: 11px;
+  padding: 9px;
+}
+.category-shortcuts {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  padding-block: 28px;
+  border-bottom: 1px solid var(--border);
+}
+.category-shortcut-heading {
+  flex-shrink: 0;
+}
+.category-shortcut-heading h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
+.category-shortcut-heading p {
+  font-size: 11px;
+  color: var(--muted-foreground);
+  margin-top: 5px;
+}
+.shortcut-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  flex: 1;
+}
+.shortcut-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 12px;
+}
+.shortcut-icon {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  background: var(--accent);
+  color: var(--primary);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.shortcut-icon svg {
+  width: 23px;
+}
+.shortcut-item > svg {
+  color: var(--primary);
+}
+.brand-discovery-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 16px;
+}
+.brand-discovery-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding: 21px 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.2s;
+  min-height: 100px;
+}
+.brand-discovery-item:hover {
+  border-color: var(--primary);
+}
+.brand-discovery-item > span:last-child {
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+.brand-discovery-item .brand-mark {
+  min-height: 33px;
+  font-size: 16px;
+}
+.brand-discovery-item .brand-samsung {
+  font-size: 11px;
+}
+.brand-discovery-item .brand-vivo,
+.brand-discovery-item .brand-oppo {
+  font-size: 23px;
+}
+.popular-section {
+  padding-top: 10px;
+}
+.popular-device-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+.popular-device {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 17px;
+  transition: border-color 0.2s;
+}
+.popular-device:hover {
+  border-color: var(--primary);
+}
+.popular-device .device-photo {
+  margin: 0 auto 16px;
+  width: 100%;
+  height: 135px;
+}
+.device-brand-name {
+  font-size: 10px;
+  color: var(--muted-foreground);
+}
+.popular-device h3 {
+  font-size: 13px;
+  font-weight: 650;
+  margin: 5px 0 15px;
+  min-height: 34px;
+}
+.device-value-label {
+  font-size: 10px;
+  color: var(--muted-foreground);
+}
+.popular-device > strong {
+  font-size: 21px;
+  color: var(--foreground);
+  margin-top: 3px;
+}
+.device-sell-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--primary);
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin-top: 17px;
+}
+.offer-band {
+  background: var(--accent);
+  border-block: 1px solid var(--border);
+}
+.offer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 28px;
+  gap: 25px;
+}
+.offer-inner h2 {
+  font-size: 25px;
+  font-weight: 700;
+}
+.offer-inner p {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  margin-top: 6px;
+}
+.service-promises {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding-block: 23px;
+  border-bottom: 1px solid var(--border);
+}
+.service-promises > div {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.service-promises svg {
+  width: 27px;
+  color: var(--primary);
+}
+.service-promises strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+}
+.service-promises small {
+  display: block;
+  font-size: 10px;
+  color: var(--muted-foreground);
+  margin-top: 5px;
+}
+.pickup-checklist {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--accent);
+  padding: 16px;
+  margin-top: 20px;
+  border-radius: 6px;
+  color: var(--primary);
+}
+.pickup-checklist svg {
+  flex-shrink: 0;
+}
+.pickup-checklist strong {
+  font-size: 12px;
+}
+.pickup-checklist p {
+  font-size: 11px;
+  color: var(--muted-foreground);
+  margin-top: 5px;
+}
+@media (max-width: 1100px) {
+  .header-main {
+    gap: 18px;
+  }
+  .header-city {
+    max-width: 100px;
+  }
+  .nav-row > span {
+    display: none;
+  }
+  .brand-discovery-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .popular-device-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .category-shortcuts {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+  .brand-options {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .model-options {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .hero-smp h1 {
+    font-size: 30px;
+  }
+  .hero-copy {
+    position: relative;
+    z-index: 1;
+  }
+  .brand-discovery-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .brand-discovery-item {
+    padding: 13px 4px;
+    gap: 8px;
+    min-height: 84px;
+  }
+  .brand-discovery-item .brand-mark {
+    font-size: 11px;
+    gap: 2px;
+  }
+  .brand-discovery-item .brand-samsung {
+    font-size: 8px;
+  }
+  .brand-discovery-item .brand-nothing {
+    font-size: 10px;
+  }
+  .brand-discovery-item .brand-mark svg {
+    width: 23px;
+  }
+  .brand-discovery-item .oneplus-symbol {
+    font-size: 10px;
+  }
+  .brand-discovery-item .mi-symbol {
+    width: 21px;
+    height: 21px;
+    font-size: 14px;
+  }
+  .popular-device-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .popular-device {
+    padding: 17px 13px;
+  }
+  .popular-device .device-photo {
+    height: 125px;
+  }
+  .popular-device > strong {
+    font-size: 20px;
+  }
+  .shortcut-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .shortcut-item {
+    flex-direction: column;
+    font-size: 10px;
+    gap: 9px;
+  }
+  .shortcut-item > svg {
+    display: none;
+  }
+  .shortcut-icon {
+    width: 55px;
+    height: 55px;
+  }
+  .category-shortcut-heading h2 {
+    font-size: 20px;
+  }
+  .category-shortcuts {
+    padding-block: 22px;
+  }
+  .offer-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .offer-inner h2 {
+    font-size: 23px;
+  }
+  .service-promises {
+    gap: 10px;
+    padding-block: 17px;
+    align-items: flex-start;
+  }
+  .service-promises > div {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+    flex: 1;
+  }
+  .service-promises strong {
+    font-size: 10px;
+  }
+  .service-promises small {
+    font-size: 9px;
+  }
+  .service-promises svg {
+    width: 23px;
+  }
+  .trust-row {
+    display: none;
+  }
+  .brand-options {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .model-option {
+    min-height: 230px;
+    font-size: 12px;
+  }
+  .model-option .device-photo {
+    width: 90px;
+    height: 120px;
+  }
+  .valuation-summary {
+    grid-row: auto;
+  }
+  .valuation-layout {
+    display: flex;
+    flex-direction: column;
+  }
+  .valuation-summary {
+    order: -1;
+  }
+}
+
+.nav-category {
+  position: relative;
+}
+.nav-category > a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 48px;
+}
+.nav-mega {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 400px;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 25px;
+  padding: 24px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 0 0 8px 8px;
+  box-shadow: var(--shadow-search);
+}
+.nav-category:hover .nav-mega,
+.nav-category:focus-within .nav-mega {
+  display: grid;
+}
+.nav-mega h3 {
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.nav-mega a {
+  display: block;
+  font-size: 11px;
+  color: var(--muted-foreground);
+  padding: 7px 0;
+}
+.city-dialog {
+  width: calc(100% - 32px);
+  border-radius: 8px;
+}
+.account-button {
+  box-shadow: none;
+}
+@media (max-width: 1100px) {
+  .header-search {
+    max-width: 300px;
+  }
+  .header-call {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .account-button {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+  }
+  .account-button span {
+    display: none;
+  }
+  .header-city {
+    padding: 4px;
+    font-size: 10px;
+  }
+  .header-city svg {
+    width: 12px;
+  }
+  .header-main {
+    gap: 5px;
+  }
+  .wordmark {
+    font-size: 20px;
+  }
+  .city-dialog .grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

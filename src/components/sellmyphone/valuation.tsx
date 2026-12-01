@@ -24,6 +24,8 @@ import {
   type Device,
 } from "@/data/devices";
 import { useSellSession, downloadReceipt, type Booking } from "./session";
+import { BrandMark } from "./brand-mark";
+import { DeviceImage } from "./device-image";
 export function Valuation({
   category,
   deviceId,
@@ -39,6 +41,8 @@ export function Valuation({
   const [device, setDevice] = useState<Device | undefined>(preset);
   const [storage, setStorage] = useState(preset?.storage[0] ?? "");
   const [filter, setFilter] = useState("");
+  const [sort, setSort] = useState("popular");
+  const [brandFilter, setBrandFilter] = useState("");
   const [condition, setCondition] = useState<Condition>({ ...initialCondition });
   const [promo, setPromo] = useState("");
   const [applied, setApplied] = useState("");
@@ -116,10 +120,7 @@ export function Valuation({
             <ArrowLeft size={14} />
             Back to home
           </Link>
-          <h1 className="mt-5">
-            A better price for your{" "}
-            {categories.find((c) => c.id === category)?.name.toLowerCase() ?? "device"}.
-          </h1>
+          <h1 className="mt-5">Sell your old {category}.</h1>
           <div className="flow-progress" aria-label={`Step ${step + 1} of 6`}>
             {[0, 1, 2, 3, 4, 5].map((s) => (
               <span key={s} className={step >= s ? "active" : ""} />
@@ -137,23 +138,33 @@ export function Valuation({
             <>
               <h2>Select your brand</h2>
               <p className="text-muted-foreground text-xs mb-5">
-                Find your device’s brand to get started.
+                Choose a brand to find your model and get an instant quote.
               </p>
+              <input
+                aria-label="Search brands"
+                placeholder="Search your brand..."
+                value={brandFilter}
+                onChange={(e) => setBrandFilter(e.target.value)}
+                className="mb-6"
+              />
               <div className="brand-options">
-                {eligibleBrands.map((b) => (
-                  <Button
-                    variant="outline"
-                    key={b}
-                    onClick={() => {
-                      setBrand(b);
-                      setDevice(undefined);
-                      setStep(1);
-                    }}
-                  >
-                    {b}
-                    <ArrowRight />
-                  </Button>
-                ))}
+                {eligibleBrands
+                  .filter((b) => b.toLowerCase().includes(brandFilter.toLowerCase()))
+                  .map((b) => (
+                    <Button
+                      variant="outline"
+                      key={b}
+                      aria-label={b}
+                      onClick={() => {
+                        setBrand(b);
+                        setDevice(undefined);
+                        setStep(1);
+                      }}
+                    >
+                      <BrandMark brand={b} />
+                      <span className="brand-option-label">{b}</span>
+                    </Button>
+                  ))}
               </div>
             </>
           )}
@@ -166,6 +177,29 @@ export function Valuation({
                 onChange={(e) => setFilter(e.target.value)}
                 placeholder="Search model name..."
               />
+              <div className="catalogue-toolbar">
+                <span>
+                  {
+                    devices.filter(
+                      (d) =>
+                        d.category === category &&
+                        d.brand === brand &&
+                        d.name.toLowerCase().includes(filter.toLowerCase()),
+                    ).length
+                  }{" "}
+                  models available
+                </span>
+                <select
+                  aria-label="Sort device models"
+                  value={sort}
+                  onChange={(e) => setSort(e.target.value)}
+                >
+                  <option value="popular">Recommended</option>
+                  <option value="high">Price: high to low</option>
+                  <option value="low">Price: low to high</option>
+                  <option value="name">Name: A to Z</option>
+                </select>
+              </div>
               <div className="model-options">
                 {devices
                   .filter(
@@ -174,9 +208,19 @@ export function Valuation({
                       d.brand === brand &&
                       d.name.toLowerCase().includes(filter.toLowerCase()),
                   )
+                  .sort((a, b) =>
+                    sort === "high"
+                      ? b.price - a.price
+                      : sort === "low"
+                        ? a.price - b.price
+                        : sort === "name"
+                          ? a.name.localeCompare(b.name)
+                          : 0,
+                  )
                   .map((d) => (
                     <Button
                       key={d.id}
+                      aria-label={`Select ${d.name}`}
                       variant="outline"
                       className={`model-option ${device?.id === d.id ? "choice-selected" : ""}`}
                       onClick={() => {
@@ -184,6 +228,7 @@ export function Valuation({
                         setStorage(d.storage[0] ?? "");
                       }}
                     >
+                      <DeviceImage device={d} />
                       <strong>{d.name}</strong>
                       <span className="text-xs text-primary tabular-nums">
                         Up to {money(d.price)}
@@ -191,6 +236,16 @@ export function Valuation({
                     </Button>
                   ))}
               </div>
+              {!devices.some(
+                (d) =>
+                  d.category === category &&
+                  d.brand === brand &&
+                  d.name.toLowerCase().includes(filter.toLowerCase()),
+              ) && (
+                <p className="py-7 text-muted-foreground">
+                  No models match your search. Try another model name.
+                </p>
+              )}
               {device && (
                 <div className="field-group">
                   <label className="form-label">Choose your storage / variant</label>
@@ -501,6 +556,16 @@ export function Valuation({
                     </select>
                   </Field>
                 </div>
+                <div className="pickup-checklist">
+                  <ShieldCheck size={18} />
+                  <div>
+                    <strong>Before your pickup</strong>
+                    <p>
+                      Back up your files, remove your SIM, and sign out of iCloud or Google. Keep
+                      your device charged for inspection.
+                    </p>
+                  </div>
+                </div>
                 <p className="text-[11px] text-muted-foreground mt-5">
                   Payment details are collected only after the final inspection. Never share your
                   UPI PIN or banking OTP.
@@ -586,8 +651,12 @@ export function Valuation({
         </div>
         <aside className="valuation-summary">
           <div className="flex items-center gap-3">
-            <div className="bg-accent p-3 rounded-md">
-              <Smartphone className="text-primary" size={25} />
+            <div className="summary-device-image">
+              {device ? (
+                <DeviceImage device={device} />
+              ) : (
+                <Smartphone className="text-primary" size={25} />
+              )}
             </div>
             <div>
               <p className="font-semibold">{device?.name ?? "Your next payday"}</p>
@@ -603,6 +672,18 @@ export function Valuation({
                 {money(price.total)}
               </strong>
             </div>
+          )}
+          {device && step < 3 && (
+            <Button
+              variant="link"
+              size="sm"
+              onClick={() => {
+                setStep(1);
+                setError("");
+              }}
+            >
+              Change device
+            </Button>
           )}
           <div className="summary-details">
             <div className="border-t mt-5 pt-5 space-y-4 text-xs text-muted-foreground">

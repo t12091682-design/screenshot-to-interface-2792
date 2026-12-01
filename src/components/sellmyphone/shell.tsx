@@ -11,8 +11,11 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { categories, cities } from "@/data/devices";
+import { categories, cities, devices } from "@/data/devices";
 import { DeviceSearch } from "./search";
+import { PincodeChecker } from "./home";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { BrandMark } from "./brand-mark";
 export function Wordmark() {
   return (
     <Link to="/" className="wordmark">
@@ -26,6 +29,8 @@ export function Wordmark() {
 }
 export function Header() {
   const [menu, setMenu] = useState(false);
+  const [city, setCity] = useState("Delhi");
+  const [cityOpen, setCityOpen] = useState(false);
   return (
     <>
       <div className="top-strip">
@@ -40,25 +45,45 @@ export function Header() {
           <div className="header-search">
             <DeviceSearch />
           </div>
-          <div className="header-city flex items-center gap-1">
-            <MapPin size={15} className="text-primary" />
-            <select aria-label="Select city" defaultValue="Delhi">
-              <option>Delhi</option>
-              {cities.slice(1).map((c) => (
-                <option key={c}>{c}</option>
-              ))}
-              <option>Check Pincode</option>
-            </select>
-          </div>
+          <Button variant="ghost" className="header-city" onClick={() => setCityOpen(true)}>
+            <MapPin size={15} />
+            {city}
+            <ChevronDown size={13} />
+          </Button>
+          <Dialog open={cityOpen} onOpenChange={setCityOpen}>
+            <DialogContent className="city-dialog">
+              <DialogTitle>Where should we pick up?</DialogTitle>
+              <DialogDescription>
+                Select your city or check your pincode for free doorstep pickup.
+              </DialogDescription>
+              <div className="grid grid-cols-3 gap-3 my-4">
+                {cities.map((c) => (
+                  <Button
+                    variant="outline"
+                    key={c}
+                    className={city === c ? "choice-selected" : ""}
+                    onClick={() => {
+                      setCity(c);
+                      setCityOpen(false);
+                    }}
+                  >
+                    {c}
+                  </Button>
+                ))}
+              </div>
+              <PincodeChecker />
+            </DialogContent>
+          </Dialog>
           <Button variant="outline" asChild className="header-call">
             <a href="tel:+917011915651">
               <Phone />
               Quick Call
             </a>
           </Button>
-          <Button asChild variant="ghost" size="icon" aria-label="My account">
+          <Button asChild variant="outline" className="account-button" aria-label="My account">
             <Link to="/account">
               <UserRound />
+              <span>Sign In</span>
             </Link>
           </Button>
           <div className="mobile-nav">
@@ -75,9 +100,50 @@ export function Header() {
         <div className="container-smp nav-row">
           <nav className="nav-links">
             {categories.map((c) => (
-              <Link key={c.id} to="/sell/$category" params={{ category: c.id }}>
-                {c.label}
-              </Link>
+              <div className="nav-category" key={c.id}>
+                <Link to="/sell/$category" params={{ category: c.id }}>
+                  {c.label}
+                  <ChevronDown size={11} />
+                </Link>
+                <div className="nav-mega">
+                  <div>
+                    <h3>Top brands</h3>
+                    {Array.from(
+                      new Set(devices.filter((d) => d.category === c.id).map((d) => d.brand)),
+                    )
+                      .slice(0, 8)
+                      .map((b) => (
+                        <Link
+                          key={b}
+                          to="/sell/$category"
+                          params={{ category: c.id }}
+                          search={{ brand: b }}
+                        >
+                          {b}
+                        </Link>
+                      ))}
+                  </div>
+                  <div>
+                    <h3>Popular devices</h3>
+                    {devices
+                      .filter((d) => d.category === c.id)
+                      .slice(0, 5)
+                      .map((d) => (
+                        <Link
+                          key={d.id}
+                          to="/sell/$category"
+                          params={{ category: c.id }}
+                          search={{ device: d.id }}
+                        >
+                          {d.name}
+                        </Link>
+                      ))}
+                    <Link to="/sell/$category" params={{ category: c.id }} className="text-primary">
+                      View all {c.name.toLowerCase()} →
+                    </Link>
+                  </div>
+                </div>
+              </div>
             ))}
             <Link to="/how-it-works">How It Works</Link>
             <Link to="/info/$page" params={{ page: "about-us" }}>

@@ -1,3 +1,4 @@
+import { expandedDevices } from "./expanded-devices";
 export type Category = "phone" | "laptop" | "tablet" | "watch";
 export const categories: { id: Category; name: string; label: string }[] = [
   { id: "phone", name: "Phones", label: "Sell Phone" },
@@ -30,7 +31,7 @@ export interface Device {
   price: number;
   storage: string[];
 }
-export const devices: Device[] = [
+const primaryDevices: Device[] = [
   ["iphone15pro", "iPhone 15 Pro", "Apple", "phone", 52000],
   ["iphone15", "iPhone 15", "Apple", "phone", 36500],
   ["iphone14pro", "iPhone 14 Pro", "Apple", "phone", 42500],
@@ -76,6 +77,12 @@ export const devices: Device[] = [
         ? ["256 GB", "512 GB", "1 TB"]
         : ["128 GB", "256 GB", "512 GB"],
 }));
+export const devices: Device[] = [
+  ...primaryDevices,
+  ...expandedDevices
+    .filter((d) => !primaryDevices.some((p) => p.id === d.id))
+    .map((d) => ({ ...d, storage: [...d.storage] })),
+];
 export const money = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
 export interface Condition {
   on: boolean;
