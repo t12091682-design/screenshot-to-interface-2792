@@ -10,33 +10,80 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AccountRouteImport } from './routes/account'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
+import { Route as InfoPageRouteImport } from './routes/info/$page'
+import { Route as SellCategoryRouteImport } from './routes/sell/$category'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InfoPageRoute = InfoPageRouteImport.update({
+  id: '/info/$page',
+  path: '/info/$page',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SellCategoryRoute = SellCategoryRouteImport.update({
+  id: '/sell/$category',
+  path: '/sell/$category',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/info/$page': typeof InfoPageRoute
+  '/sell/$category': typeof SellCategoryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/info/$page': typeof InfoPageRoute
+  '/sell/$category': typeof SellCategoryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/info/$page': typeof InfoPageRoute
+  '/sell/$category': typeof SellCategoryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/account' | '/how-it-works' | '/info/$page' | '/sell/$category'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/account' | '/how-it-works' | '/info/$page' | '/sell/$category'
+  id:
+    | '__root__'
+    | '/'
+    | '/account'
+    | '/how-it-works'
+    | '/info/$page'
+    | '/sell/$category'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccountRoute: typeof AccountRoute
+  HowItWorksRoute: typeof HowItWorksRoute
+  InfoPageRoute: typeof InfoPageRoute
+  SellCategoryRoute: typeof SellCategoryRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +95,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/info/$page': {
+      id: '/info/$page'
+      path: '/info/$page'
+      fullPath: '/info/$page'
+      preLoaderRoute: typeof InfoPageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sell/$category': {
+      id: '/sell/$category'
+      path: '/sell/$category'
+      fullPath: '/sell/$category'
+      preLoaderRoute: typeof SellCategoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccountRoute: AccountRoute,
+  HowItWorksRoute: HowItWorksRoute,
+  InfoPageRoute: InfoPageRoute,
+  SellCategoryRoute: SellCategoryRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

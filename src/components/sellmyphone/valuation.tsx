@@ -1,0 +1,641 @@
+import { useState } from "react";
+import { Link } from "@tanstack/react-router";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ShieldCheck,
+  CheckCircle2,
+  Truck,
+  Download,
+  Smartphone,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  brands,
+  categories,
+  devices,
+  initialCondition,
+  issueDeductions,
+  money,
+  quote,
+  serviceable,
+  timeSlots,
+  type Condition,
+  type Device,
+} from "@/data/devices";
+import { useSellSession, downloadReceipt, type Booking } from "./session";
+export function Valuation({
+  category,
+  deviceId,
+  brandName,
+}: {
+  category: string;
+  deviceId?: string | undefined;
+  brandName?: string | undefined;
+}) {
+  const preset = devices.find((d) => d.id === deviceId && d.category === category);
+  const [step, setStep] = useState(preset ? 1 : brandName ? 1 : 0);
+  const [brand, setBrand] = useState(preset?.brand ?? brandName ?? "");
+  const [device, setDevice] = useState<Device | undefined>(preset);
+  const [storage, setStorage] = useState(preset?.storage[0] ?? "");
+  const [filter, setFilter] = useState("");
+  const [condition, setCondition] = useState<Condition>({ ...initialCondition });
+  const [promo, setPromo] = useState("");
+  const [applied, setApplied] = useState("");
+  const [promoError, setPromoError] = useState("");
+  const [sent, setSent] = useState(false);
+  const [otp, setOtp] = useState("");
+  const [verified, setVerified] = useState(false);
+  const [error, setError] = useState("");
+  const [booking, setBooking] = useState<Booking>();
+  const { addBooking } = useSellSession();
+  const [form, setForm] = useState({
+    name: "",
+    mobile: "",
+    address: "",
+    pincode: "",
+    date: "",
+    slot: timeSlots[0] ?? "",
+    payment: "Instant UPI",
+    paymentDetail: "",
+  });
+  const update = (key: keyof typeof form, value: string) => {
+    setForm((old) => ({ ...old, [key]: value }));
+    if (key === "mobile") {
+      setVerified(false);
+      setSent(false);
+    }
+  };
+  const price = device ? quote(device, storage, condition, applied) : undefined;
+  const eligibleBrands = brands.filter((b) =>
+    devices.some((d) => d.category === category && d.brand === b),
+  );
+  const setList = (key: "issues" | "accessories", item: string) =>
+    setCondition((old) => ({
+      ...old,
+      [key]: old[key].includes(item) ? old[key].filter((s) => s !== item) : [...old[key], item],
+    }));
+  function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!device || !price) return;
+    if (!verified) {
+      setError("Verify your mobile number before booking.");
+      return;
+    }
+    if (!serviceable(form.pincode)) {
+      setError("Please enter a supported Delhi NCR or Aligarh pincode.");
+      return;
+    }
+    const today = new Date().toLocaleDateString("en-CA");
+    if (form.date < today) {
+      setError("Choose today or a future pickup date.");
+      return;
+    }
+    const result: Booking = {
+      id: `SMP-${new Date().getFullYear()}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
+      device: `${device.name} · ${storage}`,
+      total: price.total,
+      name: form.name,
+      mobile: form.mobile,
+      address: form.address,
+      pincode: form.pincode,
+      date: form.date,
+      slot: form.slot,
+      payment: form.payment,
+    };
+    addBooking(result);
+    setBooking(result);
+    setStep(5);
+    setError("");
+  }
+  return (
+    <div className="container-smp">
+      <div className="valuation-layout">
+        <div className="valuation-main">
+          <Link to="/" className="inline-flex items-center gap-2 text-xs text-muted-foreground">
+            <ArrowLeft size={14} />
+            Back to home
+          </Link>
+          <h1 className="mt-5">
+            A better price for your{" "}
+            {categories.find((c) => c.id === category)?.name.toLowerCase() ?? "device"}.
+          </h1>
+          <div className="flow-progress" aria-label={`Step ${step + 1} of 6`}>
+            {[0, 1, 2, 3, 4, 5].map((s) => (
+              <span key={s} className={step >= s ? "active" : ""} />
+            ))}
+          </div>
+          <div className="flex justify-between text-[10px] text-muted-foreground">
+            <span>Brand</span>
+            <span>Device</span>
+            <span>Condition</span>
+            <span>Quote</span>
+            <span>Pickup</span>
+            <span>Done</span>
+          </div>
+          {step === 0 && (
+            <>
+              <h2>Select your brand</h2>
+              <p className="text-muted-foreground text-xs mb-5">
+                Find your device’s brand to get started.
+              </p>
+              <div className="brand-options">
+                {eligibleBrands.map((b) => (
+                  <Button
+                    variant="outline"
+                    key={b}
+                    onClick={() => {
+                      setBrand(b);
+                      setDevice(undefined);
+                      setStep(1);
+                    }}
+                  >
+                    {b}
+                    <ArrowRight />
+                  </Button>
+                ))}
+              </div>
+            </>
+          )}
+          {step === 1 && (
+            <>
+              <h2>Select your {brand} device</h2>
+              <input
+                aria-label="Filter device models"
+                value={filter}
+                onChange={(e) => setFilter(e.target.value)}
+                placeholder="Search model name..."
+              />
+              <div className="model-options">
+                {devices
+                  .filter(
+                    (d) =>
+                      d.category === category &&
+                      d.brand === brand &&
+                      d.name.toLowerCase().includes(filter.toLowerCase()),
+                  )
+                  .map((d) => (
+                    <Button
+                      key={d.id}
+                      variant="outline"
+                      className={`model-option ${device?.id === d.id ? "choice-selected" : ""}`}
+                      onClick={() => {
+                        setDevice(d);
+                        setStorage(d.storage[0] ?? "");
+                      }}
+                    >
+                      <strong>{d.name}</strong>
+                      <span className="text-xs text-primary tabular-nums">
+                        Up to {money(d.price)}
+                      </span>
+                    </Button>
+                  ))}
+              </div>
+              {device && (
+                <div className="field-group">
+                  <label className="form-label">Choose your storage / variant</label>
+                  <div className="choices">
+                    {device.storage.map((s) => (
+                      <Button
+                        key={s}
+                        variant="outline"
+                        className={storage === s ? "choice-selected tabular-nums" : "tabular-nums"}
+                        onClick={() => setStorage(s)}
+                      >
+                        {s}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </>
+          )}
+          {step === 2 && (
+            <>
+              <h2>A quick check. An honest price.</h2>
+              <p className="text-xs text-muted-foreground">
+                Tell us how your device is doing. Your estimate updates instantly.
+              </p>
+              <div className="field-group">
+                <label className="form-label">
+                  Does the device switch on and function normally?
+                </label>
+                <div className="choices">
+                  {[true, false].map((v) => (
+                    <Button
+                      variant="outline"
+                      key={String(v)}
+                      className={condition.on === v ? "choice-selected" : ""}
+                      onClick={() => setCondition((c) => ({ ...c, on: v }))}
+                    >
+                      {v ? "Yes" : "No"}
+                    </Button>
+                  ))}
+                </div>
+              </div>
+              {(
+                [
+                  {
+                    key: "screen",
+                    label: "Screen condition",
+                    items: ["Flawless", "Minor scratches", "Cracked / Dead pixels"],
+                  },
+                  {
+                    key: "body",
+                    label: "Body condition",
+                    items: ["Like new", "Light wear", "Heavy dents / Bent frame"],
+                  },
+                  {
+                    key: "age",
+                    label: "Device age / Warranty",
+                    items: [
+                      "Under 6 months / In warranty",
+                      "6–12 months / In warranty",
+                      "1–2 years / Out of warranty",
+                      "Over 2 years / Out of warranty",
+                    ],
+                  },
+                ] as const
+              ).map((group) => (
+                <div className="field-group" key={group.key}>
+                  <label className="form-label">{group.label}</label>
+                  <div className="choices">
+                    {group.items.map((item, index) => (
+                      <Button
+                        variant="outline"
+                        key={item}
+                        className={condition[group.key] === index ? "choice-selected" : ""}
+                        onClick={() => setCondition((c) => ({ ...c, [group.key]: index }))}
+                      >
+                        {item}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+              <div className="field-group">
+                <label className="form-label">Any functional issues? Select all that apply.</label>
+                <div className="choices">
+                  {Object.keys(issueDeductions).map((issue) => (
+                    <Button
+                      variant="outline"
+                      key={issue}
+                      aria-pressed={condition.issues.includes(issue)}
+                      className={condition.issues.includes(issue) ? "choice-selected" : ""}
+                      onClick={() => setList("issues", issue)}
+                    >
+                      {condition.issues.includes(issue) && <CheckCircle2 />}
+                      {issue}
+                    </Button>
+                  ))}
+                </div>
+              </div>
+              <div className="field-group">
+                <label className="form-label">What comes with your device?</label>
+                <div className="choices">
+                  {["Original Box", "Charger", "Valid GST Bill"].map((a) => (
+                    <Button
+                      variant="outline"
+                      key={a}
+                      className={condition.accessories.includes(a) ? "choice-selected" : ""}
+                      onClick={() => setList("accessories", a)}
+                    >
+                      {a}
+                    </Button>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
+          {step === 3 && price && (
+            <>
+              <h2>Here’s what your device is worth.</h2>
+              <div className="eyebrow">
+                <ShieldCheck size={13} />
+                Transparent quote. No pickup fees.
+              </div>
+              <div className="quote-total tabular-nums my-5">{money(price.total)}</div>
+              <p className="text-xs text-muted-foreground mb-5">
+                Estimated payout, subject to confirmation during device inspection.
+              </p>
+              <div>
+                {price.rows
+                  .filter((r) => r.amount !== 0)
+                  .map((r) => (
+                    <div className="breakdown-row" key={r.label}>
+                      <span>{r.label}</span>
+                      <span className="tabular-nums">
+                        {r.amount < 0 ? "−" : "+"}
+                        {money(Math.abs(r.amount))}
+                      </span>
+                    </div>
+                  ))}
+              </div>
+              <form
+                className="flex gap-2 mt-6"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (promo.trim().toUpperCase() === "BONUS500") {
+                    setApplied("BONUS500");
+                    setPromoError("");
+                  } else {
+                    setApplied("");
+                    setPromoError("That code isn’t valid. Try BONUS500.");
+                  }
+                }}
+              >
+                <input
+                  aria-label="Promo code"
+                  placeholder="Promo code (try BONUS500)"
+                  value={promo}
+                  onChange={(e) => setPromo(e.target.value)}
+                />
+                <Button variant="outline" size="lg" type="submit">
+                  Apply
+                </Button>
+              </form>
+              {applied && (
+                <p className="text-xs text-primary mt-2">
+                  BONUS500 applied — an extra ₹500 is included.
+                </p>
+              )}
+              {promoError && <p className="text-xs text-destructive mt-2">{promoError}</p>}
+            </>
+          )}
+          {step === 4 && (
+            <>
+              <h2>Your doorstep. Your time.</h2>
+              <p className="text-xs text-muted-foreground mb-5">
+                Demo booking · OTP and pickup are simulated; no real pickup is dispatched.
+              </p>
+              <form id="pickup-form" onSubmit={submit}>
+                <div className="booking-form">
+                  <Field label="Full name">
+                    <input
+                      required
+                      aria-label="Full name"
+                      value={form.name}
+                      onChange={(e) => update("name", e.target.value)}
+                      autoComplete="name"
+                    />
+                  </Field>
+                  <Field label="Mobile number">
+                    <input
+                      required
+                      aria-label="Mobile number"
+                      pattern="[6-9][0-9]{9}"
+                      maxLength={10}
+                      value={form.mobile}
+                      onChange={(e) => update("mobile", e.target.value)}
+                      autoComplete="tel"
+                      inputMode="tel"
+                    />
+                  </Field>
+                  <div className="wide">
+                    {!verified ? (
+                      <>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          disabled={!/^[6-9]\d{9}$/.test(form.mobile)}
+                          onClick={() => setSent(true)}
+                        >
+                          Send demo OTP
+                        </Button>
+                        {sent && (
+                          <div className="mt-3">
+                            <p className="text-xs text-muted-foreground mb-2">
+                              Simulation only: use code 123456. No SMS is sent.
+                            </p>
+                            <div className="flex gap-2">
+                              <input
+                                aria-label="Verification code"
+                                placeholder="6-digit code"
+                                maxLength={6}
+                                value={otp}
+                                onChange={(e) => setOtp(e.target.value)}
+                              />
+                              <Button
+                                type="button"
+                                onClick={() => {
+                                  if (otp === "123456") {
+                                    setVerified(true);
+                                    setError("");
+                                  } else setError("Incorrect demo code. Enter 123456.");
+                                }}
+                              >
+                                Verify
+                              </Button>
+                            </div>
+                          </div>
+                        )}
+                      </>
+                    ) : (
+                      <span className="eyebrow">
+                        <CheckCircle2 size={14} />
+                        Mobile verified for this demo
+                      </span>
+                    )}
+                  </div>
+                  <div className="wide">
+                    <Field label="Pickup address">
+                      <textarea
+                        required
+                        aria-label="Pickup address"
+                        value={form.address}
+                        onChange={(e) => update("address", e.target.value)}
+                        autoComplete="street-address"
+                      />
+                    </Field>
+                  </div>
+                  <Field label="Pincode">
+                    <input
+                      aria-label="Pickup pincode"
+                      required
+                      pattern="[0-9]{6}"
+                      maxLength={6}
+                      value={form.pincode}
+                      onChange={(e) => update("pincode", e.target.value)}
+                      inputMode="numeric"
+                    />
+                    {form.pincode.length === 6 && (
+                      <p
+                        className={`text-xs mt-2 ${serviceable(form.pincode) ? "text-primary" : "text-destructive"}`}
+                      >
+                        {serviceable(form.pincode)
+                          ? "Free pickup available"
+                          : "Not currently serviceable"}
+                      </p>
+                    )}
+                  </Field>
+                  <Field label="Pickup date">
+                    <input
+                      required
+                      aria-label="Pickup date"
+                      type="date"
+                      min={new Date().toLocaleDateString("en-CA")}
+                      value={form.date}
+                      onChange={(e) => update("date", e.target.value)}
+                    />
+                  </Field>
+                  <Field label="Two-hour time slot">
+                    <select
+                      aria-label="Pickup time slot"
+                      value={form.slot}
+                      onChange={(e) => update("slot", e.target.value)}
+                    >
+                      {timeSlots.map((s) => (
+                        <option key={s}>{s}</option>
+                      ))}
+                    </select>
+                  </Field>
+                  <Field label="Preferred payment">
+                    <select
+                      aria-label="Payment mode"
+                      value={form.payment}
+                      onChange={(e) => update("payment", e.target.value)}
+                    >
+                      {["Instant UPI", "IMPS Bank Transfer", "Cash on Pickup"].map((p) => (
+                        <option key={p}>{p}</option>
+                      ))}
+                    </select>
+                  </Field>
+                </div>
+                <p className="text-[11px] text-muted-foreground mt-5">
+                  Payment details are collected only after the final inspection. Never share your
+                  UPI PIN or banking OTP.
+                </p>
+              </form>
+            </>
+          )}
+          {step === 5 && booking && (
+            <>
+              <CheckCircle2 className="text-primary mt-8" size={48} />
+              <h2>Your demo pickup is booked!</h2>
+              <p className="text-muted-foreground">
+                Booking <strong className="text-foreground">{booking.id}</strong>
+              </p>
+              <div className="mt-6">
+                {[
+                  ["Device", booking.device],
+                  ["Estimated payment", money(booking.total)],
+                  ["Pickup", `${booking.date} · ${booking.slot}`],
+                  ["Address", `${booking.address}, ${booking.pincode}`],
+                  ["Payment method", booking.payment],
+                ].map(([k, v]) => (
+                  <div className="breakdown-row" key={k}>
+                    <span>{k}</span>
+                    <span className="max-w-[60%] text-right">{v}</span>
+                  </div>
+                ))}
+              </div>
+              <p className="text-xs text-muted-foreground mt-5">
+                This is a simulated booking. No real executive is dispatched or payment made. Keep
+                this page open to retain your demo booking.
+              </p>
+              <div className="flex gap-3 flex-wrap mt-6">
+                <Button onClick={() => downloadReceipt(booking)} variant="outline">
+                  <Download />
+                  Download confirmation
+                </Button>
+                <Button asChild>
+                  <Link to="/account">
+                    View my bookings <ArrowRight />
+                  </Link>
+                </Button>
+              </div>
+            </>
+          )}
+          {error && (
+            <p role="alert" className="mt-4 text-destructive text-xs">
+              {error}
+            </p>
+          )}
+          {step < 5 && (
+            <div className="flow-actions">
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setStep(Math.max(0, step - 1));
+                  setError("");
+                }}
+                disabled={step === 0}
+              >
+                <ArrowLeft />
+                Back
+              </Button>
+              {step === 4 ? (
+                <Button type="submit" form="pickup-form">
+                  Confirm Demo Pickup <ArrowRight />
+                </Button>
+              ) : (
+                <Button
+                  disabled={step === 0 || (step === 1 && !device)}
+                  onClick={() => setStep(step + 1)}
+                >
+                  {step === 3
+                    ? "Book Free Doorstep Pickup"
+                    : step === 2
+                      ? "Get My Price"
+                      : "Continue"}
+                  <ArrowRight />
+                </Button>
+              )}
+            </div>
+          )}
+        </div>
+        <aside className="valuation-summary">
+          <div className="flex items-center gap-3">
+            <div className="bg-accent p-3 rounded-md">
+              <Smartphone className="text-primary" size={25} />
+            </div>
+            <div>
+              <p className="font-semibold">{device?.name ?? "Your next payday"}</p>
+              <p className="text-xs text-muted-foreground">
+                {device ? storage : "Choose a device to begin"}
+              </p>
+            </div>
+          </div>
+          {price && (
+            <div className="border-t mt-5 pt-5">
+              <span className="text-xs text-muted-foreground">Estimated value</span>
+              <strong className="block text-primary text-3xl mt-1 tabular-nums">
+                {money(price.total)}
+              </strong>
+            </div>
+          )}
+          <div className="summary-details">
+            <div className="border-t mt-5 pt-5 space-y-4 text-xs text-muted-foreground">
+              <p className="flex gap-2 items-center">
+                <Truck size={16} className="text-primary" />
+                Free doorstep pickup
+              </p>
+              <p className="flex gap-2 items-center">
+                <ShieldCheck size={16} className="text-primary" />
+                Your data stays protected
+              </p>
+              <p className="flex gap-2 items-center">
+                <CheckCircle2 size={16} className="text-primary" />
+                No hidden pickup fees
+              </p>
+            </div>
+            <p className="text-[10px] text-muted-foreground mt-6">
+              Need a hand?{" "}
+              <a className="text-primary" href="tel:+917011915651">
+                Call +91 70119 15651
+              </a>
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <label className="form-label">{label}</label>
+      {children}
+    </div>
+  );
+}

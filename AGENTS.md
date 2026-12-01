@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App architecture
+- Keep device models, variants, pricing deductions and city coverage in `src/data/devices.ts` so valuation rules remain independently testable.
+- Use the shared SellSession provider for explicitly simulated accounts and bookings; no real authentication, payments or pickup dispatch is implied.
+- Keep the shared header/footer in the root route and the valuation journey in a category-specific route so all device entry points use the same calculator.
+- Legal and information content uses the `/info/$page` route with page-specific metadata; draft policies remain clearly labeled until business approval.
