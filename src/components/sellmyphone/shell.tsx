@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import {
   ArrowUpRight,
   Phone,
@@ -8,6 +8,8 @@ import {
   Menu,
   ShieldCheck,
   ChevronDown,
+  Home as HomeIcon,
+  X,
 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -31,6 +33,7 @@ export function Header() {
   const [menu, setMenu] = useState(false);
   const [city, setCity] = useState("Delhi");
   const [cityOpen, setCityOpen] = useState(false);
+  const { pathname } = useLocation();
   return (
     <>
       <div className="top-strip">
@@ -90,10 +93,12 @@ export function Header() {
             <Button
               variant="ghost"
               size="icon"
-              aria-label="Open navigation"
+              aria-label={menu ? "Close navigation" : "Open navigation"}
+              aria-expanded={menu}
+              aria-controls="mobile-menu"
               onClick={() => setMenu(!menu)}
             >
-              <Menu />
+              {menu ? <X /> : <Menu />}
             </Button>
           </div>
         </div>
@@ -156,7 +161,7 @@ export function Header() {
           </span>
         </div>
         {menu && (
-          <nav className="container-smp grid grid-cols-2 gap-4 pb-5">
+          <nav id="mobile-menu" aria-label="Mobile menu" className="container-smp mobile-menu">
             {categories.map((c) => (
               <Link
                 key={c.id}
@@ -177,6 +182,28 @@ export function Header() {
           </nav>
         )}
       </header>
+      {!pathname.startsWith("/sell/") && (
+        <nav className="mobile-bottom-nav" aria-label="Mobile navigation">
+          <Button asChild variant="ghost">
+            <Link to="/" activeOptions={{ exact: true }} activeProps={{ className: "mobile-tab-active", "aria-current": "page" }}>
+              <HomeIcon /><span>Home</span>
+            </Link>
+          </Button>
+          <Button asChild variant="ghost">
+            <Link to="/sell/$category" params={{ category: "phone" }}>
+              <Smartphone /><span>Sell device</span>
+            </Link>
+          </Button>
+          <Button asChild variant="ghost">
+            <a href="tel:+917011915651"><Phone /><span>Call us</span></a>
+          </Button>
+          <Button asChild variant="ghost">
+            <Link to="/account" activeProps={{ className: "mobile-tab-active", "aria-current": "page" }}>
+              <UserRound /><span>Account</span>
+            </Link>
+          </Button>
+        </nav>
+      )}
     </>
   );
 }

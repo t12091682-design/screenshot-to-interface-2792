@@ -56,6 +56,8 @@ function Account() {
             aria-label="Account mobile number"
             pattern="[6-9][0-9]{9}"
             maxLength={10}
+            inputMode="tel"
+            autoComplete="tel-national"
             required
             value={mobile}
             onChange={(e) => {
@@ -72,6 +74,8 @@ function Account() {
                 aria-label="Account verification code"
                 required
                 maxLength={6}
+                inputMode="numeric"
+                autoComplete="one-time-code"
                 value={otp}
                 onChange={(e) => setOtp(e.target.value)}
               />

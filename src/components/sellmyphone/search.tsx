@@ -24,8 +24,8 @@ export function DeviceSearch({ hero = false }: { hero?: boolean }) {
         />
         {hero && (
           <Button asChild size="lg">
-            <Link to="/sell/$category" params={{ category: "phone" }}>
-              Get a quote <ArrowRight />
+            <Link to="/sell/$category" params={{ category: "phone" }} aria-label="Get a quote">
+              <span className="search-cta-label">Get a quote</span> <ArrowRight />
             </Link>
           </Button>
         )}

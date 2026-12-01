@@ -104,6 +104,8 @@ export function PincodeChecker() {
             setChecked(false);
           }}
           maxLength={6}
+          inputMode="numeric"
+          autoComplete="postal-code"
         />
         <Button type="submit" size="lg">
           Check <ArrowRight />

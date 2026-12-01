@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowLeft,
@@ -38,6 +38,11 @@ export function Valuation({
 }) {
   const preset = devices.find((d) => d.id === deviceId && d.category === category);
   const [step, setStep] = useState(preset ? 1 : brandName ? 1 : 0);
+  useEffect(() => {
+    if (window.matchMedia("(max-width: 640px)").matches) {
+      document.getElementById("valuation-start")?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }, [step]);
   const [brand, setBrand] = useState(preset?.brand ?? brandName ?? "");
   const [device, setDevice] = useState<Device | undefined>(preset);
   const [storage, setStorage] = useState(preset?.storage[0] ?? "");
@@ -125,7 +130,7 @@ export function Valuation({
   return (
     <div className="container-smp">
       <div className="valuation-layout">
-        <div className="valuation-main">
+        <div className="valuation-main" id="valuation-start">
           <Link to="/" className="inline-flex items-center gap-2 text-xs text-muted-foreground">
             <ArrowLeft size={14} />
             Back to home
@@ -280,6 +285,11 @@ export function Valuation({
                     onClick={() => {
                       setDevice(d);
                       setStorage(d.storage[0] ?? "");
+                      if (window.matchMedia("(max-width: 640px)").matches) {
+                        requestAnimationFrame(() =>
+                          document.getElementById("storage-variants")?.scrollIntoView({ block: "center", behavior: "instant" }),
+                        );
+                      }
                     }}
                   >
                     <DeviceImage device={d} />
@@ -321,7 +331,7 @@ export function Valuation({
                 </div>
               )}
               {device && (
-                <div className="field-group">
+                <div className="field-group" id="storage-variants">
                   <label className="form-label">Choose your storage / variant</label>
                   <div className="choices">
                     {device.storage.map((s) => (
@@ -541,6 +551,8 @@ export function Valuation({
                                 aria-label="Verification code"
                                 placeholder="6-digit code"
                                 maxLength={6}
+                                inputMode="numeric"
+                                autoComplete="one-time-code"
                                 value={otp}
                                 onChange={(e) => setOtp(e.target.value)}
                               />
@@ -724,7 +736,7 @@ export function Valuation({
           )}
         </div>
         <aside className="valuation-summary">
-          <div className="flex items-center gap-3">
+          <div className="summary-device-heading">
             <div className="summary-device-image">
               {device ? (
                 <DeviceImage device={device} />
@@ -732,7 +744,7 @@ export function Valuation({
                 <Smartphone className="text-primary" size={25} />
               )}
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="font-semibold">{device?.name ?? "Your next payday"}</p>
               <p className="text-xs text-muted-foreground">
                 {device ? storage : "Choose a device to begin"}
@@ -740,7 +752,7 @@ export function Valuation({
             </div>
           </div>
           {price && (
-            <div className="border-t mt-5 pt-5">
+            <div className="summary-price border-t mt-5 pt-5">
               <span className="text-xs text-muted-foreground">Estimated value</span>
               <strong className="block text-primary text-3xl mt-1 tabular-nums">
                 {money(price.total)}

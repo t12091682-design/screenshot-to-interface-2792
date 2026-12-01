@@ -22,3 +22,7 @@
 - [x] Add A–Z browsing and verify catalogue coverage
 
 Reference coverage: 113 pages, 779 listings / 778 unique phone models across 14 brands; duplicate Infinix Note 40X listing consolidated. All photos imported without failures.
+
+## Mobile version
+- [x] Adapt phone navigation, homepage and catalogue controls for touch
+- [x] Verify phone-sized discovery, quote, demo pickup and account read-back

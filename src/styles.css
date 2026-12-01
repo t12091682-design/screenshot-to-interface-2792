@@ -1544,6 +1544,17 @@
   font-size: 11px;
   color: var(--muted-foreground);
 }
+.mobile-bottom-nav {
+  display: none;
+}
+.summary-device-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.summary-device-image {
+  flex-shrink: 0;
+}
 @media (max-width: 640px) {
   .catalogue-brand-heading h2 {
     font-size: 18px;
@@ -1551,5 +1562,340 @@
   .catalogue-brand-heading button {
     padding: 0;
     font-size: 11px;
+  }
+}
+
+/* Touch-first phone layouts; desktop commerce layouts remain unchanged. */
+@media (max-width: 640px) {
+  body {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+  body:has(.valuation-layout) {
+    padding-bottom: 0;
+  }
+  .top-strip {
+    display: none;
+  }
+  .header-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 4px;
+    height: 64px;
+  }
+  .header-main > .wordmark {
+    min-width: 0;
+    font-size: 19px;
+    gap: 4px;
+  }
+  .header-main .account-button {
+    display: none;
+  }
+  .header-city {
+    min-height: 44px;
+    font-size: 11px;
+    padding-inline: 6px;
+    gap: 4px;
+  }
+  .mobile-nav button {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+  .mobile-menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding-block: 8px 16px;
+  }
+  .mobile-menu a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .mobile-bottom-nav {
+    position: fixed;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    background: var(--background);
+    border-top: 1px solid var(--border);
+    z-index: 35;
+  }
+  .mobile-bottom-nav a {
+    height: 54px;
+    gap: 5px;
+    flex-direction: column;
+    padding: 4px;
+    font-size: 10px;
+    color: var(--muted-foreground);
+  }
+  .mobile-bottom-nav a svg {
+    width: 20px;
+    height: 20px;
+  }
+  .mobile-bottom-nav .mobile-tab-active {
+    color: var(--primary);
+    background: var(--accent);
+  }
+  .hero-smp {
+    min-height: 0;
+  }
+  .hero-content {
+    padding-top: 22px;
+    padding-bottom: 166px;
+  }
+  .hero-smp h1 {
+    font-size: 28px;
+    line-height: 1.25;
+    margin-block: 14px 12px;
+  }
+  .hero-subtitle {
+    font-size: 12px;
+    line-height: 1.65;
+  }
+  .hero-photo {
+    height: 155px;
+  }
+  .hero-search {
+    margin-top: 18px;
+  }
+  .hero-search .search-field {
+    padding: 4px 4px 4px 12px;
+  }
+  .hero-search input {
+    font-size: 16px;
+    padding-block: 12px;
+  }
+  .hero-search a {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    flex-shrink: 0;
+  }
+  .hero-search a svg {
+    color: inherit;
+  }
+  .search-cta-label {
+    display: none;
+  }
+  .trending {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .trending > * {
+    flex-shrink: 0;
+  }
+  .trending a {
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+  }
+  .hero-guarantees {
+    display: none;
+  }
+  .search-results {
+    max-height: 300px;
+    overflow-y: auto;
+  }
+  .search-results a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    min-height: 52px;
+    font-size: 12px;
+  }
+  .search-results a > span:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .section-head,
+  .catalogue-brand-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  .section-head > *,
+  .catalogue-brand-heading > * {
+    min-width: 0;
+  }
+  .section-head h2 {
+    font-size: 21px;
+  }
+  .section-head a {
+    padding-inline: 0;
+    font-size: 11px;
+    min-height: 44px;
+  }
+  input,
+  select,
+  textarea {
+    min-width: 0;
+    font-size: 16px;
+  }
+  .city-dialog button,
+  .choices button,
+  .catalogue-pagination button {
+    min-height: 44px;
+  }
+  .choices button {
+    height: auto;
+    white-space: normal;
+    text-align: left;
+    max-width: 100%;
+  }
+  .valuation-main .choices {
+    gap: 8px;
+  }
+  .valuation-main {
+    scroll-margin-top: 80px;
+  }
+  .valuation-main .field-group .choices button {
+    flex-grow: 1;
+  }
+  .valuation-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 14px 0;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+  }
+  .valuation-summary:has(.summary-device-image > svg) {
+    display: none;
+  }
+  .summary-device-heading {
+    min-width: 0;
+    gap: 10px;
+  }
+  .summary-device-heading p {
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .summary-device-image {
+    width: 42px;
+    height: 54px;
+  }
+  .summary-device-image .device-photo {
+    width: 34px;
+    height: 48px;
+  }
+  .summary-price {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    text-align: right;
+  }
+  .summary-price > span {
+    font-size: 10px;
+  }
+  .summary-price strong {
+    font-size: 20px;
+  }
+  .valuation-summary > button {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding: 0;
+  }
+  .catalogue-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .catalogue-toolbar select {
+    min-height: 44px;
+    width: 150px;
+    font-size: 12px;
+  }
+  .alphabet-filter {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-block: 4px 8px;
+    gap: 4px;
+    scrollbar-width: thin;
+  }
+  .alphabet-filter button,
+  .alphabet-filter button:first-child {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    font-size: 12px;
+  }
+  .model-options,
+  .brand-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .model-option {
+    min-height: 236px;
+    height: auto;
+    display: grid;
+    grid-template-rows: 120px minmax(38px, auto) 20px;
+    justify-items: center;
+    align-content: start;
+    gap: 10px;
+    padding: 14px 10px;
+  }
+  .model-option strong {
+    overflow-wrap: anywhere;
+    align-self: center;
+    line-height: 1.5;
+  }
+  .brand-options button {
+    min-width: 0;
+    white-space: normal;
+  }
+  .brand-options .brand-mark {
+    font-size: 16px;
+  }
+  .brand-options .brand-samsung {
+    font-size: 13px;
+  }
+  .flow-actions {
+    gap: 8px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+  .flow-actions button {
+    min-height: 48px;
+    height: auto;
+    white-space: normal;
+    padding-inline: 12px;
+    font-size: 12px;
+  }
+  .flow-actions button:last-child {
+    flex: 1;
+  }
+  .breakdown-row {
+    gap: 14px;
+    overflow-wrap: anywhere;
+  }
+  .breakdown-row > span:first-child {
+    min-width: 0;
+  }
+  .breakdown-row > span:last-child {
+    flex-shrink: 0;
+  }
+  .faq-smp summary {
+    gap: 16px;
+    font-size: 13px;
+  }
+  .faq-smp summary > span {
+    flex-shrink: 0;
+  }
+  .footer-grid > div:last-child {
+    grid-column: 1 / -1;
+  }
+  .footer-grid .wordmark {
+    display: flex;
+    font-size: 19px;
+    color: var(--foreground);
   }
 }
