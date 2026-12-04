@@ -17,6 +17,7 @@ import {
   UserRoundCheck,
 } from "lucide-react";
 import { toast } from "sonner";
+import { incompleteInspectionStage, inspectionEvidenceErrors, submitInspectionSchema } from "@/lib/staff";
 import { supabase } from "@/integrations/supabase/client";
 import {
   createInspectionUpload,
@@ -82,7 +83,7 @@ function VendorPickupPage() {
     );
   return (
     <VendorInspection
-      key={`${pickupId}-${detail.data.pickup.updated_at}`}
+      key={pickupId}
       data={detail.data}
       refresh={async () => {
         await detail.refetch();
@@ -111,6 +112,8 @@ function VendorInspection({
     inspection?.suggested_price?.toString() ?? "",
   );
   const [busy, setBusy] = useState("");
+  const [submitError, setSubmitError] = useState("");
+  const evidenceErrors = inspectionEvidenceErrors(data.photos.filter((photo) => photo.vendor_id === data.identity.userId));
   const locked = pickup.status === "completed" || pickup.inspection_status === "approved";
 
   const updateStatus = async (status: "on_the_way" | "arrived" | "inspection" | "completed") => {
@@ -160,22 +163,41 @@ function VendorInspection({
     }
   };
   const submit = async () => {
+    setSubmitError("");
+    const missingStage = isPhone ? incompleteInspectionStage(draft) : -1;
+    if (missingStage !== -1) {
+      setStage(missingStage);
+      setSubmitError(`Complete the ${phoneAssessmentStages[missingStage]} questions before submitting.`);
+      document.querySelector(".vendor-assessment-wrap")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (evidenceErrors.length) {
+      setSubmitError(evidenceErrors.join(" "));
+      return;
+    }
+    const input = {
+      pickupId: pickup.id,
+      assessment: isPhone ? derivePhoneAssessment(draft) : pickup.condition,
+      imei,
+      imei2,
+      conditionNotes,
+      suggestedPrice: suggestedPrice ? Number(suggestedPrice) : null,
+    };
+    const validation = submitInspectionSchema.safeParse(input);
+    if (!validation.success) {
+      const invalidImei = validation.error.issues.some((issue) => issue.path[0] === "imei" || issue.path[0] === "imei2");
+      setSubmitError(invalidImei ? "Each IMEI must contain exactly 15 digits, or be left empty." : "Use a whole-number purchase price from ₹0 to ₹10,000,000 and notes up to 2,000 characters.");
+      return;
+    }
     setBusy("submit");
     try {
       await submitInspection({
-        data: {
-          pickupId: pickup.id,
-          assessment: isPhone ? derivePhoneAssessment(draft) : pickup.condition,
-          imei,
-          imei2,
-          conditionNotes,
-          suggestedPrice: suggestedPrice ? Number(suggestedPrice) : null,
-        },
+        data: validation.data,
       });
       await refresh();
       toast.success("Inspection submitted to the Master Admin for approval.");
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Could not submit inspection.");
+      setSubmitError(error instanceof Error ? error.message : "Could not submit inspection. Please try again.");
     } finally {
       setBusy("");
     }
@@ -397,7 +419,7 @@ function VendorInspection({
                     Next: {phoneAssessmentStages[stage + 1]} <ChevronRight />
                   </Button>
                 ) : (
-                  <span>All inspection questions answered</span>
+                  <span>{phoneAssessmentStageComplete(draft, 3) ? "All inspection questions answered" : "Answer the remaining accessories and history questions"}</span>
                 )}
               </div>
             </div>
@@ -453,10 +475,11 @@ function VendorInspection({
               onChange={(event) => setConditionNotes(event.target.value)}
               placeholder="Record verification results, damage, repairs or mismatches"
             />
+            {submitError && <div className="staff-form-error mt-4" role="alert">{submitError}</div>}
             <Button
               className="mt-4"
               onClick={submit}
-              disabled={busy !== "" || (isPhone && !phoneAssessmentStageComplete(draft, 3))}
+              disabled={busy !== ""}
             >
               <Save />{" "}
               {busy === "submit"
@@ -466,8 +489,7 @@ function VendorInspection({
                   : "Submit inspection for approval"}
             </Button>
             <p className="staff-note">
-              <FileImage /> At least one device photo and one seller-ID photo are required before
-              submission.
+              <FileImage /> {evidenceErrors.length ? evidenceErrors.join(" ") : "Device and seller-ID photos uploaded. Ready for submission."}
             </p>
           </section>
         </>

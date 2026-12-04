@@ -7,6 +7,7 @@ import {
   assignmentSchema,
   createVendorSchema,
   inspectionUploadSchema,
+  inspectionEvidenceErrors,
   paymentDisputeSchema,
   pickupIdSchema,
   registerPhotoSchema,
@@ -442,10 +443,8 @@ export const submitInspection = createServerFn({ method: "POST" })
       .select("kind")
       .eq("pickup_id", data.pickupId)
       .eq("vendor_id", actor.userId);
-    if (!photos?.some((photo) => photo.kind === "device"))
-      throw new Error("Upload at least one device photo.");
-    if (!photos.some((photo) => photo.kind === "id_proof"))
-      throw new Error("Upload the seller's ID photo.");
+    const evidenceErrors = inspectionEvidenceErrors(photos ?? []);
+    if (evidenceErrors.length) throw new Error(evidenceErrors.join(" "));
     const { error } = await supabaseAdmin.from("inspections").upsert(
       {
         pickup_id: data.pickupId,

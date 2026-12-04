@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { phoneAssessmentStageComplete, phoneAssessmentStages, type PhoneAssessmentDraft } from "@/data/devices";
 
 export const staffUsernameSchema = z
   .string()
@@ -73,6 +74,17 @@ export const submitInspectionSchema = z.object({
   conditionNotes: z.string().trim().max(2000),
   suggestedPrice: z.number().int().min(0).max(10_000_000).nullable(),
 });
+
+export function inspectionEvidenceErrors(photos: readonly { kind: string }[]) {
+  const errors: string[] = [];
+  if (!photos.some((photo) => photo.kind === "device")) errors.push("Upload at least one device photo.");
+  if (!photos.some((photo) => photo.kind === "id_proof")) errors.push("Upload the seller's ID photo.");
+  return errors;
+}
+
+export function incompleteInspectionStage(draft: PhoneAssessmentDraft) {
+  return phoneAssessmentStages.findIndex((_, index) => !phoneAssessmentStageComplete(draft, index));
+}
 export const reviewInspectionSchema = z.object({
   pickupId: z.uuid(),
   decision: z.enum(["approved", "rejected"]),

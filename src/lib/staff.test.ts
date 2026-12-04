@@ -1,8 +1,19 @@
 import { describe, expect, it } from "vitest";
 import { canCompletePickup, vendorCanOperatePickup } from "./staff-rules";
-import { createVendorSchema, staffEmail, submitInspectionSchema } from "./staff";
+import { createVendorSchema, staffEmail, submitInspectionSchema, inspectionEvidenceErrors, incompleteInspectionStage } from "./staff";
 
 describe("staff authorization and inspection rules", () => {
+  it("requires seller ID evidence even when device photos are already uploaded", () => {
+    expect(inspectionEvidenceErrors([{ kind: "device" }, { kind: "device" }])).toEqual(["Upload the seller's ID photo."]);
+    expect(inspectionEvidenceErrors([{ kind: "device" }, { kind: "id_proof" }])).toEqual([]);
+  });
+  it("requires device evidence as well as seller ID", () => {
+    expect(inspectionEvidenceErrors([{ kind: "id_proof" }])).toEqual(["Upload at least one device photo."]);
+  });
+  it("returns the unanswered questionnaire stage instead of silently disabling submission", () => {
+    expect(incompleteInspectionStage({ on: true, calls: true, touch: true, originalScreen: true, unlocked: true })).toBe(1);
+    expect(incompleteInspectionStage({ on: true, calls: true, touch: true, originalScreen: true, unlocked: true, physicalDefects: [], faults: [], accessories: [], bill: false, age: 3, warranty: "Not sure" })).toBe(-1);
+  });
   it("allows completion only after Master Admin inspection approval", () => {
     expect(canCompletePickup("pending")).toBe(false);
     expect(canCompletePickup("rejected")).toBe(false);
