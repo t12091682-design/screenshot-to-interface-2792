@@ -22,7 +22,6 @@ import {
   PopularDevices,
   BrandDiscovery,
   OfferBand,
-  ServicePromises,
 } from "./discovery";
 export const steps = [
   {
@@ -124,7 +123,6 @@ export function Home() {
   return (
     <>
       <HomeHero />
-      <ServicePromises />
       <CategoryShortcuts />
       <BrandDiscovery />
       <PopularDevices />
