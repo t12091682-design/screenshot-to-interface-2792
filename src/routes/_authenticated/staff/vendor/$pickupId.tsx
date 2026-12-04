@@ -6,8 +6,6 @@ import {
   ArrowLeft,
   Camera,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   FileImage,
   MapPin,
   Phone,
@@ -19,7 +17,6 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import {
-  incompleteInspectionStage,
   inspectionEvidenceErrors,
   reviewInspectionSchema,
   submitInspectionSchema,
@@ -37,13 +34,9 @@ import {
   derivePhoneAssessment,
   devices,
   money,
-  phoneAssessmentStageComplete,
-  phoneAssessmentStages,
   type PhoneAssessmentDraft,
 } from "@/data/devices";
-import { PhoneAssessmentForm } from "@/components/sellmyphone/phone-assessment";
 import {
-  AssessmentReadout,
   formatStaffDate,
   PhotoGrid,
   StatusBadge,
@@ -110,8 +103,7 @@ function VendorInspection({
   const device = devices.find((item) => item.id === pickup.device_id);
   const isPhone = device?.category === "phone";
   const original = (inspection?.assessment ?? pickup.assessment) as PhoneAssessmentDraft | null;
-  const [draft, setDraft] = useState<PhoneAssessmentDraft>(derivePhoneAssessment(original ?? {}));
-  const [stage, setStage] = useState(0);
+  const draft = derivePhoneAssessment(original ?? {});
   const [imei, setImei] = useState(inspection?.imei ?? "");
   const [imei2, setImei2] = useState(inspection?.imei2 ?? "");
   const [conditionNotes, setConditionNotes] = useState(inspection?.condition_notes ?? "");
@@ -177,13 +169,6 @@ function VendorInspection({
   };
   const submit = async () => {
     setSubmitError("");
-    const missingStage = isPhone ? incompleteInspectionStage(draft) : -1;
-    if (missingStage !== -1) {
-      setStage(missingStage);
-      setSubmitError(`Complete the ${phoneAssessmentStages[missingStage]} questions before submitting.`);
-      document.querySelector(".vendor-assessment-wrap")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      return;
-    }
     if (evidenceErrors.length) {
       setSubmitError(evidenceErrors.join(" "));
       return;
@@ -362,7 +347,6 @@ function VendorInspection({
       {locked ? (
         <section className="staff-panel">
           <h2>Submitted inspection</h2>
-          <AssessmentReadout assessment={inspection?.assessment ?? pickup.assessment} />
           <div className="staff-inspection-identifiers">
             <div>
               <span>IMEI 1</span>
@@ -436,51 +420,6 @@ function VendorInspection({
             </div>
             <PhotoGrid photos={data.photos} />
           </section>
-
-          {isPhone ? (
-            <div className="vendor-assessment-wrap">
-              <PhoneAssessmentForm draft={draft} stage={stage} onChange={setDraft} />
-              <div className="vendor-assessment-nav">
-                <Button
-                  variant="outline"
-                  onClick={() => setStage((value) => Math.max(0, value - 1))}
-                  disabled={stage === 0}
-                >
-                  <ChevronLeft /> Previous
-                </Button>
-                {stage < 3 ? (
-                  <Button
-                    onClick={() => {
-                      if (phoneAssessmentStageComplete(draft, stage)) {
-                        setStage((value) => value + 1);
-                        window.scrollTo({
-                          top: document
-                            .querySelector(".vendor-assessment-wrap")
-                            ?.getBoundingClientRect().top
-                            ? window.scrollY +
-                              (document
-                                .querySelector(".vendor-assessment-wrap")
-                                ?.getBoundingClientRect().top ?? 0) -
-                              90
-                            : window.scrollY,
-                          behavior: "smooth",
-                        });
-                      } else toast.error("Answer every question on this step.");
-                    }}
-                  >
-                    Next: {phoneAssessmentStages[stage + 1]} <ChevronRight />
-                  </Button>
-                ) : (
-                  <span>{phoneAssessmentStageComplete(draft, 3) ? "All inspection questions answered" : "Answer the remaining accessories and history questions"}</span>
-                )}
-              </div>
-            </div>
-          ) : (
-            <section className="staff-panel">
-              <h2>Customer-reported condition</h2>
-              <AssessmentReadout assessment={pickup.condition} />
-            </section>
-          )}
 
           <section className="staff-panel">
             <h2>Inspection identifiers and notes</h2>

@@ -65,3 +65,6 @@ Reference coverage: 113 pages, 779 listings / 778 unique phone models across 14 
 
 - [x] Move inspection approval, commercial terms, and completion to assigned active vendors; keep Admin assignment and read-only operational detail
 - [x] Add Admin IMEI search, vendor-specific job drill-downs, and a denser operations dashboard; verified both roles on mobile and desktop, including rejection, approval and completion; 78 tests pass
+
+## Vendor inspection simplification
+- [x] Remove questionnaire entry and answer readouts from vendor pickup details; 24 tests passed and temporary signed-in vendor submission, approval, completion and mobile checks passed
