@@ -26,6 +26,7 @@ import {
   phoneAssessmentSchema,
   phoneAssessmentStageComplete,
   conditionFromPhoneAssessment,
+  derivePhoneAssessment,
   type PhoneAssessmentDraft,
 } from "@/data/devices";
 import { useSellSession, type Booking } from "./session";
@@ -425,8 +426,9 @@ export function Valuation({
                   draft={phoneAssessment}
                   stage={assessmentStage}
                   onChange={(draft) => {
-                    setPhoneAssessment(draft);
-                    const parsed = phoneAssessmentSchema.safeParse(draft);
+                    const derived = derivePhoneAssessment(draft);
+                    setPhoneAssessment(derived);
+                    const parsed = phoneAssessmentSchema.safeParse(derived);
                     if (parsed.success) setCondition(conditionFromPhoneAssessment(parsed.data));
                   }}
                 />
@@ -792,6 +794,9 @@ export function Valuation({
               </p>
             </div>
           </div>
+          {step === 2 && category === "phone" && (
+            <DeviceEvaluation assessment={phoneAssessment} />
+          )}
           {price && (
             <div className="summary-price border-t mt-5 pt-5">
               <span className="text-xs text-muted-foreground">Estimated value</span>
@@ -839,6 +844,83 @@ export function Valuation({
     </div>
   );
 }
+function DeviceEvaluation({ assessment }: { assessment: PhoneAssessmentDraft }) {
+  const yesNo = (value: boolean | undefined, positive = "Yes", negative = "No") =>
+    value === undefined ? undefined : value ? positive : negative;
+  const groups = [
+    {
+      label: "Device Details",
+      rows: [
+        ["Switches on", yesNo(assessment.on)],
+        ["Able to Make and Receive Calls", yesNo(assessment.calls)],
+        ["Touch Screen", yesNo(assessment.touch, "Working", "Not working")],
+        ["Original Screen", yesNo(assessment.originalScreen)],
+        ["Account Lock", yesNo(assessment.unlocked, "Can be removed", "Must be removed")],
+      ],
+    },
+    {
+      label: "Screen & Body",
+      rows:
+        assessment.physicalDefects === undefined
+          ? []
+          : [
+              [
+                "Defects",
+                assessment.physicalDefects.length
+                  ? assessment.physicalDefects.join(", ")
+                  : "None selected",
+              ],
+            ],
+    },
+    {
+      label: "Functional Problems",
+      rows:
+        assessment.faults === undefined
+          ? []
+          : [["Problems", assessment.faults.length ? assessment.faults.join(", ") : "None selected"]],
+    },
+    {
+      label: "Accessories & History",
+      rows: [
+        assessment.accessories === undefined
+          ? undefined
+          : [
+              "Accessories",
+              assessment.accessories.length ? assessment.accessories.join(", ") : "None selected",
+            ],
+        yesNo(assessment.bill) === undefined
+          ? undefined
+          : ["Purchase bill", yesNo(assessment.bill)],
+        assessment.age === undefined
+          ? undefined
+          : ["Phone age", ["Under 6 months", "6–12 months", "1–2 years", "Over 2 years"][assessment.age]],
+        assessment.warranty === undefined ? undefined : ["Warranty", assessment.warranty],
+      ],
+    },
+  ];
+  return (
+    <section className="device-evaluation" aria-label="Your device evaluation">
+      <h3>Device Evaluation</h3>
+      {groups.map((group) => {
+        const rows = group.rows.filter(
+          (row): row is (string | undefined)[] => Boolean(row && row[1] !== undefined),
+        );
+        if (!rows.length) return null;
+        return (
+          <div className="evaluation-group" key={group.label}>
+            <h4>{group.label}</h4>
+            {rows.map(([label, value]) => (
+              <p key={label}>
+                <span>{label}</span>
+                <strong>{value}</strong>
+              </p>
+            ))}
+          </div>
+        );
+      })}
+    </section>
+  );
+}
 function AssessmentSummary({ assessment }: { assessment: PhoneAssessmentDraft }) {
   return (
     <details className="assessment-summary">
@@ -847,7 +929,9 @@ function AssessmentSummary({ assessment }: { assessment: PhoneAssessmentDraft })
         ["Power", assessment.on ? "Switches on" : "Does not switch on"],
         ["Calls", assessment.calls ? "Working" : "Not working"],
         ["Display & touch", assessment.touch ? "Working" : "Not working"],
+        ["Original screen", assessment.originalScreen ? "Yes" : "No"],
         ["Account lock", assessment.unlocked ? "Can be removed" : "Cannot be removed yet"],
+        ["Screen & body defects", assessment.physicalDefects?.join(", ") || "None"],
         ["Screen", assessment.screen],
         ["Body", assessment.body],
         ["Main camera", assessment.camera],

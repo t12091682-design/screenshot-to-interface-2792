@@ -1,14 +1,156 @@
-import { Check, Circle, Smartphone, Camera, Package, ShieldCheck } from "lucide-react";
+import {
+  Battery,
+  BatteryMedium,
+  BatteryWarning,
+  BellOff,
+  Bluetooth,
+  Cable,
+  Camera,
+  Check,
+  Circle,
+  Code2,
+  CreditCard,
+  Droplets,
+  FileText,
+  Fingerprint,
+  Gauge,
+  Headphones,
+  Home,
+  LockKeyhole,
+  Mic,
+  Move3d,
+  Package,
+  PanelsTopLeft,
+  PhoneCall,
+  PlugZap,
+  Power,
+  Radio,
+  ScanFace,
+  ScanLine,
+  ShieldCheck,
+  Smartphone,
+  Speaker,
+  Touchpad,
+  Vibrate,
+  Volume2,
+  Wifi,
+  type LucideIcon,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
-  phonePhysicalOptions,
-  phoneCameraOptions,
   phoneFaults,
+  phonePhysicalDefects,
   phoneAccessoryOptions,
   phoneAgeOptions,
   phoneAssessmentStages,
   type PhoneAssessmentDraft,
 } from "@/data/devices";
+
+const faultIcons: Record<string, LucideIcon> = {
+  "Front Camera not working": Camera,
+  "Back Camera not working": Camera,
+  "Camera Glass Broken": Camera,
+  "Volume Button not working": Volume2,
+  "Silent Button not working": BellOff,
+  "Power Button not working": Power,
+  "Home / navigation buttons": Home,
+  "Finger Touch not working": Fingerprint,
+  "Face Sensor not working": ScanFace,
+  "Proximity Sensor not working": Gauge,
+  "Motion sensors": Move3d,
+  "WiFi not working": Wifi,
+  "Bluetooth not working": Bluetooth,
+  "SIM / network": Radio,
+  "SIM tray": CreditCard,
+  "Carrier lock": LockKeyhole,
+  "Speaker Faulty": Speaker,
+  "Audio Receiver not working": PhoneCall,
+  "Microphone not working": Mic,
+  "Headphone jack": Headphones,
+  "Charging Port not working": PlugZap,
+  "Vibrator is not working": Vibrate,
+  "Battery in Service (Health is less than 80%)": BatteryWarning,
+  "Battery Health 80-85%": BatteryMedium,
+  "Battery Faulty": Battery,
+  "Battery swollen / overheating": BatteryWarning,
+  "Water damage": Droplets,
+  "Rooted / modified software": Code2,
+};
+
+const physicalIcons: LucideIcon[] = [Smartphone, ScanLine, Smartphone, PanelsTopLeft];
+const accessoryIcons: Record<string, LucideIcon> = {
+  "Original Box": Package,
+  Charger: PlugZap,
+  "Original Earphone": Headphones,
+};
+const accessoryLabels: Record<string, string> = {
+  "Original Box": "Original Box with same IMEI",
+  Charger: "Original Charger",
+  "Original Earphone": "Original Earphones",
+};
+
+function ChoiceGrid<T extends string>({
+  options,
+  selected,
+  onChange,
+  noneLabel,
+  label,
+  kind,
+}: {
+  options: readonly T[];
+  selected: readonly T[] | undefined;
+  onChange: (selected: T[]) => void;
+  noneLabel: string;
+  label: string;
+  kind: "physical" | "fault" | "accessory";
+}) {
+  const choices = selected ?? [];
+  const toggle = (option: T) =>
+    onChange(
+      choices.includes(option) ? choices.filter((item) => item !== option) : [...choices, option],
+    );
+  return (
+    <div className={`assessment-choice-grid assessment-${kind}-grid`} role="group" aria-label={label}>
+      {options.map((option, index) => {
+        const active = choices.includes(option);
+        const Icon =
+          kind === "physical"
+            ? (physicalIcons[index] ?? Smartphone)
+            : kind === "accessory"
+              ? (accessoryIcons[option] ?? Package)
+              : (faultIcons[option] ?? Smartphone);
+        return (
+          <Button
+            key={option}
+            variant="outline"
+            aria-pressed={active}
+            className={`assessment-choice-card ${active ? "choice-selected" : ""}`}
+            onClick={() => toggle(option)}
+          >
+            <span className="assessment-card-check" aria-hidden="true">
+              {active ? <Check size={13} /> : <Circle size={15} />}
+            </span>
+            <span className="assessment-card-visual" aria-hidden="true">
+              <Icon size={54} strokeWidth={1.25} />
+            </span>
+            <span className="assessment-card-label">
+              {kind === "accessory" ? (accessoryLabels[option] ?? option) : option}
+            </span>
+          </Button>
+        );
+      })}
+      <Button
+        variant="outline"
+        aria-pressed={selected?.length === 0}
+        className={`assessment-none-card ${selected?.length === 0 ? "choice-selected" : ""}`}
+        onClick={() => onChange([])}
+      >
+        {selected?.length === 0 ? <Check size={17} /> : <Circle size={17} />}
+        {noneLabel}
+      </Button>
+    </div>
+  );
+}
 
 export function PhoneAssessmentForm({
   draft,
@@ -21,9 +163,14 @@ export function PhoneAssessmentForm({
 }) {
   const update = <K extends keyof PhoneAssessmentDraft>(key: K, value: PhoneAssessmentDraft[K]) =>
     onChange({ ...draft, [key]: value });
-  const binary = (key: "on" | "calls" | "touch" | "unlocked" | "bill", title: string) => (
-    <fieldset className="assessment-question" key={key}>
+  const binary = (
+    key: "on" | "calls" | "touch" | "originalScreen" | "unlocked" | "bill",
+    title: string,
+    detail: string,
+  ) => (
+    <fieldset className="assessment-question assessment-binary-question" key={key}>
       <legend>{title}</legend>
+      <p>{detail}</p>
       <div className="assessment-binary">
         {[true, false].map((value) => (
           <Button
@@ -33,217 +180,155 @@ export function PhoneAssessmentForm({
             className={draft[key] === value ? "choice-selected" : ""}
             onClick={() => update(key, value)}
           >
-            {draft[key] === value && <Check size={16} />}
+            <span className="assessment-radio" aria-hidden="true">
+              {draft[key] === value && <span />}
+            </span>
             {value ? "Yes" : "No"}
           </Button>
         ))}
       </div>
     </fieldset>
   );
-  const physical = (key: "screen" | "body" | "camera", title: string) => {
-    const options =
-      key === "camera"
-        ? phoneCameraOptions
-        : [
-            ...phonePhysicalOptions,
-            ...(key === "screen"
-              ? [
-                  {
-                    value: "duplicate" as const,
-                    label: "Copy / duplicate display",
-                    detail: "Replaced with a non-original screen",
-                  },
-                ]
-              : [
-                  {
-                    value: "bent" as const,
-                    label: "Body bent",
-                    detail: "The frame is bent or warped",
-                  },
-                ]),
-          ];
-    const Icon = key === "camera" ? Camera : Smartphone;
-    return (
-      <fieldset className="assessment-question" key={key}>
-        <legend>{title}</legend>
-        <div className="assessment-option-list">
-          {options.map((option) => (
-            <Button
-              key={option.value}
-              variant="outline"
-              aria-pressed={draft[key] === option.value}
-              className={`assessment-option ${draft[key] === option.value ? "choice-selected" : ""}`}
-              onClick={() => onChange({ ...draft, [key]: option.value })}
-            >
-              <Icon size={24} aria-hidden="true" />
-              <span>
-                <strong>{option.label}</strong>
-                <small>{option.detail}</small>
-              </span>
-              {draft[key] === option.value ? <Check size={18} /> : <Circle size={18} />}
-            </Button>
-          ))}
-        </div>
-      </fieldset>
-    );
-  };
+  const heading =
+    stage === 0
+      ? "Tell us more about your device?"
+      : stage === 1
+        ? "Select screen/body defects that are applicable!"
+        : stage === 2
+          ? "Functional or Physical Problems"
+          : "Do you have the following?";
+  const subheading =
+    stage === 0
+      ? "Please answer a few questions about your device."
+      : stage === 1
+        ? "Please provide correct details"
+        : stage === 2
+          ? "Please choose appropriate condition to get accurate quote"
+          : "Please select accessories which are available";
   return (
     <section className="phone-assessment" aria-label="Phone condition assessment">
       <div className="assessment-stage-label">
-        Check {stage + 1} of 4 · {phoneAssessmentStages[stage]}
+        Step {stage + 1} of 4 · {phoneAssessmentStages[stage]}
       </div>
-      <h2>
-        {
-          [
-            "Let’s start with the essentials.",
-            "Anything not working?",
-            "How does your phone look?",
-            "What comes with your phone?",
-          ][stage]
-        }
-      </h2>
+      <header className="assessment-heading">
+        <h2>{heading}</h2>
+        <p>{subheading}</p>
+      </header>
       {stage === 0 && (
-        <>
-          {binary("on", "Does your phone switch on?")}
-          {binary("calls", "Can you make and receive calls?")}
-          {binary("touch", "Does the screen and touch work properly?")}
-          {binary("unlocked", "Can you remove the screen lock and sign out of iCloud / Google?")}
+        <div className="assessment-basic-list">
+          {binary(
+            "on",
+            "Does your phone switch on?",
+            "Check that your device powers on and is ready for inspection.",
+          )}
+          {binary(
+            "calls",
+            "Are you able to make and receive calls?",
+            "Check your device for cellular network connectivity issues.",
+          )}
+          {binary(
+            "touch",
+            "Is your device's touch screen working properly?",
+            "Check the touch screen functionality of your phone.",
+          )}
+          {binary(
+            "originalScreen",
+            "Is your phone's screen original?",
+            'Pick "Yes" if screen was never changed or was changed by an Authorized Service Center. Pick "No" if screen was changed at a local shop.',
+          )}
+          {binary(
+            "unlocked",
+            "Can you remove the screen lock and sign out of iCloud / Google?",
+            "Account locks must be removed before the sale can be completed. Never share your password.",
+          )}
           {draft.unlocked === false && (
             <p className="assessment-note">
-              <ShieldCheck size={18} /> Account locks must be removed before a sale can be
-              completed. Never share your password.
+              <ShieldCheck size={18} /> You can continue the estimate, but please remove the account
+              lock before pickup.
             </p>
           )}
-        </>
+        </div>
       )}
       {stage === 1 && (
-        <fieldset className="assessment-question">
-          <legend>Which parts have a problem?</legend>
-          <div className="assessment-fault-grid">
-            {phoneFaults.map((fault) => {
-              const selected = draft.faults?.includes(fault) ?? false;
-              return (
-                <Button
-                  key={fault}
-                  variant="outline"
-                  aria-pressed={selected}
-                  className={selected ? "choice-selected" : ""}
-                  onClick={() =>
-                    update(
-                      "faults",
-                      selected
-                        ? (draft.faults?.filter((item) => item !== fault) ?? [])
-                        : [...(draft.faults ?? []), fault],
-                    )
-                  }
-                >
-                  {selected ? <Check size={16} /> : <Circle size={16} />}
-                  {fault}
-                </Button>
-              );
-            })}
-            <Button
-              variant="outline"
-              aria-pressed={draft.faults?.length === 0}
-              className={draft.faults?.length === 0 ? "choice-selected" : ""}
-              onClick={() => update("faults", [])}
-            >
-              {draft.faults?.length === 0 ? <Check size={16} /> : <Circle size={16} />}No functional
-              issues
-            </Button>
-          </div>
-        </fieldset>
+        <ChoiceGrid
+          kind="physical"
+          label="Screen and body defects"
+          options={phonePhysicalDefects}
+          selected={draft.physicalDefects}
+          onChange={(value) => update("physicalDefects", value)}
+          noneLabel="No screen or body defects"
+        />
       )}
       {stage === 2 && (
-        <>
-          {physical("screen", "How is the screen’s physical condition?")}
-          {physical("body", "How is the body’s physical condition?")}
-          {physical("camera", "What is the condition of the main camera?")}
-        </>
+        <ChoiceGrid
+          kind="fault"
+          label="Functional or physical problems"
+          options={phoneFaults}
+          selected={draft.faults}
+          onChange={(value) => update("faults", value)}
+          noneLabel="No functional or physical problems"
+        />
       )}
       {stage === 3 && (
         <>
-          <fieldset className="assessment-question">
-            <legend>What accessories are available?</legend>
-            <div className="assessment-option-list">
-              {phoneAccessoryOptions.map((accessory) => {
-                const selected = draft.accessories?.includes(accessory) ?? false;
-                return (
+          <ChoiceGrid
+            kind="accessory"
+            label="Available accessories"
+            options={phoneAccessoryOptions}
+            selected={draft.accessories}
+            onChange={(value) => update("accessories", value)}
+            noneLabel="None of these accessories"
+          />
+          <div className="assessment-history">
+            {binary(
+              "bill",
+              "Do you have a valid purchase bill?",
+              "Keep the bill ready if it is available.",
+            )}
+            <fieldset className="assessment-question">
+              <legend>How old is your phone?</legend>
+              <p>Choose the option closest to your purchase date.</p>
+              <div className="assessment-history-options">
+                {phoneAgeOptions.map((label, age) => (
                   <Button
-                    key={accessory}
+                    key={label}
                     variant="outline"
-                    aria-pressed={selected}
-                    className={`assessment-option ${selected ? "choice-selected" : ""}`}
-                    onClick={() =>
-                      update(
-                        "accessories",
-                        selected
-                          ? (draft.accessories?.filter((item) => item !== accessory) ?? [])
-                          : [...(draft.accessories ?? []), accessory],
-                      )
-                    }
+                    aria-pressed={draft.age === age}
+                    className={draft.age === age ? "choice-selected" : ""}
+                    onClick={() => update("age", age)}
                   >
-                    <Package size={22} />
-                    <span>
-                      <strong>
-                        {accessory === "Charger"
-                          ? "Original Charger"
-                          : accessory === "Original Box"
-                            ? "Box"
-                            : accessory}
-                      </strong>
+                    <span className="assessment-radio" aria-hidden="true">
+                      {draft.age === age && <span />}
                     </span>
-                    {selected ? <Check size={18} /> : <Circle size={18} />}
+                    {label}
                   </Button>
-                );
-              })}
-              <Button
-                variant="outline"
-                aria-pressed={draft.accessories?.length === 0}
-                className={`assessment-option ${draft.accessories?.length === 0 ? "choice-selected" : ""}`}
-                onClick={() => update("accessories", [])}
-              >
-                <Package size={22} />
-                <span>
-                  <strong>None of the above</strong>
-                </span>
-                {draft.accessories?.length === 0 ? <Check size={18} /> : <Circle size={18} />}
-              </Button>
-            </div>
-          </fieldset>
-          {binary("bill", "Do you have a valid purchase bill?")}
-          <fieldset className="assessment-question">
-            <legend>How old is your phone?</legend>
-            <div className="assessment-binary">
-              {phoneAgeOptions.map((label, age) => (
-                <Button
-                  key={label}
-                  variant="outline"
-                  aria-pressed={draft.age === age}
-                  className={draft.age === age ? "choice-selected" : ""}
-                  onClick={() => update("age", age)}
-                >
-                  {label}
-                </Button>
-              ))}
-            </div>
-          </fieldset>
-          <fieldset className="assessment-question">
-            <legend>Is your phone under manufacturer warranty?</legend>
-            <div className="assessment-binary">
-              {(["In warranty", "Out of warranty", "Not sure"] as const).map((value) => (
-                <Button
-                  key={value}
-                  variant="outline"
-                  aria-pressed={draft.warranty === value}
-                  className={draft.warranty === value ? "choice-selected" : ""}
-                  onClick={() => update("warranty", value)}
-                >
-                  {value}
-                </Button>
-              ))}
-            </div>
-          </fieldset>
+                ))}
+              </div>
+            </fieldset>
+            <fieldset className="assessment-question">
+              <legend>Is your phone under manufacturer warranty?</legend>
+              <p>Select your current warranty status.</p>
+              <div className="assessment-history-options">
+                {(["In warranty", "Out of warranty", "Not sure"] as const).map((value) => (
+                  <Button
+                    key={value}
+                    variant="outline"
+                    aria-pressed={draft.warranty === value}
+                    className={draft.warranty === value ? "choice-selected" : ""}
+                    onClick={() => update("warranty", value)}
+                  >
+                    <span className="assessment-radio" aria-hidden="true">
+                      {draft.warranty === value && <span />}
+                    </span>
+                    {value}
+                  </Button>
+                ))}
+              </div>
+            </fieldset>
+          </div>
+          <p className="assessment-note assessment-document-note">
+            <FileText size={18} /> Accessories, bill and warranty are verified during inspection.
+          </p>
         </>
       )}
     </section>

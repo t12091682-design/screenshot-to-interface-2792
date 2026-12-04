@@ -58,10 +58,12 @@ describe("Guest pickup requests", () => {
       calls: false,
       touch: false,
       unlocked: true,
+      originalScreen: true,
+      physicalDefects: [],
       screen: "flawless",
       body: "flawless",
       camera: "flawless",
-      faults: [],
+      faults: ["Charging Port not working"],
       accessories: ["Original Earphone"],
       bill: false,
       age: 0,
@@ -78,7 +80,10 @@ describe("Guest pickup requests", () => {
       now,
     );
     expect(result.data.assessment?.accessories).toEqual(["Original Earphone"]);
+    expect(result.data.assessment?.originalScreen).toBe(true);
+    expect(result.data.assessment?.physicalDefects).toEqual([]);
     expect(result.condition.issues).toContain("Display / touch functionality");
     expect(result.condition.issues).toContain("Calling / network functionality");
+    expect(result.condition.issues).toContain("Charging port");
   });
 });

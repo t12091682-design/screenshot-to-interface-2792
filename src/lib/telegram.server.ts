@@ -45,6 +45,8 @@ export function formatPickupNotice(n: PickupNotice) {
       "",
       "🔍 <b>Condition answers</b>",
       `Switches on: ${yn(a["on"])} · Calls: ${yn(a["calls"])} · Touch: ${yn(a["touch"])} · Unlocked: ${yn(a["unlocked"])}`,
+      `Original screen: ${yn(a["originalScreen"])}`,
+      `Screen/body defects: ${list(a["physicalDefects"])}`,
       `Screen: ${esc(a["screen"])} · Body: ${esc(a["body"])} · Camera: ${esc(a["camera"])}`,
       `Faults: ${list(a["faults"])}`,
       `Accessories: ${list(a["accessories"])}`,

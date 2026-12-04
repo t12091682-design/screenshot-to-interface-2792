@@ -154,26 +154,37 @@ export const phoneCameraOptions = [
     detail: "Spots, broken lens or blurred photos",
   },
 ] as const;
+export const phonePhysicalDefects = [
+  "Broken/scratch on device screen",
+  "Dead Spot/Visible line and Discoloration on screen",
+  "Scratch/Dent on device body",
+  "Device panel missing/broken",
+] as const;
 export const phoneFaults = [
-  "Battery health <80%",
+  "Front Camera not working",
+  "Back Camera not working",
+  "Volume Button not working",
+  "Finger Touch not working",
+  "WiFi not working",
+  "Speaker Faulty",
+  "Silent Button not working",
+  "Face Sensor not working",
+  "Power Button not working",
+  "Charging Port not working",
+  "Audio Receiver not working",
+  "Camera Glass Broken",
+  "Microphone not working",
+  "Bluetooth not working",
+  "Vibrator is not working",
+  "Proximity Sensor not working",
+  "Battery in Service (Health is less than 80%)",
+  "Battery Health 80-85%",
+  "Battery Faulty",
   "Battery swollen / overheating",
-  "Front camera",
-  "Rear camera",
-  "Speaker",
-  "Microphone",
-  "Earpiece",
-  "Face ID / Fingerprint",
-  "Charging port",
-  "Power button",
-  "Volume buttons",
   "Home / navigation buttons",
-  "Wi-Fi",
-  "Bluetooth",
   "SIM / network",
   "SIM tray",
-  "Vibration",
   "Headphone jack",
-  "Proximity sensor",
   "Motion sensors",
   "Water damage",
   "Rooted / modified software",
@@ -190,7 +201,12 @@ export const phoneAssessmentSchema = z.object({
   on: z.boolean(),
   calls: z.boolean(),
   touch: z.boolean(),
+  originalScreen: z.boolean(),
   unlocked: z.boolean(),
+  physicalDefects: z
+    .array(z.enum(phonePhysicalDefects))
+    .max(phonePhysicalDefects.length)
+    .refine((items) => new Set(items).size === items.length),
   screen: z.enum(["flawless", "good", "average", "below-average", "duplicate"]),
   body: z.enum(["flawless", "good", "average", "below-average", "bent"]),
   camera: z.enum(["flawless", "good", "average", "below-average"]),
@@ -209,28 +225,68 @@ export const phoneAssessmentSchema = z.object({
 export type PhoneAssessment = z.infer<typeof phoneAssessmentSchema>;
 export type PhoneAssessmentDraft = Partial<PhoneAssessment>;
 export const phoneAssessmentStages = [
-  "Basic checks",
-  "Functional issues",
-  "Physical condition",
-  "Accessories & age",
+  "Device details",
+  "Screen & body",
+  "Functional problems",
+  "Accessories & history",
 ] as const;
+export function derivePhoneAssessment(draft: PhoneAssessmentDraft): PhoneAssessmentDraft {
+  const next = { ...draft };
+  if (draft.originalScreen !== undefined || draft.physicalDefects !== undefined) {
+    const defects = draft.physicalDefects ?? [];
+    const hasScreenDefect = defects.some((defect) => defect.includes("screen"));
+    const hasBodyDefect = defects.some(
+      (defect) => defect.includes("body") || defect.includes("panel"),
+    );
+    next.screen = hasScreenDefect
+      ? "below-average"
+      : draft.originalScreen === false
+        ? "duplicate"
+        : "flawless";
+    next.body = hasBodyDefect ? "below-average" : "flawless";
+  }
+  if (draft.faults !== undefined) {
+    next.camera = draft.faults.some((fault) =>
+      ["Front Camera not working", "Back Camera not working", "Camera Glass Broken"].includes(
+        fault,
+      ),
+    )
+      ? "below-average"
+      : "flawless";
+  }
+  return next;
+}
 export function phoneAssessmentStageComplete(draft: PhoneAssessmentDraft, stage: number) {
+  const derived = derivePhoneAssessment(draft);
   if (stage === 0)
-    return [draft.on, draft.calls, draft.touch, draft.unlocked].every(
+    return [draft.on, draft.calls, draft.touch, draft.originalScreen, draft.unlocked].every(
       (answer) => typeof answer === "boolean",
     );
-  if (stage === 1) return draft.faults !== undefined;
-  if (stage === 2) return Boolean(draft.screen && draft.body && draft.camera);
-  if (stage === 3) return phoneAssessmentSchema.safeParse(draft).success;
+  if (stage === 1) return draft.physicalDefects !== undefined;
+  if (stage === 2) return draft.faults !== undefined;
+  if (stage === 3) return phoneAssessmentSchema.safeParse(derived).success;
   return false;
 }
 export function conditionFromPhoneAssessment(input: unknown): Condition {
-  const assessment = phoneAssessmentSchema.parse(input);
+  const assessment = phoneAssessmentSchema.parse(
+    typeof input === "object" && input !== null
+      ? derivePhoneAssessment(input as PhoneAssessmentDraft)
+      : input,
+  );
   const issues = new Set<string>();
   for (const fault of assessment.faults) {
     if (fault in issueDeductions) issues.add(fault);
-    if (["Speaker", "Microphone", "Earpiece"].includes(fault)) issues.add("Speaker / Mic");
-    if (["Front camera", "Rear camera"].includes(fault)) issues.add("Camera fault");
+    if (fault === "Battery in Service (Health is less than 80%)")
+      issues.add("Battery health <80%");
+    if (["Speaker Faulty", "Audio Receiver not working", "Microphone not working"].includes(fault))
+      issues.add("Speaker / Mic");
+    if (
+      ["Front Camera not working", "Back Camera not working", "Camera Glass Broken"].includes(fault)
+    )
+      issues.add("Camera fault");
+    if (["Finger Touch not working", "Face Sensor not working"].includes(fault))
+      issues.add("Face ID / Fingerprint");
+    if (fault === "Charging Port not working") issues.add("Charging port");
   }
   if (assessment.camera === "average" || assessment.camera === "below-average")
     issues.add("Camera fault");

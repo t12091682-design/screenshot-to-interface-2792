@@ -2681,36 +2681,81 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); }
   .device-film-hero h1 { font-size: 30px; }
 }
 
-/* Staged phone condition assessment */
-.assessment-stage-label { margin-top: 26px; color: var(--primary); font-size: 13px; font-weight: 600; }
-.phone-assessment h2 { margin-top: 10px; }
-.assessment-question { border: 0; padding: 24px 0; margin: 0; min-width: 0; border-bottom: 1px solid var(--border); }
-.assessment-question legend { float: left; width: 100%; margin-bottom: 16px; font-family: var(--font-display); font-size: 17px; font-weight: 650; line-height: 1.5; }
-.assessment-question legend + div { clear: both; }
-.assessment-binary { display: flex; flex-wrap: wrap; gap: 10px; }
-.assessment-binary button { min-width: 100px; min-height: 46px; height: auto; white-space: normal; }
-.assessment-option-list { display: grid; gap: 10px; }
-.assessment-option-list .assessment-option { display: grid; grid-template-columns: 26px minmax(0, 1fr) 18px; gap: 14px; width: 100%; height: auto; min-height: 74px; padding: 14px 18px; border-radius: 8px; text-align: left; white-space: normal; }
-.assessment-option > svg { color: var(--primary); }
-.assessment-option strong { display: block; font-size: 16px; font-weight: 600; line-height: 1.4; }
-.assessment-option small { display: block; color: var(--muted-foreground); font-size: 14px; font-weight: 400; margin-top: 3px; line-height: 1.45; }
-.assessment-fault-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.assessment-fault-grid button { justify-content: flex-start; height: auto; min-height: 52px; padding: 12px; white-space: normal; text-align: left; border-radius: 8px; line-height: 1.4; }
-.assessment-fault-grid button svg { flex-shrink: 0; color: var(--primary); }
-.assessment-note { display: flex; gap: 10px; color: var(--muted-foreground); font-size: 14px; line-height: 1.6; margin-block: 18px; }
+/* Cashify-style staged phone assessment, using CellZ colors and typography. */
+.phone-assessment { padding: 28px 32px 32px; border: 1px solid var(--border); border-radius: 12px; background: var(--background); }
+.assessment-stage-label { color: var(--primary); font-size: 12px; font-weight: 650; text-align: center; }
+.assessment-heading { margin-bottom: 26px; text-align: center; }
+.valuation-main .phone-assessment .assessment-heading h2 { margin: 10px 0 12px; font-size: 21px; font-weight: 550; line-height: 1.35; }
+.assessment-heading p { color: var(--muted-foreground); font-size: 14px; line-height: 1.55; }
+.assessment-question { min-width: 0; margin: 0 0 24px; padding: 0 0 24px; border: 0; border-bottom: 1px solid var(--border); }
+.assessment-question:last-child { margin-bottom: 0; border-bottom: 0; }
+.assessment-question legend { float: left; width: 100%; margin-bottom: 6px; font-family: var(--font-sans); font-size: 16px; font-weight: 650; line-height: 1.45; }
+.assessment-question > p { clear: both; color: var(--muted-foreground); font-size: 13px; line-height: 1.55; }
+.assessment-question > p + div { clear: both; }
+.assessment-binary { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; }
+.assessment-binary button { justify-content: flex-start; width: 192px; min-height: 42px; height: auto; padding: 10px 14px; border-radius: 6px; background: var(--secondary); font-size: 14px; font-weight: 500; white-space: normal; }
+.assessment-binary button.choice-selected { background: var(--accent); }
+.assessment-radio { display: grid; place-items: center; flex: 0 0 auto; width: 20px; height: 20px; border: 1px solid var(--border); border-radius: 50%; background: var(--background); }
+.choice-selected .assessment-radio { border-color: var(--primary); }
+.assessment-radio > span { width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
+.assessment-choice-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 12px; }
+.assessment-choice-grid .assessment-choice-card { position: relative; display: flex; flex-direction: column; justify-content: stretch; width: 100%; min-width: 0; height: auto; min-height: 206px; padding: 0; overflow: hidden; border-radius: 6px; background: var(--background); text-align: center; white-space: normal; }
+.assessment-choice-grid .assessment-choice-card.choice-selected { border-color: var(--primary); background: var(--accent); box-shadow: inset 0 0 0 1px var(--primary); }
+.assessment-card-visual { display: flex; align-items: center; justify-content: center; flex: 1; width: 100%; min-height: 128px; padding: 24px 12px 16px; color: var(--foreground); background: var(--background); }
+.assessment-card-visual svg { width: 54px; height: 54px; color: var(--foreground); }
+.choice-selected .assessment-card-visual svg { color: var(--primary); }
+.assessment-card-label { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 76px; padding: 12px 10px; background: var(--secondary); font-size: 13px; font-weight: 550; line-height: 1.35; overflow-wrap: anywhere; }
+.choice-selected .assessment-card-label { background: var(--accent); }
+.assessment-card-check { position: absolute; z-index: 1; top: 9px; right: 9px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; color: var(--primary); }
+.choice-selected .assessment-card-check { color: var(--primary-foreground); background: var(--primary); }
+.assessment-choice-grid .assessment-none-card { grid-column: 1 / -1; justify-content: center; min-height: 44px; height: auto; padding: 10px 14px; border-radius: 6px; font-size: 14px; font-weight: 550; }
+.assessment-choice-grid .assessment-none-card.choice-selected { background: var(--accent); }
+.assessment-history { margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--border); }
+.assessment-history-options { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.assessment-history-options button { justify-content: flex-start; min-height: 42px; height: auto; padding: 10px 14px; border-radius: 6px; background: var(--secondary); font-size: 14px; font-weight: 500; white-space: normal; }
+.assessment-history-options button.choice-selected { background: var(--accent); }
+.assessment-note { display: flex; gap: 10px; color: var(--muted-foreground); font-size: 13px; line-height: 1.6; margin-block: 18px; }
 .assessment-note svg { flex-shrink: 0; color: var(--primary); margin-top: 3px; }
+.assessment-document-note { margin-bottom: 0; }
+.device-evaluation { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--border); }
+.device-evaluation h3 { margin-bottom: 20px; font-family: var(--font-sans); font-size: 18px; font-weight: 550; }
+.evaluation-group { margin-top: 20px; }
+.evaluation-group h4 { margin-bottom: 10px; color: var(--muted-foreground); font-family: var(--font-sans); font-size: 13px; font-weight: 450; }
+.evaluation-group p { position: relative; margin: 9px 0; padding-left: 18px; color: var(--muted-foreground); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.evaluation-group p::before { content: ""; position: absolute; top: 7px; left: 3px; width: 5px; height: 5px; border-radius: 50%; background: var(--primary); }
+.evaluation-group strong { display: block; margin-top: 2px; color: var(--muted-foreground); font-weight: 400; }
 .assessment-summary { margin-block: 24px; border-block: 1px solid var(--border); padding-block: 16px; }
 .assessment-summary summary { cursor: pointer; font-family: var(--font-display); font-weight: 600; }
 .assessment-summary .breakdown-row { gap: 16px; font-size: 14px; }
 .assessment-summary .breakdown-row > span { flex-shrink: 0; }
 .assessment-summary .breakdown-row strong { text-align: right; font-weight: 500; overflow-wrap: anywhere; }
+@media (max-width: 1100px) {
+  .assessment-choice-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 800px) and (min-width: 641px) {
+  .assessment-choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 640px) {
   .valuation-main:has(.phone-assessment), .assessment-question { scroll-margin-top: 124px; }
-  .assessment-question legend { font-size: 16px; }
-  .assessment-option-list .assessment-option { padding: 13px 12px; gap: 10px; }
-  .assessment-option strong { font-size: 15px; }
-  .assessment-option small { font-size: 13px; }
-  .assessment-fault-grid { grid-template-columns: 1fr; }
-  .assessment-binary button { flex: 1; }
+  .phone-assessment { padding: 22px 16px 24px; border-radius: 10px; }
+  .valuation-main .phone-assessment .assessment-heading h2 { font-size: 19px; }
+  .assessment-heading { margin-bottom: 24px; }
+  .assessment-heading p { font-size: 13px; }
+  .assessment-question legend { font-size: 15px; }
+  .assessment-question > p { font-size: 13px; }
+  .assessment-binary { gap: 10px; }
+  .assessment-binary button { flex: 1; width: auto; min-width: 0; }
+  .assessment-choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .assessment-choice-grid .assessment-choice-card { min-height: 174px; }
+  .assessment-card-visual { min-height: 104px; padding: 22px 10px 12px; }
+  .assessment-card-visual svg { width: 44px; height: 44px; }
+  .assessment-card-label { min-height: 70px; padding: 10px 8px; font-size: 12px; }
+  .assessment-history-options { display: grid; grid-template-columns: 1fr; }
+  .assessment-history-options button { width: 100%; }
+  .device-evaluation { display: none; }
   .assessment-summary .breakdown-row { font-size: 13px; }
+}
+@media (max-width: 350px) {
+  .phone-assessment { padding-inline: 12px; }
+  .assessment-card-label { font-size: 11px; }
 }

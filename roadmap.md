@@ -50,3 +50,7 @@ Reference coverage: 113 pages, 779 listings / 778 unique phone models across 14 
 ## Price reveal
 - [x] Remove upfront price amounts from browsing and search across all pages
 - [x] Show valuations only after Get My Price; verified phone, laptop, tablet and watch flows at 390px, 855px and 1280px; returning to condition hides the quote; 27 tests pass
+
+## Cashify-style assessment
+- [x] Match the researched Cashify question sequence, option cards and live evaluation summary while retaining CellZ branding and safety questions
+- [x] Preserve existing quote rules, store and forward every new answer, and verify the complete flow at 390px and 1280px; 68 tests pass
