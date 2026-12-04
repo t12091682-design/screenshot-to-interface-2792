@@ -1,19 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Valuation } from "@/components/sellmyphone/valuation";
 export const Route = createFileRoute("/sell/$category")({
-  validateSearch: (search: Record<string, unknown>): { device?: string; brand?: string; q?: string } => ({
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { device?: string; brand?: string; q?: string } => ({
     ...(typeof search["device"] === "string" ? { device: search["device"] } : {}),
     ...(typeof search["brand"] === "string" ? { brand: search["brand"] } : {}),
     ...(typeof search["q"] === "string" ? { q: search["q"] } : {}),
   }),
   head: ({ params }) => ({
     meta: [
-      { title: `Sell Your ${params.category} — SellMyPhone Instant Quote` },
+      { title: `Sell Your ${params.category} — CellZ Instant Quote` },
       {
         name: "description",
         content: `Calculate your ${params.category} resale price and schedule free doorstep pickup.`,
       },
-      { property: "og:title", content: `Sell Your ${params.category} with SellMyPhone` },
+      { property: "og:title", content: `Sell Your ${params.category} with CellZ` },
       {
         property: "og:description",
         content:

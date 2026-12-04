@@ -3,13 +3,13 @@ import { Home } from "@/components/sellmyphone/home";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "SellMyPhone — Sell Your Old Phone for Instant Payment" },
+      { title: "CellZ — Sell Your Old Phone for Instant Payment" },
       {
         name: "description",
         content:
           "Get an instant quote for your phone, laptop, tablet or smartwatch. Free doorstep pickup across Delhi NCR and Aligarh.",
       },
-      { property: "og:title", content: "SellMyPhone — Your Old Tech. Your Next Payday." },
+      { property: "og:title", content: "CellZ — Your Old Tech. Your Next Payday." },
       {
         property: "og:description",
         content: "Transparent device quotes, free doorstep pickup and instant payment.",

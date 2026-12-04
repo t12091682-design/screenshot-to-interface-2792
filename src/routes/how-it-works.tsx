@@ -5,13 +5,13 @@ import { ArrowRight } from "lucide-react";
 export const Route = createFileRoute("/how-it-works")({
   head: () => ({
     meta: [
-      { title: "How Selling Works — SellMyPhone" },
+      { title: "How Selling Works — CellZ" },
       {
         name: "description",
         content:
           "Get a price, schedule free pickup and receive payment after inspection. Learn how to prepare your device.",
       },
-      { property: "og:title", content: "Three Simple Steps — SellMyPhone" },
+      { property: "og:title", content: "Three Simple Steps — CellZ" },
       {
         property: "og:description",
         content: "A transparent device quote, convenient doorstep pickup and on-the-spot payment.",

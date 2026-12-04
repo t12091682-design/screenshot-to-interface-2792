@@ -1,4 +1,4 @@
-# SellMyPhone
+# CellZ
 - [x] Replace phone assessment with reference-based screen, body, camera, faults, accessories and age questions; verified at 320px, 390px and desktop through quote and simulated booking. Additional faults and warranty are recorded for inspection without inventing new deduction rates.
 - [x] Replace generic storage choices across 788 listings with sourced model capacities and verify selection; 773 listings use the reference catalogue, remaining entries use manufacturer/published specs. Full independent manufacturer verification of reference entries is not completed.
 - [x] Refine mobile homepage headline and video framing; verify playback and search at phone and preview widths
@@ -10,7 +10,7 @@
 - [x] Support number supplied: 7011915651 — wire to Quick Call and footer
 
 - [ ] Support email and registered office — awaiting user details
-- [ ] Live transactions — real verification, dispatch and payment services are not connected; current requested account and OTP are simulated
+- [ ] Dispatch and payments — guest requests are now stored, but pickup confirmation, dispatch and payment services require operational setup
 - [ ] Legal policies and public business metrics — awaiting business approval/verification
 
 ## Reference-site improvements
@@ -41,3 +41,8 @@ Reference coverage: 113 pages, 779 listings / 778 unique phone models across 14 
 - [x] Upgrade global search with product photos, clearer results, keyboard controls and full-results browsing
 - [x] Apply Apple-style typography, colors, surfaces and restrained motion across all routes
 - [x] Verify search, model/variant selection and complete mobile booking flow
+
+## CellZ guest pickup requests
+- [x] Rename branding to CellZ and remove sign-in/account access
+- [x] Store guest pickup requests and show a dedicated success page
+- [x] Verify guest request submission, stored assessment, confirmation download and mobile/desktop layout; 60 tests pass

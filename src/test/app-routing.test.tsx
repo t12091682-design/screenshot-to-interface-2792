@@ -14,4 +14,12 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+  it("provides a dedicated guest pickup success page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/pickup-success").at(-1)?.routeId).toBe("/pickup-success");
+  });
+  it("does not expose the removed account route", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/account").at(-1)?.routeId).toBe(rootRouteId);
+  });
 });

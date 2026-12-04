@@ -14,23 +14,17 @@ export interface Booking {
   assessment?: PhoneAssessment;
 }
 const Context = createContext<{
-  signedIn: boolean;
-  signIn: () => void;
   bookings: Booking[];
   addBooking: (booking: Booking) => void;
-}>({ signedIn: false, signIn: () => {}, bookings: [], addBooking: () => {} });
+}>({ bookings: [], addBooking: () => {} });
 export function SellSession({ children }: { children: ReactNode }) {
-  const [signedIn, setSignedIn] = useState(false);
   const [bookings, setBookings] = useState<Booking[]>([]);
   return (
     <Context.Provider
       value={{
-        signedIn,
-        signIn: () => setSignedIn(true),
         bookings,
         addBooking: (booking) => {
           setBookings((old) => [...old, booking]);
-          setSignedIn(true);
         },
       }}
     >
@@ -42,7 +36,7 @@ export const useSellSession = () => useContext(Context);
 export function downloadReceipt(booking: Booking) {
   const file = new Blob(
     [
-      `SELLMYPHONE — DEMO PICKUP CONFIRMATION\n\nBooking: ${booking.id}\nSeller: ${booking.name}\nDevice: ${booking.device}\nEstimated payout: ₹${booking.total}\nPickup: ${booking.date}, ${booking.slot}\nAddress: ${booking.address}, ${booking.pincode}\nPayment mode: ${booking.payment}\n\nThis is a simulated pickup confirmation, not a completed sale receipt.\nSupport: +91 7011915651`,
+      `CellZ — PICKUP REQUEST\n\nRequest: ${booking.id}\nSeller: ${booking.name}\nDevice: ${booking.device}\nEstimated payout: ₹${booking.total}\nPreferred pickup: ${booking.date}, ${booking.slot}\nAddress: ${booking.address}, ${booking.pincode}\nPayment preference: ${booking.payment}\n\nRequest received. Your preferred time is subject to confirmation by our team. No payment has been made.\nSupport: +91 7011915651`,
     ],
     { type: "text/plain;charset=utf-8" },
   );

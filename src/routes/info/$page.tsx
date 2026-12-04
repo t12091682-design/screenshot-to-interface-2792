@@ -6,11 +6,11 @@ const pages: Record<
 > = {
   "about-us": {
     title: "A second life for your tech.",
-    description: "Meet SellMyPhone, a simpler way to sell used devices in India.",
+    description: "Meet CellZ, a simpler way to sell used devices in India.",
     sections: [
       {
         title: "Built around you",
-        text: "SellMyPhone makes selling phones, laptops, tablets and smartwatches straightforward. Get a condition-based estimate, choose a pickup window and receive payment after inspection.",
+        text: "CellZ makes selling phones, laptops, tablets and smartwatches straightforward. Get a condition-based estimate, choose a pickup window and receive payment after inspection.",
       },
       {
         title: "Better for the planet",
@@ -20,17 +20,17 @@ const pages: Record<
   },
   "our-story": {
     title: "Old tech. New beginnings.",
-    description: "The idea behind SellMyPhone.",
+    description: "The idea behind CellZ.",
     sections: [
       {
         title: "A simpler idea",
-        text: "Selling a device should not mean endless negotiations, uncertain prices or travelling across the city. SellMyPhone brings a transparent evaluation and doorstep pickup into one experience.",
+        text: "Selling a device should not mean endless negotiations, uncertain prices or travelling across the city. CellZ brings a transparent evaluation and doorstep pickup into one experience.",
       },
     ],
   },
   "contact-us": {
     title: "Let’s talk.",
-    description: "Contact the SellMyPhone support team.",
+    description: "Contact the CellZ support team.",
     sections: [
       {
         title: "Call our team",
@@ -52,17 +52,17 @@ const pages: Record<
       },
       {
         title: "Payment concerns",
-        text: "This demo does not process payments. For a real sale, confirm the payment amount and receipt before handing over the device. Refund and dispute terms require business approval before launch.",
+        text: "This website does not process payments online. For a real sale, confirm the payment amount and receipt before handing over the device. Refund and dispute terms require business approval before launch.",
       },
     ],
   },
   privacy: {
     title: "Privacy policy",
-    description: "Draft privacy information for SellMyPhone.",
+    description: "Draft privacy information for CellZ.",
     sections: [
       {
         title: "Information used for pickup",
-        text: "Pickup requests include your name, phone number, address, device details and preferred pickup time. This demonstration keeps bookings only in the active app session and does not send an SMS or dispatch a pickup.",
+        text: "Pickup requests include your name, phone number, address, device details and preferred pickup time. CellZ securely stores these requests so the team can review and arrange pickup. No SMS is sent automatically; submitting a request does not confirm an appointment.",
       },
       {
         title: "Protect your personal data",
@@ -87,8 +87,8 @@ const pages: Record<
         text: "Only sell a device you own and have the right to transfer. Remove account locks and provide proof of purchase where available.",
       },
       {
-        title: "Demonstration limitations",
-        text: "Verification, account access, pickup scheduling and payments in this app are simulated. Business-approved terms, registered entity details and transaction policies are required before launch.",
+        title: "Pickup requests and payment",
+        text: "No account or sign-in is required to submit a pickup request. Preferred dates and times are subject to confirmation; dispatch and payments are not automated. Business-approved terms, registered entity details and transaction policies are required before launch.",
       },
     ],
   },
@@ -97,8 +97,8 @@ const pages: Record<
     description: "Draft cookie and browser information.",
     sections: [
       {
-        title: "Current demonstration",
-        text: "This app uses temporary in-memory state for the demo account and bookings. Refreshing the page clears that state. No advertising tracking has been added.",
+        title: "Current services",
+        text: "Pickup requests are stored securely. Confirmation details stay visible during the current visit; refreshing may clear the on-screen details, but does not delete your request. No advertising tracking has been added.",
       },
       {
         title: "Future services",
@@ -112,12 +112,12 @@ export const Route = createFileRoute("/info/$page")({
     const page = pages[params.page];
     return {
       meta: [
-        { title: `${page?.title ?? "Information"} — SellMyPhone` },
-        { name: "description", content: page?.description ?? "SellMyPhone customer information." },
-        { property: "og:title", content: `${page?.title ?? "Information"} — SellMyPhone` },
+        { title: `${page?.title ?? "Information"} — CellZ` },
+        { name: "description", content: page?.description ?? "CellZ customer information." },
+        { property: "og:title", content: `${page?.title ?? "Information"} — CellZ` },
         {
           property: "og:description",
-          content: page?.description ?? "SellMyPhone customer information.",
+          content: page?.description ?? "CellZ customer information.",
         },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
@@ -132,7 +132,7 @@ function Info() {
   return (
     <div className="container-smp">
       <article className="info-page">
-        <div className="section-kicker">SellMyPhone</div>
+        <div className="section-kicker">CellZ</div>
         <h1>{content?.title ?? "Page not found"}</h1>
         {["privacy", "terms", "cookies", "cancellation"].includes(page) && (
           <span className="eyebrow mt-4">Draft — pending business review</span>

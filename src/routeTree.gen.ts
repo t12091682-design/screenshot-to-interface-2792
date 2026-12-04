@@ -10,8 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AccountRouteImport } from './routes/account'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
+import { Route as PickupSuccessRouteImport } from './routes/pickup-success'
 import { Route as InfoPageRouteImport } from './routes/info/$page'
 import { Route as SellCategoryRouteImport } from './routes/sell/$category'
 
@@ -20,14 +20,14 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AccountRoute = AccountRouteImport.update({
-  id: '/account',
-  path: '/account',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const HowItWorksRoute = HowItWorksRouteImport.update({
   id: '/how-it-works',
   path: '/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PickupSuccessRoute = PickupSuccessRouteImport.update({
+  id: '/pickup-success',
+  path: '/pickup-success',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InfoPageRoute = InfoPageRouteImport.update({
@@ -43,45 +43,54 @@ const SellCategoryRoute = SellCategoryRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/account': typeof AccountRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/pickup-success': typeof PickupSuccessRoute
   '/info/$page': typeof InfoPageRoute
   '/sell/$category': typeof SellCategoryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/account': typeof AccountRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/pickup-success': typeof PickupSuccessRoute
   '/info/$page': typeof InfoPageRoute
   '/sell/$category': typeof SellCategoryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/account': typeof AccountRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/pickup-success': typeof PickupSuccessRoute
   '/info/$page': typeof InfoPageRoute
   '/sell/$category': typeof SellCategoryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/account' | '/how-it-works' | '/info/$page' | '/sell/$category'
+    | '/'
+    | '/how-it-works'
+    | '/pickup-success'
+    | '/info/$page'
+    | '/sell/$category'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/account' | '/how-it-works' | '/info/$page' | '/sell/$category'
+  to:
+    | '/'
+    | '/how-it-works'
+    | '/pickup-success'
+    | '/info/$page'
+    | '/sell/$category'
   id:
     | '__root__'
     | '/'
-    | '/account'
     | '/how-it-works'
+    | '/pickup-success'
     | '/info/$page'
     | '/sell/$category'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AccountRoute: typeof AccountRoute
   HowItWorksRoute: typeof HowItWorksRoute
+  PickupSuccessRoute: typeof PickupSuccessRoute
   InfoPageRoute: typeof InfoPageRoute
   SellCategoryRoute: typeof SellCategoryRoute
 }
@@ -95,18 +104,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/account': {
-      id: '/account'
-      path: '/account'
-      fullPath: '/account'
-      preLoaderRoute: typeof AccountRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/how-it-works': {
       id: '/how-it-works'
       path: '/how-it-works'
       fullPath: '/how-it-works'
       preLoaderRoute: typeof HowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pickup-success': {
+      id: '/pickup-success'
+      path: '/pickup-success'
+      fullPath: '/pickup-success'
+      preLoaderRoute: typeof PickupSuccessRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/info/$page': {
@@ -128,8 +137,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AccountRoute: AccountRoute,
   HowItWorksRoute: HowItWorksRoute,
+  PickupSuccessRoute: PickupSuccessRoute,
   InfoPageRoute: InfoPageRoute,
   SellCategoryRoute: SellCategoryRoute,
 }

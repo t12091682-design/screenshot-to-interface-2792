@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowLeft,
@@ -7,7 +7,6 @@ import {
   ShieldCheck,
   CheckCircle2,
   Truck,
-  Download,
   Smartphone,
   Search,
   X,
@@ -30,7 +29,10 @@ import {
   conditionFromPhoneAssessment,
   type PhoneAssessmentDraft,
 } from "@/data/devices";
-import { useSellSession, downloadReceipt, type Booking } from "./session";
+import { useSellSession, type Booking } from "./session";
+import { useServerFn } from "@tanstack/react-start";
+import { requestPickup } from "@/lib/pickup.functions";
+import { pickupToday } from "@/data/pickup-request";
 import { BrandMark } from "./brand-mark";
 import { DeviceImage } from "./device-image";
 import { browseDevices, cataloguePageSize } from "@/data/catalogue";
@@ -70,11 +72,11 @@ export function Valuation({
   const [promo, setPromo] = useState("");
   const [applied, setApplied] = useState("");
   const [promoError, setPromoError] = useState("");
-  const [sent, setSent] = useState(false);
-  const [otp, setOtp] = useState("");
-  const [verified, setVerified] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submissionKey, setSubmissionKey] = useState("");
+  const sendRequest = useServerFn(requestPickup);
+  const navigate = useNavigate();
   const [error, setError] = useState("");
-  const [booking, setBooking] = useState<Booking>();
   const { addBooking } = useSellSession();
   const [form, setForm] = useState({
     name: "",
@@ -84,14 +86,9 @@ export function Valuation({
     date: "",
     slot: timeSlots[0] ?? "",
     payment: "Instant UPI",
-    paymentDetail: "",
   });
   const update = (key: keyof typeof form, value: string) => {
     setForm((old) => ({ ...old, [key]: value }));
-    if (key === "mobile") {
-      setVerified(false);
-      setSent(false);
-    }
   };
   const price = device ? quote(device, storage, condition, applied) : undefined;
   const eligibleBrands = brands.filter((b) =>
@@ -109,39 +106,43 @@ export function Valuation({
       ...old,
       [key]: old[key].includes(item) ? old[key].filter((s) => s !== item) : [...old[key], item],
     }));
-  function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!device || !price) return;
-    if (!verified) {
-      setError("Verify your mobile number before booking.");
-      return;
-    }
-    if (!serviceable(form.pincode)) {
-      setError("Please enter a supported Delhi NCR or Aligarh pincode.");
-      return;
-    }
-    const today = new Date().toLocaleDateString("en-CA");
-    if (form.date < today) {
-      setError("Choose today or a future pickup date.");
-      return;
-    }
-    const result: Booking = {
-      id: `SMP-${new Date().getFullYear()}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
-      device: `${device.name} · ${storage}`,
-      total: price.total,
-      name: form.name,
-      mobile: form.mobile,
-      address: form.address,
-      pincode: form.pincode,
-      date: form.date,
-      slot: form.slot,
-      payment: form.payment,
-      ...(category === "phone" ? { assessment: phoneAssessmentSchema.parse(phoneAssessment) } : {}),
-    };
-    addBooking(result);
-    setBooking(result);
-    setStep(5);
+    if (!device || !price || submitting) return;
     setError("");
+    setSubmitting(true);
+    const key = submissionKey || crypto.randomUUID();
+    setSubmissionKey(key);
+    try {
+      const assessment =
+        category === "phone" ? phoneAssessmentSchema.parse(phoneAssessment) : undefined;
+      const result = await sendRequest({
+        data: {
+          submissionKey: key,
+          deviceId: device.id,
+          storage,
+          ...form,
+          promo: applied === "BONUS500" ? "BONUS500" : "",
+          condition,
+          ...(assessment ? { assessment } : {}),
+        },
+      });
+      const booking: Booking = {
+        id: result.reference,
+        device: `${device.name} · ${storage}`,
+        total: result.total,
+        ...form,
+        ...(assessment ? { assessment } : {}),
+      };
+      addBooking(booking);
+      await navigate({ to: "/pickup-success", search: { reference: result.reference } });
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "We couldn’t save your request. Please try again.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
   }
   return (
     <div className="container-smp">
@@ -372,12 +373,10 @@ export function Valuation({
                           setDevice(d);
                           setStorage(d.storage[0] ?? "");
                           requestAnimationFrame(() =>
-                            document
-                              .getElementById("selected-device")
-                              ?.scrollIntoView({
-                                block: "center",
-                                behavior: reduced ? "instant" : "smooth",
-                              }),
+                            document.getElementById("selected-device")?.scrollIntoView({
+                              block: "center",
+                              behavior: reduced ? "instant" : "smooth",
+                            }),
                           );
                         }}
                       >
@@ -603,7 +602,8 @@ export function Valuation({
                 <>
                   <h2>Your doorstep. Your time.</h2>
                   <p className="text-xs text-muted-foreground mb-5">
-                    Demo booking · OTP and pickup are simulated; no real pickup is dispatched.
+                    Enter your details to request a pickup. Your preferred time will be confirmed by
+                    our team.
                   </p>
                   <form id="pickup-form" onSubmit={submit}>
                     <div className="booking-form">
@@ -628,54 +628,6 @@ export function Valuation({
                           inputMode="tel"
                         />
                       </Field>
-                      <div className="wide">
-                        {!verified ? (
-                          <>
-                            <Button
-                              type="button"
-                              variant="outline"
-                              disabled={!/^[6-9]\d{9}$/.test(form.mobile)}
-                              onClick={() => setSent(true)}
-                            >
-                              Send demo OTP
-                            </Button>
-                            {sent && (
-                              <div className="mt-3">
-                                <p className="text-xs text-muted-foreground mb-2">
-                                  Simulation only: use code 123456. No SMS is sent.
-                                </p>
-                                <div className="flex gap-2">
-                                  <input
-                                    aria-label="Verification code"
-                                    placeholder="6-digit code"
-                                    maxLength={6}
-                                    inputMode="numeric"
-                                    autoComplete="one-time-code"
-                                    value={otp}
-                                    onChange={(e) => setOtp(e.target.value)}
-                                  />
-                                  <Button
-                                    type="button"
-                                    onClick={() => {
-                                      if (otp === "123456") {
-                                        setVerified(true);
-                                        setError("");
-                                      } else setError("Incorrect demo code. Enter 123456.");
-                                    }}
-                                  >
-                                    Verify
-                                  </Button>
-                                </div>
-                              </div>
-                            )}
-                          </>
-                        ) : (
-                          <span className="eyebrow">
-                            <CheckCircle2 size={14} />
-                            Mobile verified for this demo
-                          </span>
-                        )}
-                      </div>
                       <div className="wide">
                         <Field label="Pickup address">
                           <textarea
@@ -712,7 +664,7 @@ export function Valuation({
                           required
                           aria-label="Pickup date"
                           type="date"
-                          min={new Date().toLocaleDateString("en-CA")}
+                          min={pickupToday()}
                           value={form.date}
                           onChange={(e) => update("date", e.target.value)}
                         />
@@ -757,45 +709,6 @@ export function Valuation({
                   </form>
                 </>
               )}
-              {step === 5 && booking && (
-                <>
-                  <CheckCircle2 className="text-primary mt-8" size={48} />
-                  <h2>Your demo pickup is booked!</h2>
-                  <p className="text-muted-foreground">
-                    Booking <strong className="text-foreground">{booking.id}</strong>
-                  </p>
-                  <div className="mt-6">
-                    {[
-                      ["Device", booking.device],
-                      ["Estimated payment", money(booking.total)],
-                      ["Pickup", `${booking.date} · ${booking.slot}`],
-                      ["Address", `${booking.address}, ${booking.pincode}`],
-                      ["Payment method", booking.payment],
-                    ].map(([k, v]) => (
-                      <div className="breakdown-row" key={k}>
-                        <span>{k}</span>
-                        <span className="max-w-[60%] text-right">{v}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <p className="text-xs text-muted-foreground mt-5">
-                    This is a simulated booking. No real executive is dispatched or payment made.
-                    Keep this page open to retain your demo booking.
-                  </p>
-                  {booking.assessment && <AssessmentSummary assessment={booking.assessment} />}
-                  <div className="flex gap-3 flex-wrap mt-6">
-                    <Button onClick={() => downloadReceipt(booking)} variant="outline">
-                      <Download />
-                      Download confirmation
-                    </Button>
-                    <Button asChild>
-                      <Link to="/account">
-                        View my bookings <ArrowRight />
-                      </Link>
-                    </Button>
-                  </div>
-                </>
-              )}
             </motion.div>
           </AnimatePresence>
           {error && (
@@ -810,23 +723,21 @@ export function Valuation({
                 onClick={() => {
                   if (step === 2 && category === "phone" && assessmentStage > 0) {
                     setAssessmentStage(assessmentStage - 1);
-                    document
-                      .getElementById("valuation-start")
-                      ?.scrollIntoView({
-                        block: "start",
-                        behavior: reduced ? "instant" : "smooth",
-                      });
+                    document.getElementById("valuation-start")?.scrollIntoView({
+                      block: "start",
+                      behavior: reduced ? "instant" : "smooth",
+                    });
                   } else setStep(Math.max(0, step - 1));
                   setError("");
                 }}
-                disabled={step === 0}
+                disabled={submitting}
               >
                 <ArrowLeft />
                 Back
               </Button>
               {step === 4 ? (
-                <Button type="submit" form="pickup-form">
-                  Confirm Demo Pickup <ArrowRight />
+                <Button type="submit" form="pickup-form" disabled={submitting}>
+                  {submitting ? "Sending request…" : "Request Pickup"} <ArrowRight />
                 </Button>
               ) : (
                 <Button
@@ -842,12 +753,10 @@ export function Valuation({
                       if (!phoneAssessmentStageComplete(phoneAssessment, assessmentStage)) return;
                       if (assessmentStage < 3) {
                         setAssessmentStage(assessmentStage + 1);
-                        document
-                          .getElementById("valuation-start")
-                          ?.scrollIntoView({
-                            block: "start",
-                            behavior: reduced ? "instant" : "smooth",
-                          });
+                        document.getElementById("valuation-start")?.scrollIntoView({
+                          block: "start",
+                          behavior: reduced ? "instant" : "smooth",
+                        });
                         return;
                       }
                       const parsed = phoneAssessmentSchema.safeParse(phoneAssessment);
@@ -858,7 +767,7 @@ export function Valuation({
                   }}
                 >
                   {step === 3
-                    ? "Book Free Doorstep Pickup"
+                    ? "Request Free Doorstep Pickup"
                     : step === 2
                       ? category === "phone" && assessmentStage < 3
                         ? "Continue"

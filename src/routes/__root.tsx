@@ -85,13 +85,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "SellMyPhone — Sell Your Old Devices" },
+      { title: "CellZ — Sell Your Old Devices" },
       {
         name: "description",
         content: "Instant device quotes and free doorstep pickup in Delhi NCR.",
       },
-      { name: "author", content: "SellMyPhone" },
-      { property: "og:title", content: "SellMyPhone — Sell Your Old Devices" },
+      { name: "author", content: "CellZ" },
+      { property: "og:title", content: "CellZ — Sell Your Old Devices" },
       {
         property: "og:description",
         content: "Instant device quotes and free doorstep pickup in Delhi NCR.",

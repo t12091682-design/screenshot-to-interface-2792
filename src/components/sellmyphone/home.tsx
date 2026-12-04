@@ -17,12 +17,7 @@ import { Button } from "@/components/ui/button";
 import { useHomeMotion } from "./home-motion";
 import { brands, cities, serviceable } from "@/data/devices";
 import { HomeHero } from "./home-hero";
-import {
-  CategoryShortcuts,
-  PopularDevices,
-  BrandDiscovery,
-  OfferBand,
-} from "./discovery";
+import { CategoryShortcuts, PopularDevices, BrandDiscovery, OfferBand } from "./discovery";
 export const steps = [
   {
     title: "Get your best price",
@@ -62,7 +57,13 @@ export const faqs = [
 export function HowSteps() {
   const { reveal, stagger } = useHomeMotion();
   return (
-    <motion.div className="steps-grid" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={stagger}>
+    <motion.div
+      className="steps-grid"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.2 }}
+      variants={stagger}
+    >
       {steps.map((s, i) => (
         <motion.div className="step-item" key={s.title} variants={reveal}>
           <span className="step-number">0{i + 1}</span>
@@ -160,7 +161,7 @@ export function Home() {
         <div className="section-head">
           <div>
             <div className="section-kicker">A better way to sell</div>
-            <h2>Why sell with SellMyPhone?</h2>
+            <h2>Why sell with CellZ?</h2>
             <p>Everything you need. Nothing you don’t.</p>
           </div>
         </div>

@@ -4,7 +4,6 @@ import {
   Phone,
   MapPin,
   Smartphone,
-  UserRound,
   Menu,
   ShieldCheck,
   ChevronDown,
@@ -24,8 +23,7 @@ export function Wordmark() {
     <Link to="/" className="wordmark">
       <Smartphone className="logo-icon" strokeWidth={2.2} />
       <div>
-        SellMy<span>Phone</span>
-        <span className="text-xs">.</span>
+        Cell<span>Z</span>
       </div>
     </Link>
   );
@@ -48,9 +46,13 @@ export function Header() {
     let observer: IntersectionObserver | undefined;
     if (pathname === "/" && heroElement) {
       const headerHeight = headerRef.current?.offsetHeight ?? 0;
-      observer = new IntersectionObserver(([entry]) => {
-        if (entry) setHeroPassed(!entry.isIntersecting && entry.boundingClientRect.bottom <= headerHeight);
-      }, { rootMargin: `-${headerHeight}px 0px 0px 0px`, threshold: 0 });
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry)
+            setHeroPassed(!entry.isIntersecting && entry.boundingClientRect.bottom <= headerHeight);
+        },
+        { rootMargin: `-${headerHeight}px 0px 0px 0px`, threshold: 0 },
+      );
       observer.observe(heroElement);
     } else {
       setHeroPassed(false);
@@ -68,10 +70,20 @@ export function Header() {
           Get your free quote <ArrowUpRight size={11} />
         </span>
       </div>
-      <header ref={headerRef} className={`main-header premium-header ${scrolled ? "header-scrolled" : ""}`}>
+      <header
+        ref={headerRef}
+        className={`main-header premium-header ${scrolled ? "header-scrolled" : ""}`}
+      >
         <div className="container-smp header-main">
           <Wordmark />
-          <motion.div className={`header-search ${showSearch ? "header-search-visible" : ""}`} initial={false} animate={{ opacity: showSearch ? 1 : 0, y: showSearch || reduced ? 0 : -6 }} transition={{ duration: reduced ? 0 : 0.3 }} inert={!showSearch} aria-hidden={!showSearch}>
+          <motion.div
+            className={`header-search ${showSearch ? "header-search-visible" : ""}`}
+            initial={false}
+            animate={{ opacity: showSearch ? 1 : 0, y: showSearch || reduced ? 0 : -6 }}
+            transition={{ duration: reduced ? 0 : 0.3 }}
+            inert={!showSearch}
+            aria-hidden={!showSearch}
+          >
             <DeviceSearch />
           </motion.div>
           <Button variant="ghost" className="header-city" onClick={() => setCityOpen(true)}>
@@ -108,12 +120,6 @@ export function Header() {
               <Phone />
               Quick Call
             </a>
-          </Button>
-          <Button asChild variant="outline" className="account-button" aria-label="My account">
-            <Link to="/account">
-              <UserRound />
-              <span>Sign In</span>
-            </Link>
           </Button>
           <div className="mobile-nav">
             <Button
@@ -201,32 +207,33 @@ export function Header() {
             <Link to="/how-it-works" onClick={() => setMenu(false)}>
               How It Works
             </Link>
-            <Link to="/account" onClick={() => setMenu(false)}>
-              My Account
-            </Link>
             <a href="tel:+917011915651">Quick Call</a>
           </nav>
         )}
       </header>
       {!pathname.startsWith("/sell/") && (
-        <nav className="mobile-bottom-nav" aria-label="Mobile navigation">
+        <nav className="mobile-bottom-nav !grid-cols-3" aria-label="Mobile navigation">
           <Button asChild variant="ghost">
-            <Link to="/" activeOptions={{ exact: true }} activeProps={{ className: "mobile-tab-active", "aria-current": "page" }}>
-              <HomeIcon /><span>Home</span>
+            <Link
+              to="/"
+              activeOptions={{ exact: true }}
+              activeProps={{ className: "mobile-tab-active", "aria-current": "page" }}
+            >
+              <HomeIcon />
+              <span>Home</span>
             </Link>
           </Button>
           <Button asChild variant="ghost">
             <Link to="/sell/$category" params={{ category: "phone" }}>
-              <Smartphone /><span>Sell device</span>
+              <Smartphone />
+              <span>Sell device</span>
             </Link>
           </Button>
           <Button asChild variant="ghost">
-            <a href="tel:+917011915651"><Phone /><span>Call us</span></a>
-          </Button>
-          <Button asChild variant="ghost">
-            <Link to="/account" activeProps={{ className: "mobile-tab-active", "aria-current": "page" }}>
-              <UserRound /><span>Account</span>
-            </Link>
+            <a href="tel:+917011915651">
+              <Phone />
+              <span>Call us</span>
+            </a>
           </Button>
         </nav>
       )}
@@ -257,7 +264,7 @@ export function Footer() {
             <p>Giving your old tech a new beginning, one device at a time.</p>
             <span className="eyebrow">
               <ShieldCheck size={12} />
-              Safe. Simple. SellMyPhone.
+              Safe. Simple. CellZ.
             </span>
           </div>
           <div>
@@ -291,7 +298,7 @@ export function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} SellMyPhone. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} CellZ. All rights reserved.</span>
           <span className="flex items-center gap-2">
             <ShieldCheck size={13} />
             Built on trust. Powered by a greener tomorrow.
