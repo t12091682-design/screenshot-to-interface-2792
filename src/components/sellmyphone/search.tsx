@@ -7,9 +7,15 @@ import { motion, useReducedMotion } from "framer-motion";
 export function DeviceSearch({ hero = false }: { hero?: boolean }) {
   const reduced = useReducedMotion();
   const [query, setQuery] = useState("");
-  const results = devices
-    .filter((d) => d.name.toLowerCase().includes(query.toLowerCase()))
-    .slice(0, 5);
+  const terms = query.toLowerCase().replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
+  const matches = terms.length
+    ? devices.filter((d) => {
+        const text = `${d.brand} ${d.name}`.toLowerCase().replace(/\s+/g, " ");
+        const compact = text.replace(/\s/g, "");
+        return terms.every((t) => text.includes(t) || compact.includes(t));
+      })
+    : [];
+  const results = matches.slice(0, 40);
   return (
     <div className={`search-wrap ${hero ? "hero-search" : ""}`}>
       <div className="search-field">
@@ -51,6 +57,9 @@ export function DeviceSearch({ hero = false }: { hero?: boolean }) {
             ))
           ) : (
             <p className="p-3 text-muted-foreground">No devices found. Try a brand or model.</p>
+          )}
+          {matches.length > results.length && (
+            <p className="search-results-more">Showing 40 of {matches.length} — type more to narrow down</p>
           )}
         </div>
       )}

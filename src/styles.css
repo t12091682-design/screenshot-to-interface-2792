@@ -1737,7 +1737,7 @@
     font-size: 16px;
     padding-block: 12px;
   }
-  .hero-search a {
+  .hero-search .search-field a {
     width: 44px;
     height: 44px;
     padding: 0;
@@ -2186,3 +2186,8 @@
   .apple-hero-kicker { font-size: 15px; }
   .apple-hero-links { font-size: 15px; gap: 20px; }
 }
+.apple-hero { overflow: visible; overflow-x: clip; }
+.apple-hero-search { position: relative; z-index: 30; }
+.search-wrap { position: relative; }
+.search-results { max-height: min(60vh, 420px); overflow-y: auto; overscroll-behavior: contain; }
+.search-results-more { padding: 10px 12px; font-size: 12px; color: var(--muted-foreground); }
