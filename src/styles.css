@@ -2578,3 +2578,24 @@ input::placeholder, textarea::placeholder { color: var(--muted-foreground); opac
   html { scroll-behavior: auto; }
   .model-option:hover, .popular-device:hover { transform: none; }
 }
+
+/* A quiet device film behind the copy; the search remains above every layer. */
+.apple-hero.device-film-hero { min-height: 620px; isolation: isolate; padding-top: 40px; padding-bottom: 200px; }
+.device-film-hero .apple-hero-copy { position: relative; z-index: 2; }
+.hero-device-background { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.hero-device-background video, .hero-device-background img {
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  display: block; width: min(100%, 900px); height: auto; aspect-ratio: 16 / 9;
+  object-fit: contain; mix-blend-mode: multiply;
+}
+.hero-device-background::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, var(--secondary) 5%, color-mix(in oklch, var(--secondary) 96%, transparent) 25%, color-mix(in oklch, var(--secondary) 84%, transparent) 52%, color-mix(in oklch, var(--secondary) 55%, transparent) 67%, transparent 85%);
+}
+.hero-video-control { position: absolute; z-index: 3; right: 28px; bottom: 24px; background: var(--glass-surface); border-color: var(--glass-border); }
+@media (max-width: 640px) {
+  .apple-hero.device-film-hero { min-height: 560px; padding-top: 38px; padding-bottom: 235px; }
+  .hero-device-background video, .hero-device-background img { width: 100%; bottom: 20px; }
+  .hero-device-background::after { background: linear-gradient(to bottom, var(--secondary) 30%, color-mix(in oklch, var(--secondary) 96%, transparent) 48%, color-mix(in oklch, var(--secondary) 10%, transparent) 70%, transparent 90%); }
+  .hero-video-control { right: 16px; bottom: 14px; }
+}

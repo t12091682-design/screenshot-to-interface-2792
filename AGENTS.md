@@ -40,3 +40,4 @@ use the editor.
 - Paginate phone discovery at 24 models and filter/search before pagination so every imported model remains reachable without loading hundreds of image elements at once.
 - Keep mobile navigation in the shared shell and hide its bottom bar during valuation so it never competes with the selling journey's sticky actions.
 - Keep motion presets shared across homepage and route/step transitions and respect reduced-motion preferences; animate only transform and opacity so every page stays fast and accessible.
+- Homepage device video uses a muted CDN loop with a poster fallback, a pause control and visibility-aware playback; reduced-motion users see only the still to avoid unwanted motion and decoding work.
