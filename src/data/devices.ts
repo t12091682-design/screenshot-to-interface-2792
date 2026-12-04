@@ -1,5 +1,6 @@
 import { expandedDevices } from "./expanded-devices";
 import { referenceDevices } from "./reference-devices";
+import storageSpecifications from "./storage-specifications.json";
 export type Category = "phone" | "laptop" | "tablet" | "watch";
 export const categories: { id: Category; name: string; label: string }[] = [
   { id: "phone", name: "Phones", label: "Sell Phone" },
@@ -31,6 +32,7 @@ export interface Device {
   category: Category;
   price: number;
   storage: string[];
+  storagePriceOffsets?: Record<string, number>;
 }
 const primaryDevices: Device[] = [
   ["iphone15pro", "iPhone 15 Pro", "Apple", "phone", 52000],
@@ -84,12 +86,28 @@ const establishedDevices: Device[] = [
     .filter((d) => !primaryDevices.some((p) => p.id === d.id))
     .map((d) => ({ ...d, storage: [...d.storage] })),
 ];
-export const devices: Device[] = [
+const catalogueDevices: Device[] = [
   ...establishedDevices,
   ...referenceDevices
     .filter((d) => !establishedDevices.some((p) => p.id === d.id))
     .map((d) => ({ ...d, storage: [...d.storage] })),
 ];
+export const deviceStorageSpecifications: Record<string, { storage: string[]; sources: string[]; evidence: string }> = storageSpecifications;
+export const devices: Device[] = catalogueDevices.map((device) => {
+  const specification = deviceStorageSpecifications[device.id];
+  if (!specification) return device;
+  const storage = [...specification.storage];
+  const storagePriceOffsets = Object.fromEntries(storage.map((capacity, index) => {
+    const originalIndex = device.storage.indexOf(capacity);
+    return [capacity, (originalIndex >= 0 ? originalIndex : index) * 3500];
+  }));
+  return {
+    ...device,
+    ...(device.id === "ipadpro" ? { name: "iPad Pro 11-inch (4th gen, 2022)" } : {}),
+    storage,
+    storagePriceOffsets,
+  };
+});
 export const money = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
 export interface Condition {
   on: boolean;
@@ -115,7 +133,7 @@ export const issueDeductions: Record<string, number> = {
   "Charging port": 1200,
 };
 export function quote(device: Device, storage: string, condition: Condition, promo = "") {
-  const base = device.price + Math.max(0, device.storage.indexOf(storage)) * 3500;
+  const base = device.price + (device.storagePriceOffsets?.[storage] ?? Math.max(0, device.storage.indexOf(storage)) * 3500);
   const rows = [
     { label: "Device & variant value", amount: base },
     { label: "Power & functionality", amount: condition.on ? 0 : -Math.round(base * 0.65) },

@@ -42,3 +42,4 @@ use the editor.
 - Keep motion presets shared across homepage and route/step transitions and respect reduced-motion preferences; animate only transform and opacity so every page stays fast and accessible.
 - Homepage device video uses a muted CDN loop with a poster fallback, a pause control and visibility-aware playback; reduced-motion users see only the still to avoid unwanted motion and decoding work.
 - Load variable fonts locally through installed font packages and assign typography through shared CSS role tokens; this keeps all pages consistent without external font requests while preserving company wordmarks.
+- Keep sourced internal-storage capacities and provenance in a separate catalogue manifest, applied through devices.ts; match 4G/5G identities separately, deduplicate RAM pairs into capacities, and preserve established quotes for retained capacities independently of option ordering.

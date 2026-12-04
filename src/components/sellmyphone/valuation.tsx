@@ -284,7 +284,7 @@ export function Valuation({
                     </div>
                   </div>
                   <div className="selected-variant-options" id="storage-variants">
-                    <label className="form-label">Choose storage / variant</label>
+                    <label className="form-label">Choose storage</label>
                     <div className="choices">
                       {device.storage.map((option) => (
                         <Button
