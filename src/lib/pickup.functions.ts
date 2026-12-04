@@ -42,5 +42,24 @@ export const requestPickup = createServerFn({ method: "POST" })
     });
     if (error && error.code !== "23505")
       throw new Error("We couldn’t save your request. Please try again.");
+    if (!error) {
+      const { sendPickupToTelegram } = await import("./telegram.server");
+      await sendPickupToTelegram({
+        reference,
+        name: data.name,
+        mobile: data.mobile,
+        address: data.address,
+        pincode: data.pincode,
+        device: `${device.name} · ${data.storage}`,
+        total,
+        date: data.date,
+        slot: data.slot,
+        payment: data.payment,
+        promo: data.promo,
+        issues: condition.issues,
+        accessories: condition.accessories,
+        assessment: data.assessment ?? null,
+      });
+    }
     return { reference, total };
   });
