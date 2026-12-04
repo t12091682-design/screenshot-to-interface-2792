@@ -19,7 +19,6 @@ import {
   initialCondition,
   issueDeductions,
   money,
-  quote,
   serviceable,
   timeSlots,
   type Condition,
@@ -37,6 +36,7 @@ import { BrandMark } from "./brand-mark";
 import { DeviceImage } from "./device-image";
 import { browseDevices, cataloguePageSize } from "@/data/catalogue";
 import { PhoneAssessmentForm } from "./phone-assessment";
+import { requestedQuote } from "@/data/quote-visibility";
 export function Valuation({
   category,
   deviceId,
@@ -90,7 +90,7 @@ export function Valuation({
   const update = (key: keyof typeof form, value: string) => {
     setForm((old) => ({ ...old, [key]: value }));
   };
-  const price = device ? quote(device, storage, condition, applied) : undefined;
+  const price = requestedQuote(step, device, storage, condition, applied);
   const eligibleBrands = brands.filter((b) =>
     devices.some((d) => d.category === category && d.brand === b),
   );
@@ -301,9 +301,6 @@ export function Valuation({
                             <CheckCircle2 size={14} /> Selected device
                           </span>
                           <h3>{device.name}</h3>
-                          <p>
-                            Estimated value up to <strong>{money(device.price)}</strong>
-                          </p>
                         </div>
                       </div>
                       <div className="selected-variant-options" id="storage-variants">
@@ -382,8 +379,8 @@ export function Valuation({
                       >
                         <DeviceImage device={d} />
                         <strong>{d.name}</strong>
-                        <span className="model-card-price tabular-nums">
-                          Up to {money(d.price)}
+                        <span className="model-card-price text-muted-foreground">
+                          {d.storage.join(" · ")}
                         </span>
                         <span className="model-card-cta">
                           Choose <ArrowRight />
@@ -438,7 +435,7 @@ export function Valuation({
                 <>
                   <h2>A quick check. An honest price.</h2>
                   <p className="text-xs text-muted-foreground">
-                    Tell us how your device is doing. Your estimate updates instantly.
+                    Tell us how your device is doing.
                   </p>
                   <div className="field-group">
                     <label className="form-label">
@@ -795,7 +792,7 @@ export function Valuation({
               </p>
             </div>
           </div>
-          {price && !(category === "phone" && step === 2) && (
+          {price && (
             <div className="summary-price border-t mt-5 pt-5">
               <span className="text-xs text-muted-foreground">Estimated value</span>
               <strong className="block text-primary text-3xl mt-1 tabular-nums">

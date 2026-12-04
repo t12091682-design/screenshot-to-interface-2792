@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## App architecture
+- Gate valuation output through requestedQuote using the quote/pickup stages, so no device amount appears before Get My Price and returning to assessment hides the prior quote.
 - Keep phone-assessment choices, validation and legacy deduction mapping in devices.ts; collect explicit answers in staged frontend questions and retain them in stored pickup requests without implying live diagnostics or new unapproved fault rates.
 - Keep device models, variants, pricing deductions and city coverage in `src/data/devices.ts` so valuation rules remain independently testable.
 - Use the shared SellSession provider only for current-visit confirmation details; guest requests are validated and stored through a public server function with private database access, because requests must survive refresh without exposing customer details.

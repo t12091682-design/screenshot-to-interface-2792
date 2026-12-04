@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Search, X } from "lucide-react";
-import { devices, money } from "@/data/devices";
+import { devices } from "@/data/devices";
 import { DeviceImage } from "./device-image";
 
 const visibleResultCount = 8;
@@ -101,7 +101,6 @@ export function DeviceSearch({ hero = false }: { hero?: boolean }) {
         <div className="search-results" id={resultsId} role="listbox" aria-label="Matching devices">
           <div className="search-results-heading">
             <span>{matches.length ? `${matches.length} matching ${matches.length === 1 ? "device" : "devices"}` : "No matches"}</span>
-            <span>Estimated value</span>
           </div>
           {results.length ? (
             <>
@@ -128,11 +127,7 @@ export function DeviceSearch({ hero = false }: { hero?: boolean }) {
                     <strong>{device.name}</strong>
                     <span>{device.storage.join(" · ")}</span>
                   </span>
-                  <span className="search-result-price">
-                    <small>Get up to</small>
-                    <strong>{money(device.price)}</strong>
-                    <ArrowRight size={15} />
-                  </span>
+                  <ArrowRight size={15} className="text-primary shrink-0" aria-hidden="true" />
                 </Link>
               ))}
               {categoryResultCount > results.length && (

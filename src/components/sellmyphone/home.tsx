@@ -276,21 +276,18 @@ export function Home() {
                 name: "Rahul Sharma",
                 city: "Noida",
                 device: "iPhone 14 Pro",
-                price: "₹54,000",
                 text: "The whole process was surprisingly easy. The executive arrived on time, checked my phone and the UPI payment came through before he left.",
               },
               {
                 name: "Priya Mehta",
                 city: "Gurugram",
                 device: "Samsung Galaxy S23",
-                price: "₹28,500",
                 text: "No negotiating with random buyers. I knew the price upfront, and they helped me reset my phone safely. Would definitely use it again.",
               },
               {
                 name: "Amit Verma",
                 city: "Delhi",
                 device: "MacBook Air M1",
-                price: "₹35,000",
                 text: "My old laptop was just sitting in a drawer. Booked a pickup in minutes and turned it into money the same afternoon.",
               },
             ].map((r) => (
@@ -312,7 +309,7 @@ export function Home() {
                   <BadgeCheck size={16} className="text-primary ml-auto" />
                 </div>
                 <div className="review-device">
-                  Sold {r.device} · Received <strong>{r.price}</strong> via UPI
+                  Sold {r.device} · Paid via UPI
                 </div>
               </div>
             ))}

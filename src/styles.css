@@ -2542,7 +2542,6 @@ input::placeholder, textarea::placeholder { color: var(--muted-foreground); opac
   .search-field input, .hero-search input, .premium-hero .hero-search input { font-size: 16px; }
   .search-results { position: absolute; width: 100%; max-height: min(62vh, 460px); border-radius: 18px; padding: 6px; }
   .search-results-heading { padding-inline: 9px; }
-  .search-results-heading span:last-child { display: none; }
   .search-results .search-result-device { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 9px; min-height: 76px; padding: 8px; }
   .search-result-photo.device-photo { width: 44px; height: 56px; }
   .search-result-copy strong { font-size: 12px; }
@@ -2587,7 +2586,7 @@ input::placeholder, textarea::placeholder { color: var(--muted-foreground); opac
   .model-option:hover { transform: none; }
   .model-option .device-photo { grid-column: 1; grid-row: 1 / 3; width: 60px; height: 78px; }
   .model-option strong { grid-column: 2; grid-row: 1; align-self: end; font-size: 13px; line-height: 1.4; }
-  .model-card-price { grid-column: 2; grid-row: 2; align-self: start; font-size: 11px; }
+  .model-card-price { grid-column: 2; grid-row: 2; align-self: start; font-size: 11px; overflow-wrap: anywhere; }
   .model-card-cta { grid-column: 3; grid-row: 1 / 3; display: flex; align-items: center; gap: 2px; color: var(--primary); font-size: 11px; font-weight: 600; }
   .model-card-cta svg { width: 14px; }
   .catalogue-pagination button { min-width: 44px; }

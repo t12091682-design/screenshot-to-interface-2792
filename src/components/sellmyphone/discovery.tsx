@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { devices, categories, money } from "@/data/devices";
+import { devices, categories } from "@/data/devices";
 import { DeviceImage } from "./device-image";
 import { BrandMark } from "./brand-mark";
 import { useHomeMotion } from "./home-motion";
@@ -77,8 +77,6 @@ export function PopularDevices() {
               <DeviceImage device={d} />
               <span className="device-brand-name">{d.brand}</span>
               <h3>{d.name}</h3>
-              <span className="device-value-label">Get up to</span>
-              <strong className="tabular-nums">{money(d.price)}</strong>
               <span className="device-sell-link">
                 Sell now
                 <ArrowRight size={13} />
@@ -131,7 +129,7 @@ export function OfferBand() {
       <div className="container-smp offer-inner">
         <div>
           <span className="section-kicker">A little extra for your upgrade</span>
-          <h2>Your old phone. An extra ₹500.</h2>
+          <h2>Your old phone. A little extra.</h2>
           <p>
             Apply <strong>BONUS500</strong> to your device quote.
           </p>

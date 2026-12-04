@@ -46,3 +46,7 @@ Reference coverage: 113 pages, 779 listings / 778 unique phone models across 14 
 - [x] Rename branding to CellZ and remove sign-in/account access
 - [x] Store guest pickup requests and show a dedicated success page
 - [x] Verify guest request submission, stored assessment, confirmation download and mobile/desktop layout; 60 tests pass
+
+## Price reveal
+- [x] Remove upfront price amounts from browsing and search across all pages
+- [x] Show valuations only after Get My Price; verified phone, laptop, tablet and watch flows at 390px, 855px and 1280px; returning to condition hides the quote; 27 tests pass
