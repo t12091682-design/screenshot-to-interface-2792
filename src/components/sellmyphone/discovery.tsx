@@ -153,13 +153,13 @@ export function ServicePromises() {
     <section className="premium-trust-band" aria-label="Seller benefits">
       <motion.div className="container-smp premium-trust" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={stagger}>
         {[
-          { Icon: Truck, title: "Free doorstep pickup", text: "At home or at work" },
-          { Icon: Zap, title: "Instant payment", text: "UPI, bank transfer or cash" },
-          { Icon: ShieldCheck, title: "Safe data removal", text: "Your privacy comes first" },
-          { Icon: Star, title: "4.8/5 seller rating*", text: "From 12,000+ sellers*" },
-        ].map(({ Icon, title, text }) => (
-          <motion.div className="premium-trust-item" key={title} variants={reveal}>
-            <span className="trust-icon-badge"><Icon /></span>
+          { Icon: Truck, tone: "pickup", title: "Free doorstep pickup", text: "At home or at work" },
+          { Icon: Zap, tone: "payment", title: "Instant payment", text: "UPI, bank transfer or cash" },
+          { Icon: ShieldCheck, tone: "privacy", title: "Safe data removal", text: "Your privacy comes first" },
+          { Icon: Star, tone: "rating", title: "4.8/5 seller rating*", text: "From 12,000+ sellers*" },
+        ].map(({ Icon, tone, title, text }) => (
+          <motion.div className={`premium-trust-item trust-${tone}`} key={title} variants={reveal}>
+            <span className="trust-icon-badge"><Icon aria-hidden="true" /></span>
             <div><strong>{title}</strong><small>{text}</small></div>
           </motion.div>
         ))}

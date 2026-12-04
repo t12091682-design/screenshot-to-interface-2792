@@ -42,6 +42,8 @@
   --border: oklch(0.87 0.003 286);
   --destructive: oklch(0.58 0.22 27);
   --star: oklch(0.77 0.15 80);
+  --benefit-privacy: oklch(0.47 0.085 205);
+  --benefit-rating: oklch(0.49 0.105 75);
   --brand-samsung: oklch(0.3 0.168 266);
   --brand-oneplus: oklch(0.59 0.237 27);
   --brand-google-blue: oklch(0.63 0.18 260);
@@ -85,6 +87,8 @@
   --shadow-search: 0 4px 18px oklch(0.1 0 0 / 0.2);
   --verified: oklch(0.74 0.15 155);
   --verified-surface: oklch(0.28 0.035 155);
+  --benefit-privacy: oklch(0.77 0.09 205);
+  --benefit-rating: oklch(0.8 0.13 80);
 }
 @layer base {
   * {
@@ -2258,11 +2262,28 @@ input::placeholder, textarea::placeholder { color: var(--muted-foreground); opac
 .premium-categories .category-shortcut-heading h2 { font-size: 30px; letter-spacing: -0.035em; }
 .premium-categories .shortcut-item { border: 0; border-radius: 24px; }
 .premium-categories .shortcut-item:hover { border-color: transparent; box-shadow: var(--shadow-elevated); }
-.premium-trust-band { border-block: 0; }
-.premium-trust { padding-block: 24px; }
-.premium-trust-item strong { font-size: 12px; }
-.premium-trust-item small { font-size: 11px; }
-.trust-icon-badge { border: 0; border-radius: 50%; }
+.premium-trust-band { border-block: 1px solid var(--border); }
+.premium-trust { padding-block: 30px; }
+.premium-trust-item { --benefit-tone: var(--primary); gap: 14px; }
+.trust-payment { --benefit-tone: var(--verified); }
+.trust-privacy { --benefit-tone: var(--benefit-privacy); }
+.trust-rating { --benefit-tone: var(--benefit-rating); }
+.premium-trust-item > div { min-width: 0; }
+.premium-trust-item strong { font-family: var(--font-display); font-size: 15px; font-weight: 650; line-height: 1.4; letter-spacing: 0; color: var(--benefit-tone); }
+.premium-trust-item small { font-family: var(--font-sans); font-size: 12px; line-height: 1.6; margin-top: 5px; }
+.premium-trust-item .trust-icon-badge { width: 44px; height: 44px; border: 0; border-radius: 50%; color: var(--benefit-tone); background: color-mix(in oklab, var(--benefit-tone) 9%, var(--background)); }
+.premium-trust-item .trust-icon-badge svg { width: 21px; height: 21px; }
+@media (max-width: 1000px) {
+  .premium-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 24px; }
+  .premium-trust-item, .premium-trust-item:first-child, .premium-trust-item:last-child { padding: 0; border: 0; }
+}
+@media (max-width: 640px) {
+  .premium-trust { padding-block: 26px; gap: 24px 16px; }
+  .premium-trust-item { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .premium-trust-item strong { font-size: 14px; }
+  .premium-trust-item small { font-size: 12px; margin-top: 4px; }
+  .premium-trust-item .trust-icon-badge { width: 40px; height: 40px; }
+}
 .brand-discovery-item { border: 0; background: var(--secondary); border-radius: 20px; }
 .brand-discovery-item:hover { border-color: transparent; background: var(--accent); }
 .popular-device { height: 100%; border: 0; border-radius: 24px; background: var(--secondary); }
