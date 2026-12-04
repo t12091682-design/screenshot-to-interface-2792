@@ -28,7 +28,7 @@ function Account() {
   const [error, setError] = useState("");
   const [tab, setTab] = useState("Active pickups");
   return (
-    <div className="container-smp section-smp">
+    <div className="container-smp section-smp account-page">
       <h1 className="font-display font-bold text-3xl">
         {signedIn ? "Your pickups. All in one place." : "Welcome to SellMyPhone."}
       </h1>

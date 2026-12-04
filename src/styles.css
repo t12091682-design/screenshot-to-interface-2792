@@ -3,8 +3,8 @@
 @source "../src";
 @custom-variant dark (&:is(.dark *));
 @theme inline {
-  --font-sans: "Inter", sans-serif;
-  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -2191,3 +2191,390 @@
 .search-wrap { position: relative; }
 .search-results { max-height: min(60vh, 420px); overflow-y: auto; overscroll-behavior: contain; }
 .search-results-more { padding: 10px 12px; font-size: 12px; color: var(--muted-foreground); }
+
+/* Site-wide Apple-inspired refinement: quiet color, precise type and useful motion. */
+:root {
+  --foreground: oklch(0.21 0.005 286);
+  --primary: oklch(0.55 0.19 256);
+  --secondary: oklch(0.968 0.003 286);
+  --muted-foreground: oklch(0.51 0.008 286);
+  --accent: oklch(0.955 0.018 256);
+  --border: oklch(0.86 0.006 286);
+  --shadow-search: 0 20px 50px -20px color-mix(in oklch, var(--foreground) 24%, transparent), 0 4px 16px color-mix(in oklch, var(--foreground) 7%, transparent);
+  --shadow-elevated: 0 20px 45px -20px color-mix(in oklch, var(--foreground) 20%, transparent);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4 {
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+p { text-wrap: pretty; }
+a, button, input, select, textarea, summary { transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 4px; }
+input, select, textarea {
+  border-radius: 12px;
+  border-color: var(--border);
+  padding: 13px 15px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px color-mix(in oklch, var(--primary) 16%, transparent); }
+input::placeholder, textarea::placeholder { color: var(--muted-foreground); opacity: 0.8; }
+.page-transition { min-height: 40vh; }
+.container-smp { width: min(1180px, calc(100% - 64px)); }
+.top-strip { min-height: 34px; display: flex; align-items: center; justify-content: center; padding-block: 7px; font-size: 12px; }
+.main-header {
+  background: var(--glass-surface);
+  backdrop-filter: blur(22px) saturate(150%);
+  border-bottom-color: color-mix(in oklch, var(--border) 75%, transparent);
+}
+.header-main { height: 58px; }
+.wordmark { font-size: 22px; font-weight: 700; letter-spacing: -0.04em; }
+.logo-icon { width: 23px; height: 28px; }
+.nav-row { height: 44px; font-size: 12px; }
+.nav-category > a { height: 44px; }
+.nav-links { gap: 28px; }
+.header-call, .account-button, .header-city { min-height: 40px; box-shadow: none; }
+.premium-header .nav-links > a::after, .premium-header .nav-category > a::after { bottom: -5px; height: 1px; }
+.section-smp { padding-block: 68px; }
+.section-head { margin-bottom: 30px; }
+.section-head h2 { font-size: 32px; line-height: 1.15; letter-spacing: -0.035em; }
+.section-head p { font-size: 15px; line-height: 1.6; }
+.section-kicker { font-size: 11px; letter-spacing: 0.08em; margin-bottom: 12px; }
+.soft-band { background: var(--secondary); border-block: 0; }
+.apple-hero { padding-top: 72px; }
+.apple-hero h1 { font-weight: 650; letter-spacing: -0.045em; }
+.apple-hero-kicker { font-weight: 600; }
+.apple-hero-sub { line-height: 1.45; }
+.apple-hero-links a { font-weight: 500; }
+.apple-hero-media { margin-top: 44px; }
+.premium-categories { padding-block: 56px; }
+.premium-categories .category-shortcut-heading h2 { font-size: 30px; letter-spacing: -0.035em; }
+.premium-categories .shortcut-item { border: 0; border-radius: 24px; }
+.premium-categories .shortcut-item:hover { border-color: transparent; box-shadow: var(--shadow-elevated); }
+.premium-trust-band { border-block: 0; }
+.premium-trust { padding-block: 24px; }
+.premium-trust-item strong { font-size: 12px; }
+.premium-trust-item small { font-size: 11px; }
+.trust-icon-badge { border: 0; border-radius: 50%; }
+.brand-discovery-item { border: 0; background: var(--secondary); border-radius: 20px; }
+.brand-discovery-item:hover { border-color: transparent; background: var(--accent); }
+.popular-device { height: 100%; border: 0; border-radius: 24px; background: var(--secondary); }
+.popular-device:hover { border-color: transparent; box-shadow: var(--shadow-elevated); }
+.popular-device h3 { font-size: 15px; letter-spacing: -0.015em; }
+.popular-device > strong { font-size: 24px; letter-spacing: -0.03em; }
+.device-brand-name, .device-value-label { font-size: 11px; }
+.device-sell-link { font-size: 12px; }
+.offer-band { background: var(--secondary); border: 0; }
+.offer-inner { padding-block: 38px; }
+.offer-inner h2 { font-size: 30px; letter-spacing: -0.035em; }
+.offer-inner p { font-size: 14px; }
+.steps-grid { gap: 20px; }
+.step-item { padding: 28px; background: var(--background); border-radius: 24px; }
+.soft-band .step-item { background: var(--background); }
+.step-item:not(:last-child)::after { display: none; }
+.step-number { border: 0; border-radius: 50%; background: var(--secondary); }
+.soft-band .step-number { background: var(--secondary); }
+.step-item h3 { font-size: 17px; margin-bottom: 8px; }
+.step-item p { font-size: 13px; line-height: 1.65; }
+.stats-grid { padding-block: 40px; }
+.stats-grid strong { font-size: 32px; letter-spacing: -0.04em; }
+.stats-grid p { font-size: 12px; }
+.benefit-grid { gap: 16px; }
+.benefit-item { border: 0; border-radius: 22px; background: var(--secondary); padding: 28px; }
+.benefit-item:last-child { background: var(--secondary); }
+.benefit-item h3 { font-size: 16px; }
+.benefit-item p { font-size: 13px; line-height: 1.65; }
+.review { border: 0; border-radius: 22px; background: var(--background); padding: 28px; }
+.review blockquote { font-size: 14px; }
+.faq-smp details { padding-block: 22px; }
+.faq-smp summary { font-size: 16px; font-weight: 550; }
+.faq-smp p { font-size: 14px; line-height: 1.7; }
+.footer-smp { border-top: 0; padding-top: 48px; }
+.footer-grid h4 { font-size: 13px; }
+.footer-grid a, .footer-grid p { font-size: 12px; line-height: 1.6; }
+.footer-grid a:hover { color: var(--foreground); }
+
+/* Search is a compact, readable product picker rather than a plain text list. */
+.search-field {
+  min-height: 48px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--secondary);
+  padding-inline: 16px 8px;
+}
+.search-field:focus-within { box-shadow: 0 0 0 3px color-mix(in oklch, var(--primary) 18%, transparent); }
+.search-field input { background: transparent; font-size: 14px; padding-block: 12px; box-shadow: none; }
+.search-field input:focus { box-shadow: none; }
+.search-clear {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--border);
+  color: var(--muted-foreground);
+}
+.search-clear:hover { color: var(--foreground); background: var(--accent); }
+.search-results {
+  top: calc(100% + 10px);
+  border: 1px solid color-mix(in oklch, var(--border) 70%, transparent);
+  border-radius: 20px;
+  padding: 8px;
+  max-height: min(65vh, 510px);
+  box-shadow: var(--shadow-search);
+  overflow-y: auto;
+  z-index: 60;
+}
+.search-results-heading {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 12px 8px;
+  color: var(--muted-foreground);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.search-results .search-result-device {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 82px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  color: var(--foreground);
+}
+.search-results .search-result-device:hover,
+.search-results .search-result-active { background: var(--secondary); }
+.search-result-photo.device-photo {
+  width: 52px;
+  height: 64px;
+  margin: 0;
+  mask-image: none;
+}
+.search-result-copy { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.search-result-copy small { color: var(--muted-foreground); font-size: 10px; }
+.search-result-copy strong { font-size: 13px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.search-result-copy > span { color: var(--muted-foreground); font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.search-result-price { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 8px; text-align: right; color: var(--primary); }
+.search-result-price small { grid-column: 1 / -1; color: var(--muted-foreground); font-size: 9px; }
+.search-result-price strong { font-size: 13px; font-weight: 600; white-space: nowrap; }
+.search-results .search-view-all {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  margin-top: 5px;
+  border-top: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+.search-empty { padding: 24px 16px; text-align: center; }
+.search-empty strong { font-size: 14px; }
+.search-empty p { margin: 6px 0 0; font-size: 12px; color: var(--muted-foreground); }
+.hero-search .search-field, .premium-hero .hero-search .search-field, .apple-hero-search .search-field { background: var(--background); border: 1px solid var(--border); box-shadow: var(--shadow-search); }
+
+/* Valuation and catalogue */
+.valuation-layout { grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; padding-block: 44px 72px; }
+.valuation-main > a { font-size: 12px; }
+.valuation-main h1 { font-size: 36px; line-height: 1.15; letter-spacing: -0.04em; }
+.valuation-main h2 { font-size: 27px; line-height: 1.25; letter-spacing: -0.03em; margin-block: 26px 12px; }
+.valuation-main > .valuation-step > div > p, .valuation-step > p { font-size: 13px; line-height: 1.65; }
+.valuation-summary { border: 0; border-radius: 24px; background: var(--secondary); padding: 24px; top: 122px; }
+.summary-device-image { border-radius: 16px; background: var(--background); }
+.flow-progress { gap: 6px; margin-block: 24px 10px; }
+.flow-progress span { height: 3px; transition: background-color 0.35s ease; }
+.flow-step-labels { display: flex; justify-content: space-between; color: var(--muted-foreground); font-size: 10px; }
+.flow-step-labels .current { color: var(--primary); font-weight: 650; }
+.form-label { font-size: 13px; margin-bottom: 10px; }
+.field-group { margin-top: 26px; }
+.choices { gap: 10px; }
+.choices button { min-height: 42px; }
+.choice-selected { box-shadow: inset 0 0 0 1px var(--primary); }
+.catalogue-brand-heading { margin-bottom: 18px; }
+.catalogue-brand-heading h2 { margin-bottom: 0; }
+.catalogue-search {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--muted-foreground);
+}
+.catalogue-search input { border: 0; background: transparent; box-shadow: none; padding-inline: 0; }
+.catalogue-search input:focus { box-shadow: none; }
+.catalogue-search > button { display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: var(--border); color: var(--muted-foreground); }
+.selected-device-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  margin-block: 20px;
+  padding: 22px;
+  border: 1px solid color-mix(in oklch, var(--primary) 25%, var(--border));
+  border-radius: 24px;
+  background: var(--accent);
+  scroll-margin-top: 130px;
+}
+.selected-device-overview { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.selected-device-overview .device-photo { width: 66px; height: 84px; }
+.selected-device-overview h3 { font-size: 20px; line-height: 1.25; margin: 5px 0; }
+.selected-device-overview p { margin: 0; color: var(--muted-foreground); font-size: 12px; }
+.selected-device-overview p strong { color: var(--foreground); }
+.selected-device-label { display: flex; align-items: center; gap: 5px; color: var(--primary); font-size: 11px; font-weight: 600; }
+.selected-variant-options { grid-column: 1 / -1; grid-row: 2; }
+.selected-variant-options .form-label { margin-bottom: 9px; }
+.selected-device-continue { grid-column: 2; grid-row: 1; align-self: center; white-space: nowrap; }
+.catalogue-toolbar { margin-top: 20px; font-size: 12px; }
+.catalogue-toolbar select { border: 0; background: var(--secondary); border-radius: 999px; }
+.alphabet-filter { padding: 6px; border-radius: 16px; background: var(--secondary); gap: 2px; }
+.alphabet-filter button, .alphabet-filter button:first-child { width: 30px; height: 30px; font-size: 11px; border-radius: 9px; }
+.alphabet-filter button.choice-selected { background: var(--background); box-shadow: none; }
+.model-options { gap: 14px; }
+.model-option {
+  position: relative;
+  min-height: 250px;
+  border: 1px solid transparent;
+  border-radius: 22px;
+  background: var(--secondary);
+  box-shadow: none;
+}
+.model-option:hover { border-color: transparent; background: var(--secondary); box-shadow: var(--shadow-elevated); transform: translateY(-4px); }
+.model-option.choice-selected { border-color: var(--primary); background: var(--accent); }
+.model-option strong { font-size: 14px; line-height: 1.45; }
+.model-card-price { color: var(--primary); font-size: 12px; }
+.model-card-cta { display: none; }
+.catalogue-pagination { padding-block: 28px; }
+.catalogue-pagination > span { font-size: 12px; }
+.flow-actions { margin-top: 20px; padding-top: 24px; border-top: 1px solid var(--border); }
+.quote-total { font-size: 52px; letter-spacing: -0.045em; }
+.breakdown-row { font-size: 13px; padding-block: 14px; }
+.booking-form { gap: 18px; }
+.pickup-checklist { border-radius: 18px; background: var(--secondary); padding: 20px; }
+.pickup-checklist strong { font-size: 13px; }
+.pickup-checklist p { font-size: 12px; line-height: 1.6; }
+.account-page, .how-page { padding-block: 64px 80px; }
+.account-page > h1, .how-page > h1 { font-size: 42px; line-height: 1.12; letter-spacing: -0.045em; }
+.account-page > p { font-size: 14px; }
+.account-page form { padding: 28px; border-radius: 24px; background: var(--secondary); }
+.account-page article { border: 0 !important; border-radius: 24px !important; background: var(--secondary); }
+.info-page { max-width: 780px; padding-block: 72px 88px; }
+.info-page h1 { font-size: 48px; line-height: 1.1; letter-spacing: -0.045em; }
+.info-page h2 { font-size: 27px; letter-spacing: -0.03em; margin-top: 42px; }
+.info-page p { font-size: 16px; line-height: 1.75; }
+
+@media (max-width: 1000px) {
+  .container-smp { width: calc(100% - 48px); }
+  .valuation-layout { grid-template-columns: minmax(0, 1fr) 280px; gap: 28px; }
+  .section-head h2 { font-size: 28px; }
+}
+@media (max-width: 640px) {
+  body { font-size: 14px; }
+  .top-strip { display: none; }
+  .container-smp { width: calc(100% - 32px); }
+  .main-header { backdrop-filter: blur(20px) saturate(150%); }
+  .header-main { height: 60px; }
+  .wordmark { font-size: 19px; }
+  .section-smp { padding-block: 44px; }
+  .section-head { margin-bottom: 24px; }
+  .section-head h2 { font-size: 26px; }
+  .section-head p { font-size: 13px; }
+  .apple-hero { padding-top: 38px; }
+  .apple-hero h1 { font-size: 38px; line-height: 1.08; }
+  .apple-hero-sub { font-size: 16px; line-height: 1.5; }
+  .apple-hero-search { margin-top: 24px; }
+  .apple-hero-links { margin-top: 18px; }
+  .apple-hero-media { margin-top: 28px; }
+  .premium-categories { padding-block: 36px; }
+  .premium-categories .category-shortcut-heading h2 { font-size: 25px; }
+  .premium-categories .shortcut-item { border-radius: 20px; }
+  .popular-device, .brand-discovery-item, .benefit-item, .review { border-radius: 18px; }
+  .popular-device h3 { font-size: 13px; }
+  .popular-device > strong { font-size: 21px; }
+  .offer-inner h2 { font-size: 26px; }
+  .step-item { padding: 22px; border-radius: 20px; }
+  .stats-grid strong { font-size: 27px; }
+  .faq-smp summary { font-size: 14px; }
+  .mobile-bottom-nav { background: var(--glass-surface); backdrop-filter: blur(20px) saturate(150%); }
+  .search-field { min-height: 50px; }
+  .search-field input, .hero-search input, .premium-hero .hero-search input { font-size: 16px; }
+  .search-results { position: absolute; width: 100%; max-height: min(62vh, 460px); border-radius: 18px; padding: 6px; }
+  .search-results-heading { padding-inline: 9px; }
+  .search-results-heading span:last-child { display: none; }
+  .search-results .search-result-device { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 9px; min-height: 76px; padding: 8px; }
+  .search-result-photo.device-photo { width: 44px; height: 56px; }
+  .search-result-copy strong { font-size: 12px; }
+  .search-result-copy > span { max-width: 160px; }
+  .search-result-price strong { font-size: 12px; }
+  .search-result-price svg { display: none; }
+  .valuation-layout { display: flex; flex-direction: column; gap: 18px; padding-block: 24px 48px; }
+  .valuation-main h1 { font-size: 30px; }
+  .valuation-main h2 { font-size: 24px; margin-block: 24px 10px; }
+  .valuation-summary { order: -1; padding: 14px 0; background: var(--background); border-radius: 0; }
+  .flow-step-labels span { display: none; }
+  .flow-step-labels .current { display: block; font-size: 11px; }
+  .flow-step-labels { justify-content: flex-start; }
+  .selected-device-panel { grid-template-columns: 1fr; gap: 16px; padding: 18px; border-radius: 20px; scroll-margin-top: 80px; }
+  .selected-device-overview .device-photo { width: 58px; height: 74px; }
+  .selected-device-overview h3 { font-size: 17px; }
+  .selected-variant-options { grid-column: auto; grid-row: auto; }
+  .selected-variant-options .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .selected-variant-options .choices button { width: 100%; padding-inline: 8px; text-align: center; }
+  .selected-device-continue { grid-column: auto; grid-row: auto; width: 100%; min-height: 46px; }
+  .catalogue-search { min-height: 50px; }
+  .catalogue-search input { font-size: 16px; }
+  .catalogue-toolbar { margin-top: 16px; }
+  .alphabet-filter { flex-wrap: nowrap; overflow-x: auto; border-radius: 14px; padding: 4px; }
+  .alphabet-filter button, .alphabet-filter button:first-child { width: 40px; height: 40px; flex-shrink: 0; }
+  .model-options { grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
+  .model-option {
+    display: grid;
+    grid-template-columns: 68px minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    justify-items: start;
+    align-content: center;
+    gap: 3px 12px;
+    min-height: 102px;
+    height: auto;
+    padding: 10px 14px 10px 10px;
+    border-radius: 18px;
+    text-align: left;
+    white-space: normal;
+  }
+  .model-option:hover { transform: none; }
+  .model-option .device-photo { grid-column: 1; grid-row: 1 / 3; width: 60px; height: 78px; }
+  .model-option strong { grid-column: 2; grid-row: 1; align-self: end; font-size: 13px; line-height: 1.4; }
+  .model-card-price { grid-column: 2; grid-row: 2; align-self: start; font-size: 11px; }
+  .model-card-cta { grid-column: 3; grid-row: 1 / 3; display: flex; align-items: center; gap: 2px; color: var(--primary); font-size: 11px; font-weight: 600; }
+  .model-card-cta svg { width: 14px; }
+  .catalogue-pagination button { min-width: 44px; }
+  .flow-actions { margin-top: 12px; padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); background: var(--glass-surface); backdrop-filter: blur(18px); }
+  .quote-total { font-size: 44px; }
+  .account-page, .how-page { padding-block: 40px 56px; }
+  .account-page > h1, .how-page > h1 { font-size: 34px; }
+  .account-page form { padding: 22px; }
+  .info-page { padding-block: 42px 56px; }
+  .info-page h1 { font-size: 36px; }
+  .info-page h2 { font-size: 24px; margin-top: 34px; }
+  .info-page p { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .model-option:hover, .popular-device:hover { transform: none; }
+}

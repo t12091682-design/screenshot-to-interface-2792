@@ -24,7 +24,7 @@ export const Route = createFileRoute("/how-it-works")({
 });
 function HowPage() {
   return (
-    <div className="container-smp section-smp">
+    <div className="container-smp section-smp how-page">
       <div className="section-kicker">Simple from start to sold</div>
       <h1 className="font-display text-3xl font-bold mb-10">Three steps. Zero hassle.</h1>
       <HowSteps />

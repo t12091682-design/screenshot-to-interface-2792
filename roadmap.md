@@ -32,3 +32,9 @@ Reference coverage: 113 pages, 779 listings / 778 unique phone models across 14 
 - [x] Add staggered hero motion, floating illustrative cards and interactive search
 - [x] Merge trust signals and upgrade category cards with scroll reveals
 - [x] Verify mobile/desktop interactions and reduced-motion behavior
+
+## Professional search and site-wide Apple-style refinement
+- [x] Move variant selection into a prominent selected-device panel above catalogue results
+- [x] Upgrade global search with product photos, clearer results, keyboard controls and full-results browsing
+- [x] Apply Apple-style typography, colors, surfaces and restrained motion across all routes
+- [x] Verify search, model/variant selection and complete mobile booking flow

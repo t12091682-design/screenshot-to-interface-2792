@@ -12,6 +12,7 @@ import { devices, categories, money } from "@/data/devices";
 import { DeviceImage } from "./device-image";
 import { BrandMark } from "./brand-mark";
 import { useHomeMotion } from "./home-motion";
+import { Reveal } from "./motion";
 import phone from "@/assets/phone.png.asset.json";
 import laptop from "@/assets/laptop.png.asset.json";
 import tablet from "@/assets/tablet.png.asset.json";
@@ -46,6 +47,7 @@ export function CategoryShortcuts() {
   );
 }
 export function PopularDevices() {
+  const { reduced, reveal, stagger } = useHomeMotion();
   const picks = ["iphone15pro", "iphone14", "s24ultra", "oneplus12", "pixel8", "iphone13"]
     .map((id) => devices.find((d) => d.id === id))
     .filter((d) => d !== undefined);
@@ -63,31 +65,33 @@ export function PopularDevices() {
           </Link>
         </Button>
       </div>
-      <div className="popular-device-grid">
+      <motion.div className="popular-device-grid" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={stagger}>
         {picks.map((d) => (
-          <Link
-            key={d.id}
-            to="/sell/$category"
-            params={{ category: d.category }}
-            search={{ device: d.id }}
-            className="popular-device"
-          >
-            <DeviceImage device={d} />
-            <span className="device-brand-name">{d.brand}</span>
-            <h3>{d.name}</h3>
-            <span className="device-value-label">Get up to</span>
-            <strong className="tabular-nums">{money(d.price)}</strong>
-            <span className="device-sell-link">
-              Sell now
-              <ArrowRight size={13} />
-            </span>
-          </Link>
+          <motion.div key={d.id} variants={reveal} whileHover={{ y: reduced ? 0 : -5 }} transition={{ duration: 0.3 }}>
+            <Link
+              to="/sell/$category"
+              params={{ category: d.category }}
+              search={{ device: d.id }}
+              className="popular-device"
+            >
+              <DeviceImage device={d} />
+              <span className="device-brand-name">{d.brand}</span>
+              <h3>{d.name}</h3>
+              <span className="device-value-label">Get up to</span>
+              <strong className="tabular-nums">{money(d.price)}</strong>
+              <span className="device-sell-link">
+                Sell now
+                <ArrowRight size={13} />
+              </span>
+            </Link>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     </section>
   );
 }
 export function BrandDiscovery() {
+  const { reduced, reveal, stagger } = useHomeMotion();
   return (
     <section className="section-smp container-smp">
       <div className="section-head">
@@ -102,25 +106,27 @@ export function BrandDiscovery() {
           </Link>
         </Button>
       </div>
-      <div className="brand-discovery-grid">
+      <motion.div className="brand-discovery-grid" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.15 }} variants={stagger}>
         {["Apple", "Samsung", "OnePlus", "Google", "Vivo", "Xiaomi", "Oppo", "Nothing"].map((b) => (
-          <Link
-            key={b}
-            to="/sell/$category"
-            params={{ category: "phone" }}
-            search={{ brand: b }}
-            className="brand-discovery-item"
-          >
-            <BrandMark brand={b} />
-            <span>{b}</span>
-          </Link>
+          <motion.div key={b} variants={reveal} whileHover={{ y: reduced ? 0 : -4 }}>
+            <Link
+              to="/sell/$category"
+              params={{ category: "phone" }}
+              search={{ brand: b }}
+              className="brand-discovery-item"
+            >
+              <BrandMark brand={b} />
+              <span>{b}</span>
+            </Link>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     </section>
   );
 }
 export function OfferBand() {
   return (
+    <Reveal>
     <section className="offer-band">
       <div className="container-smp offer-inner">
         <div>
@@ -138,6 +144,7 @@ export function OfferBand() {
         </Button>
       </div>
     </section>
+    </Reveal>
   );
 }
 export function ServicePromises() {

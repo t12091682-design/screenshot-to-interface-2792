@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Valuation } from "@/components/sellmyphone/valuation";
 export const Route = createFileRoute("/sell/$category")({
-  validateSearch: (search: Record<string, unknown>): { device?: string; brand?: string } => ({
+  validateSearch: (search: Record<string, unknown>): { device?: string; brand?: string; q?: string } => ({
     ...(typeof search["device"] === "string" ? { device: search["device"] } : {}),
     ...(typeof search["brand"] === "string" ? { brand: search["brand"] } : {}),
+    ...(typeof search["q"] === "string" ? { q: search["q"] } : {}),
   }),
   head: ({ params }) => ({
     meta: [
@@ -26,13 +27,14 @@ export const Route = createFileRoute("/sell/$category")({
 });
 function SellPage() {
   const { category } = Route.useParams();
-  const { device, brand } = Route.useSearch();
+  const { device, brand, q } = Route.useSearch();
   return (
     <Valuation
-      key={`${category}-${device ?? ""}-${brand ?? ""}`}
+      key={`${category}-${device ?? ""}-${brand ?? ""}-${q ?? ""}`}
       category={category}
       deviceId={device}
       brandName={brand}
+      query={q}
     />
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
@@ -8,6 +9,8 @@ import {
   Truck,
   Download,
   Smartphone,
+  Search,
+  X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -31,22 +34,25 @@ export function Valuation({
   category,
   deviceId,
   brandName,
+  query = "",
 }: {
   category: string;
   deviceId?: string | undefined;
   brandName?: string | undefined;
+  query?: string | undefined;
 }) {
+  const reduced = useReducedMotion();
   const preset = devices.find((d) => d.id === deviceId && d.category === category);
-  const [step, setStep] = useState(preset ? 1 : brandName ? 1 : 0);
+  const [step, setStep] = useState(preset || brandName || query ? 1 : 0);
   useEffect(() => {
     if (window.matchMedia("(max-width: 640px)").matches) {
       document.getElementById("valuation-start")?.scrollIntoView({ block: "start", behavior: "instant" });
     }
   }, [step]);
-  const [brand, setBrand] = useState(preset?.brand ?? brandName ?? "");
+  const [brand, setBrand] = useState(preset?.brand ?? brandName ?? (query ? "All brands" : ""));
   const [device, setDevice] = useState<Device | undefined>(preset);
   const [storage, setStorage] = useState(preset?.storage[0] ?? "");
-  const [filter, setFilter] = useState("");
+  const [filter, setFilter] = useState(query);
   const [sort, setSort] = useState("name");
   const [letter, setLetter] = useState("All");
   const [cataloguePage, setCataloguePage] = useState(1);
@@ -141,14 +147,22 @@ export function Valuation({
               <span key={s} className={step >= s ? "active" : ""} />
             ))}
           </div>
-          <div className="flex justify-between text-[10px] text-muted-foreground">
-            <span>Brand</span>
-            <span>Device</span>
-            <span>Condition</span>
-            <span>Quote</span>
-            <span>Pickup</span>
-            <span>Done</span>
+          <div className="flow-step-labels">
+            {["Brand", "Device", "Condition", "Quote", "Pickup", "Done"].map((label, index) => (
+              <span key={label} className={step === index ? "current" : ""} aria-current={step === index ? "step" : undefined}>
+                {label}
+              </span>
+            ))}
           </div>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              className="valuation-step"
+              key={step}
+              initial={{ opacity: reduced ? 1 : 0, y: reduced ? 0 : 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: reduced ? 1 : 0, y: reduced ? 0 : -8 }}
+              transition={{ duration: reduced ? 0 : 0.32 }}
+            >
           {step === 0 && (
             <>
               <h2>Select your brand</h2>
@@ -234,15 +248,62 @@ export function Valuation({
                     <option key={b}>{b}</option>
                   ))}
               </select>
-              <input
-                aria-label="Filter device models"
-                value={filter}
-                onChange={(e) => {
-                  setFilter(e.target.value);
-                  setCataloguePage(1);
-                }}
-                placeholder="Search model name..."
-              />
+              <div className="catalogue-search">
+                <Search size={18} aria-hidden="true" />
+                <input
+                  aria-label="Filter device models"
+                  value={filter}
+                  onChange={(e) => {
+                    setFilter(e.target.value);
+                    setCataloguePage(1);
+                  }}
+                  placeholder="Search your model"
+                  autoComplete="off"
+                />
+                {filter && (
+                  <button type="button" aria-label="Clear model search" onClick={() => setFilter("")}>
+                    <X size={16} />
+                  </button>
+                )}
+              </div>
+              {device && (
+                <motion.section
+                  id="selected-device"
+                  className="selected-device-panel"
+                  aria-label="Selected device and variant"
+                  initial={{ opacity: reduced ? 1 : 0, y: reduced ? 0 : 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: reduced ? 0 : 0.35 }}
+                >
+                  <div className="selected-device-overview">
+                    <DeviceImage device={device} />
+                    <div>
+                      <span className="selected-device-label"><CheckCircle2 size={14} /> Selected device</span>
+                      <h3>{device.name}</h3>
+                      <p>Estimated value up to <strong>{money(device.price)}</strong></p>
+                    </div>
+                  </div>
+                  <div className="selected-variant-options" id="storage-variants">
+                    <label className="form-label">Choose storage / variant</label>
+                    <div className="choices">
+                      {device.storage.map((option) => (
+                        <Button
+                          key={option}
+                          variant="outline"
+                          aria-pressed={storage === option}
+                          className={storage === option ? "choice-selected tabular-nums" : "tabular-nums"}
+                          onClick={() => setStorage(option)}
+                        >
+                          {option}
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
+                  <Button className="selected-device-continue" onClick={() => setStep(2)}>
+                    Continue to condition <ArrowRight />
+                  </Button>
+                </motion.section>
+              )}
               <div className="catalogue-toolbar">
                 <span>{matches.length} models available</span>
                 <select
@@ -280,23 +341,23 @@ export function Valuation({
                   <Button
                     key={d.id}
                     aria-label={`Select ${d.name}`}
+                    aria-pressed={device?.id === d.id}
                     variant="outline"
                     className={`model-option ${device?.id === d.id ? "choice-selected" : ""}`}
                     onClick={() => {
                       setDevice(d);
                       setStorage(d.storage[0] ?? "");
-                      if (window.matchMedia("(max-width: 640px)").matches) {
-                        requestAnimationFrame(() =>
-                          document.getElementById("storage-variants")?.scrollIntoView({ block: "center", behavior: "instant" }),
-                        );
-                      }
+                      requestAnimationFrame(() =>
+                        document.getElementById("selected-device")?.scrollIntoView({ block: "center", behavior: reduced ? "instant" : "smooth" }),
+                      );
                     }}
                   >
                     <DeviceImage device={d} />
                     <strong>{d.name}</strong>
-                    <span className="text-xs text-primary tabular-nums">
+                    <span className="model-card-price tabular-nums">
                       Up to {money(d.price)}
                     </span>
+                    <span className="model-card-cta">Choose <ArrowRight /></span>
                   </Button>
                 ))}
               </div>
@@ -328,23 +389,6 @@ export function Valuation({
                     Next
                     <ArrowRight />
                   </Button>
-                </div>
-              )}
-              {device && (
-                <div className="field-group" id="storage-variants">
-                  <label className="form-label">Choose your storage / variant</label>
-                  <div className="choices">
-                    {device.storage.map((s) => (
-                      <Button
-                        key={s}
-                        variant="outline"
-                        className={storage === s ? "choice-selected tabular-nums" : "tabular-nums"}
-                        onClick={() => setStorage(s)}
-                      >
-                        {s}
-                      </Button>
-                    ))}
-                  </div>
                 </div>
               )}
             </>
@@ -697,12 +741,14 @@ export function Valuation({
               </div>
             </>
           )}
+            </motion.div>
+          </AnimatePresence>
           {error && (
             <p role="alert" className="mt-4 text-destructive text-xs">
               {error}
             </p>
           )}
-          {step < 5 && (
+          {step > 1 && step < 5 && (
             <div className="flow-actions">
               <Button
                 variant="outline"

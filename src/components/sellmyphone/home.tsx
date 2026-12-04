@@ -12,7 +12,9 @@ import {
   Smartphone,
 } from "lucide-react";
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { useHomeMotion } from "./home-motion";
 import { brands, cities, serviceable } from "@/data/devices";
 import { HomeHero } from "./home-hero";
 import {
@@ -59,18 +61,19 @@ export const faqs = [
   },
 ];
 export function HowSteps() {
+  const { reveal, stagger } = useHomeMotion();
   return (
-    <div className="steps-grid">
+    <motion.div className="steps-grid" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={stagger}>
       {steps.map((s, i) => (
-        <div className="step-item" key={s.title}>
+        <motion.div className="step-item" key={s.title} variants={reveal}>
           <span className="step-number">0{i + 1}</span>
           <div>
             <h3>{s.title}</h3>
             <p>{s.text}</p>
           </div>
-        </div>
+        </motion.div>
       ))}
-    </div>
+    </motion.div>
   );
 }
 export function PincodeChecker() {
