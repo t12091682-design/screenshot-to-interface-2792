@@ -158,9 +158,12 @@ export function ServicePromises() {
           { Icon: ShieldCheck, tone: "privacy", title: "Safe data removal", text: "Your privacy comes first" },
           { Icon: Star, tone: "rating", title: "4.8/5 seller rating*", text: "From 12,000+ sellers*" },
         ].map(({ Icon, tone, title, text }) => (
-          <motion.div className={`premium-trust-item trust-${tone}`} key={title} variants={reveal}>
-            <span className="trust-icon-badge"><Icon aria-hidden="true" /></span>
-            <div><strong>{title}</strong><small>{text}</small></div>
+          <motion.div className={`premium-trust-item trust-${tone}`} key={title} variants={stagger}>
+            <motion.span className="trust-icon-badge" variants={reveal}><Icon aria-hidden="true" /></motion.span>
+            <motion.div variants={stagger}>
+              <motion.strong variants={reveal}>{title}</motion.strong>
+              <motion.small variants={reveal}>{text}</motion.small>
+            </motion.div>
           </motion.div>
         ))}
       </motion.div>
