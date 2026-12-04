@@ -10,14 +10,24 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as PickupSuccessRouteImport } from './routes/pickup-success'
+import { Route as StaffLoginRouteImport } from './routes/staff-login'
+import { Route as AuthenticatedStaffRouteRouteImport } from './routes/_authenticated/staff/route'
 import { Route as InfoPageRouteImport } from './routes/info/$page'
 import { Route as SellCategoryRouteImport } from './routes/sell/$category'
+import { Route as AuthenticatedStaffAdminRouteImport } from './routes/_authenticated/staff/admin'
+import { Route as AuthenticatedStaffVendorRouteImport } from './routes/_authenticated/staff/vendor'
+import { Route as AuthenticatedStaffVendorPickupIdRouteImport } from './routes/_authenticated/staff/vendor/$pickupId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HowItWorksRoute = HowItWorksRouteImport.update({
@@ -30,6 +40,16 @@ const PickupSuccessRoute = PickupSuccessRouteImport.update({
   path: '/pickup-success',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StaffLoginRoute = StaffLoginRouteImport.update({
+  id: '/staff-login',
+  path: '/staff-login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedStaffRouteRoute = AuthenticatedStaffRouteRouteImport.update({
+  id: '/staff',
+  path: '/staff',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const InfoPageRoute = InfoPageRouteImport.update({
   id: '/info/$page',
   path: '/info/$page',
@@ -40,28 +60,61 @@ const SellCategoryRoute = SellCategoryRouteImport.update({
   path: '/sell/$category',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedStaffAdminRoute = AuthenticatedStaffAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedStaffRouteRoute,
+} as any)
+const AuthenticatedStaffVendorRoute =
+  AuthenticatedStaffVendorRouteImport.update({
+    id: '/vendor',
+    path: '/vendor',
+    getParentRoute: () => AuthenticatedStaffRouteRoute,
+  } as any)
+const AuthenticatedStaffVendorPickupIdRoute =
+  AuthenticatedStaffVendorPickupIdRouteImport.update({
+    id: '/$pickupId',
+    path: '/$pickupId',
+    getParentRoute: () => AuthenticatedStaffVendorRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/how-it-works': typeof HowItWorksRoute
   '/pickup-success': typeof PickupSuccessRoute
+  '/staff-login': typeof StaffLoginRoute
+  '/staff': typeof AuthenticatedStaffRouteRouteWithChildren
   '/info/$page': typeof InfoPageRoute
   '/sell/$category': typeof SellCategoryRoute
+  '/staff/admin': typeof AuthenticatedStaffAdminRoute
+  '/staff/vendor': typeof AuthenticatedStaffVendorRouteWithChildren
+  '/staff/vendor/$pickupId': typeof AuthenticatedStaffVendorPickupIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/how-it-works': typeof HowItWorksRoute
   '/pickup-success': typeof PickupSuccessRoute
+  '/staff-login': typeof StaffLoginRoute
+  '/staff': typeof AuthenticatedStaffRouteRouteWithChildren
   '/info/$page': typeof InfoPageRoute
   '/sell/$category': typeof SellCategoryRoute
+  '/staff/admin': typeof AuthenticatedStaffAdminRoute
+  '/staff/vendor': typeof AuthenticatedStaffVendorRouteWithChildren
+  '/staff/vendor/$pickupId': typeof AuthenticatedStaffVendorPickupIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/how-it-works': typeof HowItWorksRoute
   '/pickup-success': typeof PickupSuccessRoute
+  '/staff-login': typeof StaffLoginRoute
+  '/_authenticated/staff': typeof AuthenticatedStaffRouteRouteWithChildren
   '/info/$page': typeof InfoPageRoute
   '/sell/$category': typeof SellCategoryRoute
+  '/_authenticated/staff/admin': typeof AuthenticatedStaffAdminRoute
+  '/_authenticated/staff/vendor': typeof AuthenticatedStaffVendorRouteWithChildren
+  '/_authenticated/staff/vendor/$pickupId': typeof AuthenticatedStaffVendorPickupIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -69,28 +122,46 @@ export interface FileRouteTypes {
     | '/'
     | '/how-it-works'
     | '/pickup-success'
+    | '/staff-login'
+    | '/staff'
     | '/info/$page'
     | '/sell/$category'
+    | '/staff/admin'
+    | '/staff/vendor'
+    | '/staff/vendor/$pickupId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/how-it-works'
     | '/pickup-success'
+    | '/staff-login'
+    | '/staff'
     | '/info/$page'
     | '/sell/$category'
+    | '/staff/admin'
+    | '/staff/vendor'
+    | '/staff/vendor/$pickupId'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/how-it-works'
     | '/pickup-success'
+    | '/staff-login'
+    | '/_authenticated/staff'
     | '/info/$page'
     | '/sell/$category'
+    | '/_authenticated/staff/admin'
+    | '/_authenticated/staff/vendor'
+    | '/_authenticated/staff/vendor/$pickupId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   HowItWorksRoute: typeof HowItWorksRoute
   PickupSuccessRoute: typeof PickupSuccessRoute
+  StaffLoginRoute: typeof StaffLoginRoute
   InfoPageRoute: typeof InfoPageRoute
   SellCategoryRoute: typeof SellCategoryRoute
 }
@@ -102,6 +173,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/how-it-works': {
@@ -118,6 +196,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PickupSuccessRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/staff-login': {
+      id: '/staff-login'
+      path: '/staff-login'
+      fullPath: '/staff-login'
+      preLoaderRoute: typeof StaffLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/staff': {
+      id: '/_authenticated/staff'
+      path: '/staff'
+      fullPath: '/staff'
+      preLoaderRoute: typeof AuthenticatedStaffRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/info/$page': {
       id: '/info/$page'
       path: '/info/$page'
@@ -132,13 +224,78 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SellCategoryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/staff/admin': {
+      id: '/_authenticated/staff/admin'
+      path: '/admin'
+      fullPath: '/staff/admin'
+      preLoaderRoute: typeof AuthenticatedStaffAdminRouteImport
+      parentRoute: typeof AuthenticatedStaffRouteRoute
+    }
+    '/_authenticated/staff/vendor': {
+      id: '/_authenticated/staff/vendor'
+      path: '/vendor'
+      fullPath: '/staff/vendor'
+      preLoaderRoute: typeof AuthenticatedStaffVendorRouteImport
+      parentRoute: typeof AuthenticatedStaffRouteRoute
+    }
+    '/_authenticated/staff/vendor/$pickupId': {
+      id: '/_authenticated/staff/vendor/$pickupId'
+      path: '/$pickupId'
+      fullPath: '/staff/vendor/$pickupId'
+      preLoaderRoute: typeof AuthenticatedStaffVendorPickupIdRouteImport
+      parentRoute: typeof AuthenticatedStaffVendorRoute
+    }
   }
 }
 
+interface AuthenticatedStaffVendorRouteChildren {
+  AuthenticatedStaffVendorPickupIdRoute: typeof AuthenticatedStaffVendorPickupIdRoute
+}
+
+const AuthenticatedStaffVendorRouteChildren: AuthenticatedStaffVendorRouteChildren =
+  {
+    AuthenticatedStaffVendorPickupIdRoute:
+      AuthenticatedStaffVendorPickupIdRoute,
+  }
+
+const AuthenticatedStaffVendorRouteWithChildren =
+  AuthenticatedStaffVendorRoute._addFileChildren(
+    AuthenticatedStaffVendorRouteChildren,
+  )
+
+interface AuthenticatedStaffRouteRouteChildren {
+  AuthenticatedStaffAdminRoute: typeof AuthenticatedStaffAdminRoute
+  AuthenticatedStaffVendorRoute: typeof AuthenticatedStaffVendorRouteWithChildren
+}
+
+const AuthenticatedStaffRouteRouteChildren: AuthenticatedStaffRouteRouteChildren =
+  {
+    AuthenticatedStaffAdminRoute: AuthenticatedStaffAdminRoute,
+    AuthenticatedStaffVendorRoute: AuthenticatedStaffVendorRouteWithChildren,
+  }
+
+const AuthenticatedStaffRouteRouteWithChildren =
+  AuthenticatedStaffRouteRoute._addFileChildren(
+    AuthenticatedStaffRouteRouteChildren,
+  )
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedStaffRouteRoute: typeof AuthenticatedStaffRouteRouteWithChildren
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedStaffRouteRoute: AuthenticatedStaffRouteRouteWithChildren,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   HowItWorksRoute: HowItWorksRoute,
   PickupSuccessRoute: PickupSuccessRoute,
+  StaffLoginRoute: StaffLoginRoute,
   InfoPageRoute: InfoPageRoute,
   SellCategoryRoute: SellCategoryRoute,
 }

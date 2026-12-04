@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## App architecture
+- Share inspection evidence checks between the vendor form and server submission, and preserve in-progress answers across pickup refreshes so missing evidence is actionable without losing work.
 - Gate valuation output through requestedQuote using the quote/pickup stages, so no device amount appears before Get My Price and returning to assessment hides the prior quote.
 - Keep phone-assessment choices, validation and legacy deduction mapping in devices.ts; collect explicit answers in staged frontend questions and retain them in stored pickup requests without implying live diagnostics or new unapproved fault rates.
 - Keep device models, variants, pricing deductions and city coverage in `src/data/devices.ts` so valuation rules remain independently testable.
@@ -47,3 +48,4 @@ use the editor.
 - Load variable fonts locally through installed font packages and assign typography through shared CSS role tokens; this keeps all pages consistent without external font requests while preserving company wordmarks.
 - Keep sourced internal-storage capacities and provenance in a separate catalogue manifest, applied through devices.ts; match 4G/5G identities separately, deduplicate RAM pairs into capacities, and preserve established quotes for retained capacities independently of option ordering.
 - Forward each new pickup request to the owner's Telegram (TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID) from src/lib/telegram.server.ts after the row is saved; send failures are logged and never block the request, so leads are always stored.
+- Staff use username/password Auth with roles in user_roles and usernames in profiles; vendor and Master Admin reads stay role-scoped by RLS, while privileged mutations run in server functions only after verifying role, active vendor status and assignment. Inspection device and seller-ID images belong in the private inspection-evidence bucket and are uploaded/downloaded with short-lived signed URLs; never expose seller documents publicly.

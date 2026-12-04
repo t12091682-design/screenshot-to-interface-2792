@@ -22,4 +22,12 @@ describe("App routing", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes("/account").at(-1)?.routeId).toBe(rootRouteId);
   });
+  it("provides staff login, Master Admin and vendor dashboard routes", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/staff-login").at(-1)?.routeId).toBe("/staff-login");
+    expect(router.matchRoutes("/staff/admin").at(-1)?.routeId).toBe("/_authenticated/staff/admin");
+    expect(router.matchRoutes("/staff/vendor").at(-1)?.routeId).toBe(
+      "/_authenticated/staff/vendor",
+    );
+  });
 });
