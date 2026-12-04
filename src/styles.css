@@ -2618,9 +2618,24 @@ input::placeholder, textarea::placeholder { color: var(--muted-foreground); opac
   background: linear-gradient(to bottom, var(--secondary) 5%, color-mix(in oklch, var(--secondary) 96%, transparent) 25%, color-mix(in oklch, var(--secondary) 84%, transparent) 52%, color-mix(in oklch, var(--secondary) 55%, transparent) 67%, transparent 85%);
 }
 .hero-video-control { position: absolute; z-index: 3; right: 28px; bottom: 24px; background: var(--glass-surface); border-color: var(--glass-border); }
+.hero-mobile-line { display: none; }
 @media (max-width: 640px) {
-  .apple-hero.device-film-hero { min-height: 560px; padding-top: 38px; padding-bottom: 235px; }
-  .hero-device-background video, .hero-device-background img { width: 100%; bottom: 20px; }
-  .hero-device-background::after { background: linear-gradient(to bottom, var(--secondary) 30%, color-mix(in oklch, var(--secondary) 96%, transparent) 48%, color-mix(in oklch, var(--secondary) 10%, transparent) 70%, transparent 90%); }
-  .hero-video-control { right: 16px; bottom: 14px; }
+  .apple-hero.device-film-hero { display: flex; flex-direction: column; min-height: 0; padding-top: 28px; padding-bottom: 0; }
+  .device-film-hero .apple-hero-copy { order: 0; width: calc(100% - 40px); }
+  .device-film-hero .apple-hero-kicker { font-size: 13px; font-weight: 600; letter-spacing: 0; }
+  .device-film-hero h1 { font-size: 36px; line-height: 1.12; font-weight: 650; letter-spacing: 0; margin: 12px 0; }
+  .hero-desktop-line { display: none; }
+  .hero-mobile-line { display: inline; color: var(--primary); }
+  .device-film-hero .apple-hero-sub { max-width: 290px; font-size: 14px; line-height: 1.5; letter-spacing: 0; }
+  .device-film-hero .apple-hero-search { max-width: 440px; margin-top: 20px; }
+  .device-film-hero .apple-hero-links { font-size: 14px; gap: 24px; margin-top: 16px; }
+  .hero-device-background { order: 1; position: relative; inset: auto; width: 100%; height: 250px; margin-top: 12px; }
+  .hero-device-background video, .hero-device-background img { width: 610px; max-width: none; height: 343px; bottom: -70px; object-fit: contain; }
+  .hero-device-background::after { inset: 0 0 auto; height: 45px; background: linear-gradient(to bottom, var(--secondary), transparent); }
+  .hero-video-control { right: 16px; bottom: 16px; width: 44px; height: 44px; }
+}
+@media (max-width: 360px) {
+  .device-film-hero h1 { font-size: 32px; }
+  .hero-device-background { height: 220px; }
+  .hero-device-background video, .hero-device-background img { width: 550px; height: 309px; bottom: -65px; }
 }

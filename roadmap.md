@@ -1,4 +1,5 @@
 # SellMyPhone
+- [x] Refine mobile homepage headline and video framing; verify playback and search at phone and preview widths
 - [x] Design system, homepage, device photography and navigation
 - [x] Device catalogue and valuation with tested deduction rules
 - [x] Simulated verification, pickup booking, account and receipt

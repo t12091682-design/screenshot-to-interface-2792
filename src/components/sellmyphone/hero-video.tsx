@@ -11,10 +11,14 @@ export function HeroVideo({ src, poster, reduced }: { src: string; poster: strin
   useEffect(() => {
     const video = ref.current;
     if (!video || reduced || failed) return;
+    video.muted = true;
+    video.defaultMuted = true;
     let visible = true;
     const sync = () => {
-      if (paused || !visible || document.hidden) video.pause();
-      else void video.play().catch(() => setPlaying(false));
+      if (paused || !visible || document.hidden) {
+        video.pause();
+        setPlaying(false);
+      } else void video.play().then(() => setPlaying(!video.paused)).catch(() => setPlaying(false));
     };
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry?.isIntersecting ?? false;
@@ -22,21 +26,23 @@ export function HeroVideo({ src, poster, reduced }: { src: string; poster: strin
     }, { threshold: 0.05 });
     observer.observe(video);
     document.addEventListener("visibilitychange", sync);
+    video.addEventListener("canplay", sync);
     sync();
     return () => {
       observer.disconnect();
       document.removeEventListener("visibilitychange", sync);
+      video.removeEventListener("canplay", sync);
       video.pause();
     };
   }, [paused, reduced, failed]);
 
   return (
     <>
-      <div className="hero-device-background" aria-hidden="true">
+      <div className={`hero-device-background${playing ? " is-playing" : ""}`} aria-hidden="true">
         {reduced || failed ? (
           <img src={poster} alt="" />
         ) : (
-          <video ref={ref} src={src} poster={poster} muted loop playsInline preload="metadata"
+          <video ref={ref} src={src} poster={poster} autoPlay={!paused} muted loop playsInline preload="auto"
             onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)} />
         )}
       </div>

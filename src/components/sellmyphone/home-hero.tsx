@@ -20,7 +20,7 @@ export function HomeHero() {
       <HeroVideo src={deviceLoop.url} poster={cluster.url} reduced={Boolean(reduced)} />
       <div className="container-smp apple-hero-copy">
         <motion.p className="apple-hero-kicker" {...fade(0)}>SellMyPhone</motion.p>
-        <motion.h1 {...fade(0.1)}>Your old phone.<br />Worth more than you think.</motion.h1>
+        <motion.h1 {...fade(0.1)}>Your old phone.<br /><span className="hero-desktop-line">Worth more than you think.</span><span className="hero-mobile-line">Worth more.</span></motion.h1>
         <motion.p className="apple-hero-sub" {...fade(0.2)}>Instant quote. Free doorstep pickup. Paid on the spot.</motion.p>
         <motion.div className="apple-hero-search" {...fade(0.3)}><DeviceSearch hero /></motion.div>
         <motion.div className="apple-hero-links" {...fade(0.4)}>
