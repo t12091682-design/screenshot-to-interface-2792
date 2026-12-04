@@ -2278,11 +2278,15 @@ input::placeholder, textarea::placeholder { color: var(--muted-foreground); opac
   .premium-trust-item, .premium-trust-item:first-child, .premium-trust-item:last-child { padding: 0; border: 0; }
 }
 @media (max-width: 640px) {
-  .premium-trust { padding-block: 26px; gap: 24px 16px; }
-  .premium-trust-item { flex-direction: column; align-items: flex-start; gap: 10px; }
-  .premium-trust-item strong { font-size: 15px; }
-  .premium-trust-item small { font-size: 12px; margin-top: 4px; }
-  .premium-trust-item .trust-icon-badge { width: 40px; height: 40px; }
+  .premium-trust { grid-template-columns: minmax(0, 1fr); padding-block: 8px; gap: 0; }
+  .premium-trust-item,
+  .premium-trust-item:first-child,
+  .premium-trust-item:last-child { flex-direction: row; align-items: center; gap: 16px; padding: 18px 4px; }
+  .premium-trust-item + .premium-trust-item { border-top: 1px solid var(--border); }
+  .premium-trust-item strong { font-size: 16px; font-weight: 600; line-height: 1.35; }
+  .premium-trust-item small { font-size: 13px; line-height: 1.5; margin-top: 3px; }
+  .premium-trust-item .trust-icon-badge { width: 32px; height: 40px; border-radius: 0; background: transparent; color: var(--primary); }
+  .premium-trust-item .trust-icon-badge svg { width: 24px; height: 24px; stroke-width: 1.5; }
 }
 .brand-discovery-item { border: 0; background: var(--secondary); border-radius: 20px; }
 .brand-discovery-item:hover { border-color: transparent; background: var(--accent); }
