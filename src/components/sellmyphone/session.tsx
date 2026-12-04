@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
+import type { PhoneAssessment } from "@/data/devices";
 export interface Booking {
   id: string;
   device: string;
@@ -10,6 +11,7 @@ export interface Booking {
   date: string;
   slot: string;
   payment: string;
+  assessment?: PhoneAssessment;
 }
 const Context = createContext<{
   signedIn: boolean;

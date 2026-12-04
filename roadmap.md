@@ -1,4 +1,5 @@
 # SellMyPhone
+- [x] Replace phone assessment with reference-based screen, body, camera, faults, accessories and age questions; verified at 320px, 390px and desktop through quote and simulated booking. Additional faults and warranty are recorded for inspection without inventing new deduction rates.
 - [x] Replace generic storage choices across 788 listings with sourced model capacities and verify selection; 773 listings use the reference catalogue, remaining entries use manufacturer/published specs. Full independent manufacturer verification of reference entries is not completed.
 - [x] Refine mobile homepage headline and video framing; verify playback and search at phone and preview widths
 - [x] Design system, homepage, device photography and navigation

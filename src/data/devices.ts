@@ -1,6 +1,7 @@
 import { expandedDevices } from "./expanded-devices";
 import { referenceDevices } from "./reference-devices";
 import storageSpecifications from "./storage-specifications.json";
+import { z } from "zod";
 export type Category = "phone" | "laptop" | "tablet" | "watch";
 export const categories: { id: Category; name: string; label: string }[] = [
   { id: "phone", name: "Phones", label: "Sell Phone" },
@@ -92,15 +93,20 @@ const catalogueDevices: Device[] = [
     .filter((d) => !establishedDevices.some((p) => p.id === d.id))
     .map((d) => ({ ...d, storage: [...d.storage] })),
 ];
-export const deviceStorageSpecifications: Record<string, { storage: string[]; sources: string[]; evidence: string }> = storageSpecifications;
+export const deviceStorageSpecifications: Record<
+  string,
+  { storage: string[]; sources: string[]; evidence: string }
+> = storageSpecifications;
 export const devices: Device[] = catalogueDevices.map((device) => {
   const specification = deviceStorageSpecifications[device.id];
   if (!specification) return device;
   const storage = [...specification.storage];
-  const storagePriceOffsets = Object.fromEntries(storage.map((capacity, index) => {
-    const originalIndex = device.storage.indexOf(capacity);
-    return [capacity, (originalIndex >= 0 ? originalIndex : index) * 3500];
-  }));
+  const storagePriceOffsets = Object.fromEntries(
+    storage.map((capacity, index) => {
+      const originalIndex = device.storage.indexOf(capacity);
+      return [capacity, (originalIndex >= 0 ? originalIndex : index) * 3500];
+    }),
+  );
   return {
     ...device,
     ...(device.id === "ipadpro" ? { name: "iPad Pro 11-inch (4th gen, 2022)" } : {}),
@@ -132,8 +138,119 @@ export const issueDeductions: Record<string, number> = {
   "Face ID / Fingerprint": 3000,
   "Charging port": 1200,
 };
+export const phonePhysicalOptions = [
+  { value: "flawless", label: "Flawless", detail: "No scratches or dents" },
+  { value: "good", label: "Good", detail: "1–3 minor scratches; no dents or cracks" },
+  { value: "average", label: "Average", detail: "Heavy scratches, dents or chipped glass" },
+  { value: "below-average", label: "Below average", detail: "Cracks, spots, patches or lines" },
+] as const;
+export const phoneCameraOptions = [
+  { value: "flawless", label: "Flawless", detail: "Clear photos; no lens damage" },
+  { value: "good", label: "Good", detail: "Minor scratches" },
+  { value: "average", label: "Average", detail: "Heavy scratches" },
+  {
+    value: "below-average",
+    label: "Below average",
+    detail: "Spots, broken lens or blurred photos",
+  },
+] as const;
+export const phoneFaults = [
+  "Battery health <80%",
+  "Battery swollen / overheating",
+  "Front camera",
+  "Rear camera",
+  "Speaker",
+  "Microphone",
+  "Earpiece",
+  "Face ID / Fingerprint",
+  "Charging port",
+  "Power button",
+  "Volume buttons",
+  "Home / navigation buttons",
+  "Wi-Fi",
+  "Bluetooth",
+  "SIM / network",
+  "SIM tray",
+  "Vibration",
+  "Headphone jack",
+  "Proximity sensor",
+  "Motion sensors",
+  "Water damage",
+  "Rooted / modified software",
+  "Carrier lock",
+] as const;
+export const phoneAccessoryOptions = ["Original Box", "Charger", "Original Earphone"] as const;
+export const phoneAgeOptions = [
+  "Under 6 months",
+  "6–12 months",
+  "1–2 years",
+  "Over 2 years",
+] as const;
+export const phoneAssessmentSchema = z.object({
+  on: z.boolean(),
+  calls: z.boolean(),
+  touch: z.boolean(),
+  unlocked: z.boolean(),
+  screen: z.enum(["flawless", "good", "average", "below-average", "duplicate"]),
+  body: z.enum(["flawless", "good", "average", "below-average", "bent"]),
+  camera: z.enum(["flawless", "good", "average", "below-average"]),
+  faults: z
+    .array(z.enum(phoneFaults))
+    .max(phoneFaults.length)
+    .refine((items) => new Set(items).size === items.length),
+  accessories: z
+    .array(z.enum(phoneAccessoryOptions))
+    .max(3)
+    .refine((items) => new Set(items).size === items.length),
+  bill: z.boolean(),
+  age: z.number().int().min(0).max(3),
+  warranty: z.enum(["In warranty", "Out of warranty", "Not sure"]),
+});
+export type PhoneAssessment = z.infer<typeof phoneAssessmentSchema>;
+export type PhoneAssessmentDraft = Partial<PhoneAssessment>;
+export const phoneAssessmentStages = [
+  "Basic checks",
+  "Functional issues",
+  "Physical condition",
+  "Accessories & age",
+] as const;
+export function phoneAssessmentStageComplete(draft: PhoneAssessmentDraft, stage: number) {
+  if (stage === 0)
+    return [draft.on, draft.calls, draft.touch, draft.unlocked].every(
+      (answer) => typeof answer === "boolean",
+    );
+  if (stage === 1) return draft.faults !== undefined;
+  if (stage === 2) return Boolean(draft.screen && draft.body && draft.camera);
+  if (stage === 3) return phoneAssessmentSchema.safeParse(draft).success;
+  return false;
+}
+export function conditionFromPhoneAssessment(input: unknown): Condition {
+  const assessment = phoneAssessmentSchema.parse(input);
+  const issues = new Set<string>();
+  for (const fault of assessment.faults) {
+    if (fault in issueDeductions) issues.add(fault);
+    if (["Speaker", "Microphone", "Earpiece"].includes(fault)) issues.add("Speaker / Mic");
+    if (["Front camera", "Rear camera"].includes(fault)) issues.add("Camera fault");
+  }
+  if (assessment.camera === "average" || assessment.camera === "below-average")
+    issues.add("Camera fault");
+  if (!assessment.touch) issues.add("Display / touch functionality");
+  if (!assessment.calls) issues.add("Calling / network functionality");
+  const screen = assessment.screen === "flawless" ? 0 : assessment.screen === "good" ? 1 : 2;
+  const body = assessment.body === "flawless" ? 0 : assessment.body === "good" ? 1 : 2;
+  return {
+    on: assessment.on,
+    screen,
+    body,
+    age: assessment.age,
+    issues: [...issues],
+    accessories: [...assessment.accessories, ...(assessment.bill ? ["Valid GST Bill"] : [])],
+  };
+}
 export function quote(device: Device, storage: string, condition: Condition, promo = "") {
-  const base = device.price + (device.storagePriceOffsets?.[storage] ?? Math.max(0, device.storage.indexOf(storage)) * 3500);
+  const base =
+    device.price +
+    (device.storagePriceOffsets?.[storage] ?? Math.max(0, device.storage.indexOf(storage)) * 3500);
   const rows = [
     { label: "Device & variant value", amount: base },
     { label: "Power & functionality", amount: condition.on ? 0 : -Math.round(base * 0.65) },

@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## App architecture
+- Keep phone-assessment choices, validation and legacy deduction mapping in devices.ts; collect explicit answers in staged frontend questions and retain them in simulated bookings without implying live diagnostics or new unapproved fault rates.
 - Keep device models, variants, pricing deductions and city coverage in `src/data/devices.ts` so valuation rules remain independently testable.
 - Use the shared SellSession provider for explicitly simulated accounts and bookings; no real authentication, payments or pickup dispatch is implied.
 - Keep the shared header/footer in the root route and the valuation journey in a category-specific route so all device entry points use the same calculator.
