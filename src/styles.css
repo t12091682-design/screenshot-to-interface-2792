@@ -2180,7 +2180,7 @@
 .apple-hero-links a { color: var(--primary); }
 .apple-hero-links a:hover { text-decoration: underline; }
 .apple-hero-media { max-width: 980px; margin: 36px auto 0; will-change: transform; }
-.apple-hero-media img { border-radius: 28px; width: 100%; height: auto; display: block; mix-blend-mode: multiply; }
+.apple-hero-media img { width: 100%; height: auto; display: block; mix-blend-mode: multiply; }
 @media (max-width: 640px) {
   .apple-hero { padding-top: 36px; }
   .apple-hero-kicker { font-size: 15px; }

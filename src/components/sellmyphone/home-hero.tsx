@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, useScroll, useTransform } from "framer-motion";
-import cluster from "@/assets/products.png.asset.json";
+import cluster from "@/assets/hero-phones.png.asset.json";
 import { DeviceSearch } from "./search";
 import { useHomeMotion } from "./home-motion";
 
@@ -31,7 +31,7 @@ export function HomeHero() {
         </motion.div>
       </div>
       <motion.div className="apple-hero-media" style={{ scale, y }} initial={{ opacity: reduced ? 1 : 0, y: reduced ? 0 : 40 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.35, ease }}>
-        <img src={cluster.url} alt="iPhone, Samsung Galaxy, laptop and smartwatch" />
+        <img src={cluster.url} alt="Three flagship smartphones in titanium, blue and black" />
       </motion.div>
     </section>
   );
