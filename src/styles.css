@@ -1,10 +1,12 @@
 @import "tailwindcss" source(none);
 @import "tw-animate-css";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/source-sans-3";
 @source "../src";
 @custom-variant dark (&:is(.dark *));
 @theme inline {
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Source Sans 3 Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --font-display: "Manrope Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -347,7 +349,7 @@
 }
 .stars {
   color: var(--star);
-  letter-spacing: 2px;
+  letter-spacing: 0;
 }
 .muted {
   color: var(--muted-foreground);
@@ -376,7 +378,7 @@
   font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 1.5px;
+  letter-spacing: 0;
   margin-bottom: 9px;
 }
 .category-grid {
@@ -2175,9 +2177,9 @@
 /* Apple-style hero */
 .apple-hero { background: var(--secondary); text-align: center; padding-top: 64px; overflow: hidden; }
 .apple-hero-copy { display: flex; flex-direction: column; align-items: center; }
-.apple-hero-kicker { font-size: 19px; font-weight: 600; color: var(--primary); letter-spacing: -0.01em; margin: 0; }
-.apple-hero h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.06; font-weight: 700; letter-spacing: -0.03em; margin: 10px 0 14px; color: var(--foreground); }
-.apple-hero-sub { font-size: clamp(17px, 2vw, 22px); color: var(--muted-foreground); margin: 0; letter-spacing: -0.01em; }
+.apple-hero-kicker { font-size: 19px; font-weight: 600; color: var(--primary); letter-spacing: 0; margin: 0; }
+.apple-hero h1 { font-size: 56px; line-height: 1.06; font-weight: 700; letter-spacing: 0; margin: 10px 0 14px; color: var(--foreground); }
+.apple-hero-sub { font-size: 20px; color: var(--muted-foreground); margin: 0; letter-spacing: 0; }
 .apple-hero-search { width: 100%; max-width: 560px; margin-top: 28px; text-align: left; }
 .apple-hero-search .search-field { border-radius: 999px; }
 .apple-hero-links { display: flex; gap: 28px; margin-top: 20px; font-size: 17px; }
@@ -2211,11 +2213,11 @@ html { scroll-behavior: smooth; }
 body {
   font-size: 15px;
   line-height: 1.5;
-  letter-spacing: -0.005em;
+  letter-spacing: 0;
   text-rendering: optimizeLegibility;
 }
 h1, h2, h3, h4 {
-  letter-spacing: -0.025em;
+  letter-spacing: 0;
   text-wrap: balance;
 }
 p { text-wrap: pretty; }
@@ -2239,7 +2241,7 @@ input::placeholder, textarea::placeholder { color: var(--muted-foreground); opac
   border-bottom-color: color-mix(in oklch, var(--border) 75%, transparent);
 }
 .header-main { height: 58px; }
-.wordmark { font-size: 22px; font-weight: 700; letter-spacing: -0.04em; }
+.wordmark { font-size: 22px; font-weight: 700; letter-spacing: 0; }
 .logo-icon { width: 23px; height: 28px; }
 .nav-row { height: 44px; font-size: 12px; }
 .nav-category > a { height: 44px; }
@@ -2248,18 +2250,18 @@ input::placeholder, textarea::placeholder { color: var(--muted-foreground); opac
 .premium-header .nav-links > a::after, .premium-header .nav-category > a::after { bottom: -5px; height: 1px; }
 .section-smp { padding-block: 68px; }
 .section-head { margin-bottom: 30px; }
-.section-head h2 { font-size: 32px; line-height: 1.15; letter-spacing: -0.035em; }
+.section-head h2 { font-size: 32px; line-height: 1.15; letter-spacing: 0; }
 .section-head p { font-size: 15px; line-height: 1.6; }
-.section-kicker { font-size: 11px; letter-spacing: 0.08em; margin-bottom: 12px; }
+.section-kicker { font-size: 11px; letter-spacing: 0; margin-bottom: 12px; }
 .soft-band { background: var(--secondary); border-block: 0; }
 .apple-hero { padding-top: 72px; }
-.apple-hero h1 { font-weight: 650; letter-spacing: -0.045em; }
+.apple-hero h1 { font-weight: 650; letter-spacing: 0; }
 .apple-hero-kicker { font-weight: 600; }
 .apple-hero-sub { line-height: 1.45; }
 .apple-hero-links a { font-weight: 500; }
 .apple-hero-media { margin-top: 44px; }
 .premium-categories { padding-block: 56px; }
-.premium-categories .category-shortcut-heading h2 { font-size: 30px; letter-spacing: -0.035em; }
+.premium-categories .category-shortcut-heading h2 { font-size: 30px; letter-spacing: 0; }
 .premium-categories .shortcut-item { border: 0; border-radius: 24px; }
 .premium-categories .shortcut-item:hover { border-color: transparent; box-shadow: var(--shadow-elevated); }
 .premium-trust-band { border-block: 1px solid var(--border); }
@@ -2292,13 +2294,13 @@ input::placeholder, textarea::placeholder { color: var(--muted-foreground); opac
 .brand-discovery-item:hover { border-color: transparent; background: var(--accent); }
 .popular-device { height: 100%; border: 0; border-radius: 24px; background: var(--secondary); }
 .popular-device:hover { border-color: transparent; box-shadow: var(--shadow-elevated); }
-.popular-device h3 { font-size: 15px; letter-spacing: -0.015em; }
-.popular-device > strong { font-size: 24px; letter-spacing: -0.03em; }
+.popular-device h3 { font-size: 15px; letter-spacing: 0; }
+.popular-device > strong { font-size: 24px; letter-spacing: 0; }
 .device-brand-name, .device-value-label { font-size: 11px; }
 .device-sell-link { font-size: 12px; }
 .offer-band { background: var(--secondary); border: 0; }
 .offer-inner { padding-block: 38px; }
-.offer-inner h2 { font-size: 30px; letter-spacing: -0.035em; }
+.offer-inner h2 { font-size: 30px; letter-spacing: 0; }
 .offer-inner p { font-size: 14px; }
 .steps-grid { gap: 20px; }
 .step-item { padding: 28px; background: var(--background); border-radius: 24px; }
@@ -2309,7 +2311,7 @@ input::placeholder, textarea::placeholder { color: var(--muted-foreground); opac
 .step-item h3 { font-size: 17px; margin-bottom: 8px; }
 .step-item p { font-size: 13px; line-height: 1.65; }
 .stats-grid { padding-block: 40px; }
-.stats-grid strong { font-size: 32px; letter-spacing: -0.04em; }
+.stats-grid strong { font-size: 32px; letter-spacing: 0; }
 .stats-grid p { font-size: 12px; }
 .benefit-grid { gap: 16px; }
 .benefit-item { border: 0; border-radius: 22px; background: var(--secondary); padding: 28px; }
@@ -2367,7 +2369,7 @@ input::placeholder, textarea::placeholder { color: var(--muted-foreground); opac
   color: var(--muted-foreground);
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 .search-results .search-result-device {
@@ -2416,8 +2418,8 @@ input::placeholder, textarea::placeholder { color: var(--muted-foreground); opac
 /* Valuation and catalogue */
 .valuation-layout { grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; padding-block: 44px 72px; }
 .valuation-main > a { font-size: 12px; }
-.valuation-main h1 { font-size: 36px; line-height: 1.15; letter-spacing: -0.04em; }
-.valuation-main h2 { font-size: 27px; line-height: 1.25; letter-spacing: -0.03em; margin-block: 26px 12px; }
+.valuation-main h1 { font-size: 36px; line-height: 1.15; letter-spacing: 0; }
+.valuation-main h2 { font-size: 27px; line-height: 1.25; letter-spacing: 0; margin-block: 26px 12px; }
 .valuation-main > .valuation-step > div > p, .valuation-step > p { font-size: 13px; line-height: 1.65; }
 .valuation-summary { border: 0; border-radius: 24px; background: var(--secondary); padding: 24px; top: 122px; }
 .summary-device-image { border-radius: 16px; background: var(--background); }
@@ -2487,20 +2489,20 @@ input::placeholder, textarea::placeholder { color: var(--muted-foreground); opac
 .catalogue-pagination { padding-block: 28px; }
 .catalogue-pagination > span { font-size: 12px; }
 .flow-actions { margin-top: 20px; padding-top: 24px; border-top: 1px solid var(--border); }
-.quote-total { font-size: 52px; letter-spacing: -0.045em; }
+.quote-total { font-size: 52px; letter-spacing: 0; }
 .breakdown-row { font-size: 13px; padding-block: 14px; }
 .booking-form { gap: 18px; }
 .pickup-checklist { border-radius: 18px; background: var(--secondary); padding: 20px; }
 .pickup-checklist strong { font-size: 13px; }
 .pickup-checklist p { font-size: 12px; line-height: 1.6; }
 .account-page, .how-page { padding-block: 64px 80px; }
-.account-page > h1, .how-page > h1 { font-size: 42px; line-height: 1.12; letter-spacing: -0.045em; }
+.account-page > h1, .how-page > h1 { font-size: 42px; line-height: 1.12; letter-spacing: 0; }
 .account-page > p { font-size: 14px; }
 .account-page form { padding: 28px; border-radius: 24px; background: var(--secondary); }
 .account-page article { border: 0 !important; border-radius: 24px !important; background: var(--secondary); }
 .info-page { max-width: 780px; padding-block: 72px 88px; }
-.info-page h1 { font-size: 48px; line-height: 1.1; letter-spacing: -0.045em; }
-.info-page h2 { font-size: 27px; letter-spacing: -0.03em; margin-top: 42px; }
+.info-page h1 { font-size: 48px; line-height: 1.1; letter-spacing: 0; }
+.info-page h2 { font-size: 27px; letter-spacing: 0; margin-top: 42px; }
 .info-page p { font-size: 16px; line-height: 1.75; }
 
 @media (max-width: 1000px) {
@@ -2638,4 +2640,44 @@ input::placeholder, textarea::placeholder { color: var(--muted-foreground); opac
   .device-film-hero h1 { font-size: 32px; }
   .hero-device-background { height: 220px; }
   .hero-device-background video, .hero-device-background img { width: 550px; height: 309px; bottom: -65px; }
+}
+
+/* Shared type roles: confident display, readable copy, aligned monetary values. */
+body { font-optical-sizing: auto; }
+button, input, select, textarea, summary { font-family: var(--font-sans); }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); }
+.wordmark, .premium-trust-item strong, .model-option strong,
+.search-result-copy strong, .selected-device-overview h3 {
+  font-family: var(--font-display);
+}
+.brand-mark { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+.brand-nothing { font-family: monospace; }
+.apple-hero h1 { font-weight: 650; line-height: 1.12; }
+.apple-hero-kicker, .apple-hero-sub { font-family: var(--font-sans); }
+.apple-hero-sub { font-weight: 400; }
+.section-head h2, .category-shortcut-heading h2, .info-page h2 { font-weight: 650; }
+.popular-device > strong, .quote-total, .stats-grid strong,
+.search-result-price strong, .model-card-price, .tabular-nums {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.form-label, .nav-links, .choices button { font-weight: 600; }
+.footer-grid a, .footer-grid p { font-size: 13px; }
+.search-result-copy small, .search-result-copy > span { font-size: 12px; }
+.search-result-price small, .search-results-heading { font-size: 11px; }
+@media (max-width: 1000px) and (min-width: 641px) {
+  .apple-hero h1 { font-size: 44px; }
+  .apple-hero-sub { font-size: 18px; }
+}
+@media (max-width: 640px) {
+  .device-film-hero h1 { font-size: 34px; }
+  .device-film-hero .apple-hero-sub { font-size: 16px; }
+  .search-result-copy strong { font-size: 13px; }
+  .model-option strong { font-size: 14px; }
+  .model-card-price { font-size: 13px; }
+  .premium-trust-item small { font-size: 14px; }
+  .step-item p, .benefit-item p, .section-head p { font-size: 14px; }
+}
+@media (max-width: 360px) {
+  .device-film-hero h1 { font-size: 30px; }
 }
