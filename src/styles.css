@@ -2791,6 +2791,19 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); }
 .staff-tabs .active { background: var(--accent); color: var(--primary); }
 .staff-search { display: flex; align-items: center; gap: 8px; max-width: 420px; margin-bottom: 16px; padding-left: 12px; border: 1px solid var(--border); border-radius: 7px; background: var(--background); color: var(--muted-foreground); }
 .staff-search input { border: 0; }
+.staff-command-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.staff-command-bar .staff-search { width: min(620px, 100%); max-width: none; margin: 0; }
+.staff-command-bar > select { width: auto; min-width: 190px; margin: 0; }
+.staff-vendor-link, .staff-table-link { padding: 0; border: 0; background: transparent; color: var(--primary); text-align: left; cursor: pointer; }
+.staff-vendor-link strong, .staff-vendor-link small { display: block; }
+.staff-vendor-link strong { color: var(--foreground); font-size: 14px; }
+.staff-vendor-link small { margin-top: 4px; color: var(--muted-foreground); font-size: 11px; }
+.staff-vendor-link:hover strong, .staff-table-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.staff-imei-cell strong { font-family: var(--font-sans); font-size: 12px; font-variant-numeric: tabular-nums; letter-spacing: 0.03em; }
+.vendor-workspace-heading { background: linear-gradient(135deg, var(--background), var(--accent)); }
+.staff-money-metric { font-size: 23px !important; }
+.vendor-review-panel { border-color: color-mix(in oklab, var(--primary) 28%, var(--border)); }
+.vendor-review-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .staff-panel { margin-bottom: 18px; padding: 24px; border: 1px solid var(--border); border-radius: 10px; background: var(--background); }
 .staff-panel > h2, .staff-panel > h3, .staff-section-heading h2 { margin: 0 0 18px; font-size: 19px; font-weight: 700; }
 .staff-section-heading { align-items: flex-start; margin-bottom: 20px; }
@@ -2904,7 +2917,11 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); }
   .staff-metrics > * > svg { width: 18px; top: 15px; right: 15px; }
   .staff-metrics strong { font-size: 24px; }
   .staff-panel { padding: 18px 15px; }
-  .staff-table { min-width: 760px; }
+  .staff-command-bar { align-items: stretch; flex-direction: column; }
+  .staff-command-bar > select { width: 100%; }
+  .staff-table { min-width: 1080px; }
+  .vendor-review-actions { flex-direction: column; }
+  .vendor-review-actions button { width: 100%; }
   .staff-definition-list > div { grid-template-columns: 1fr; gap: 4px; }
   .staff-form-grid, .staff-upload-grid { grid-template-columns: 1fr; }
   .staff-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -43,18 +43,6 @@ export const vendorPickupStatusSchema = z.object({
   pickupId: z.uuid(),
   status: z.enum(["on_the_way", "arrived", "inspection", "completed"]),
 });
-export const adminPickupStatusSchema = z.object({
-  pickupId: z.uuid(),
-  status: z.enum([
-    "requested",
-    "assigned",
-    "on_the_way",
-    "arrived",
-    "inspection",
-    "completed",
-    "cancelled",
-  ]),
-});
 export const inspectionUploadSchema = z.object({
   pickupId: z.uuid(),
   kind: z.enum(["device", "id_proof"]),

@@ -1,9 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { derivePhoneAssessment, devices, phoneAssessmentSchema } from "@/data/devices";
-import { canCompletePickup, vendorCanOperatePickup } from "./staff-rules";
+import { canCompletePickup, vendorCanOperatePickup, vendorCanReviewInspection } from "./staff-rules";
 import {
-  adminPickupStatusSchema,
   assignmentSchema,
   createVendorSchema,
   inspectionUploadSchema,
@@ -308,7 +307,7 @@ export const updateVendorPickupStatus = createServerFn({ method: "POST" })
     if (!pickup || !vendorCanOperatePickup(pickup, actor.userId))
       throw new Error("This pickup is not available to this vendor.");
     if (data.status === "completed" && !canCompletePickup(pickup.inspection_status))
-      throw new Error("The Master Admin must approve the inspection before completion.");
+      throw new Error("Approve the inspection and set the final price before completion.");
     const { error } = await supabaseAdmin
       .from("pickup_requests")
       .update({
@@ -325,30 +324,6 @@ export const updateVendorPickupStatus = createServerFn({ method: "POST" })
       .eq("id", data.pickupId);
     if (error) throw new Error("Could not update the pickup status.");
     await recordEvent(data.pickupId, actor, `status_${data.status}`);
-    return { success: true };
-  });
-
-export const adminUpdatePickupStatus = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((input) => adminPickupStatusSchema.parse(input))
-  .handler(async ({ data, context }) => {
-    const { requireAdmin, recordEvent } = await import("./staff.server");
-    const actor = await requireAdmin(context);
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: pickup } = await supabaseAdmin
-      .from("pickup_requests")
-      .select("inspection_status")
-      .eq("id", data.pickupId)
-      .maybeSingle();
-    if (!pickup) throw new Error("Pickup not found.");
-    if (data.status === "completed" && !canCompletePickup(pickup.inspection_status))
-      throw new Error("Approve the inspection before marking this pickup completed.");
-    const { error } = await supabaseAdmin
-      .from("pickup_requests")
-      .update({ status: data.status, updated_at: new Date().toISOString() })
-      .eq("id", data.pickupId);
-    if (error) throw new Error("Could not update the pickup status.");
-    await recordEvent(data.pickupId, actor, `admin_status_${data.status}`);
     return { success: true };
   });
 
@@ -483,23 +458,32 @@ export const reviewInspection = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input) => reviewInspectionSchema.parse(input))
   .handler(async ({ data, context }) => {
-    const { requireAdmin, recordEvent } = await import("./staff.server");
-    const actor = await requireAdmin(context);
+    const { requireActiveVendor, recordEvent } = await import("./staff.server");
+    const actor = await requireActiveVendor(context);
     if (data.decision === "approved" && data.purchasePrice === null)
       throw new Error("Set a purchase price before approving the inspection.");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: inspection } = await supabaseAdmin
-      .from("inspections")
-      .select("id, vendor_id, vendor_username")
-      .eq("pickup_id", data.pickupId)
-      .maybeSingle();
-    if (!inspection) throw new Error("No inspection has been submitted.");
+    const [{ data: pickup }, { data: inspection }] = await Promise.all([
+      supabaseAdmin
+        .from("pickup_requests")
+        .select("id, assigned_vendor_id, status")
+        .eq("id", data.pickupId)
+        .maybeSingle(),
+      supabaseAdmin
+        .from("inspections")
+        .select("id, vendor_id, vendor_username, status")
+        .eq("pickup_id", data.pickupId)
+        .maybeSingle(),
+    ]);
+    if (!inspection) throw new Error("Submit the inspection before reviewing it.");
+    if (!pickup || !vendorCanReviewInspection(pickup, inspection, actor.userId))
+      throw new Error("Only the assigned active vendor can review this inspection.");
     let commission = data.commissionAmount;
-    if (data.decision === "approved" && commission === null && inspection.vendor_id) {
+    if (data.decision === "approved" && commission === null) {
       const { data: vendor } = await supabaseAdmin
         .from("vendor_accounts")
         .select("commission_rate")
-        .eq("user_id", inspection.vendor_id)
+        .eq("user_id", actor.userId)
         .maybeSingle();
       commission = Math.round(
         ((data.purchasePrice ?? 0) * Number(vendor?.commission_rate ?? 0)) / 100,
@@ -514,7 +498,8 @@ export const reviewInspection = createServerFn({ method: "POST" })
         reviewed_by: actor.userId,
         reviewed_at: new Date().toISOString(),
       })
-      .eq("id", inspection.id);
+      .eq("id", inspection.id)
+      .eq("vendor_id", actor.userId);
     const { error: pickupError } = await supabaseAdmin
       .from("pickup_requests")
       .update({
@@ -523,12 +508,13 @@ export const reviewInspection = createServerFn({ method: "POST" })
         commission_amount: approved ? commission : null,
         updated_at: new Date().toISOString(),
       })
-      .eq("id", data.pickupId);
+      .eq("id", data.pickupId)
+      .eq("assigned_vendor_id", actor.userId);
     if (inspectionError || pickupError) throw new Error("Could not save the inspection review.");
     await recordEvent(data.pickupId, actor, `inspection_${data.decision}`, {
       purchasePrice: approved ? data.purchasePrice : null,
       commissionAmount: approved ? commission : null,
-      vendor: inspection.vendor_username,
+      vendor: actor.username,
     });
     return { success: true };
   });

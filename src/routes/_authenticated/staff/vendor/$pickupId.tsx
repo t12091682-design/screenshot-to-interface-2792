@@ -15,14 +15,21 @@ import {
   Truck,
   Upload,
   UserRoundCheck,
+  XCircle,
 } from "lucide-react";
 import { toast } from "sonner";
-import { incompleteInspectionStage, inspectionEvidenceErrors, submitInspectionSchema } from "@/lib/staff";
+import {
+  incompleteInspectionStage,
+  inspectionEvidenceErrors,
+  reviewInspectionSchema,
+  submitInspectionSchema,
+} from "@/lib/staff";
 import { supabase } from "@/integrations/supabase/client";
 import {
   createInspectionUpload,
   getPickupDetail,
   registerInspectionPhoto,
+  reviewInspection,
   submitInspection,
   updateVendorPickupStatus,
 } from "@/lib/staff.functions";
@@ -111,8 +118,14 @@ function VendorInspection({
   const [suggestedPrice, setSuggestedPrice] = useState(
     inspection?.suggested_price?.toString() ?? "",
   );
+  const [purchasePrice, setPurchasePrice] = useState(
+    String(pickup.purchase_price ?? inspection?.suggested_price ?? ""),
+  );
+  const [commission, setCommission] = useState(String(pickup.commission_amount ?? ""));
+  const [reviewNotes, setReviewNotes] = useState(inspection?.review_notes ?? "");
   const [busy, setBusy] = useState("");
   const [submitError, setSubmitError] = useState("");
+  const [reviewError, setReviewError] = useState("");
   const evidenceErrors = inspectionEvidenceErrors(data.photos.filter((photo) => photo.vendor_id === data.identity.userId));
   const locked = pickup.status === "completed" || pickup.inspection_status === "approved";
 
@@ -195,9 +208,42 @@ function VendorInspection({
         data: validation.data,
       });
       await refresh();
-      toast.success("Inspection submitted to the Master Admin for approval.");
+      toast.success("Inspection submitted. You can now approve it and set the final terms.");
     } catch (error) {
       setSubmitError(error instanceof Error ? error.message : "Could not submit inspection. Please try again.");
+    } finally {
+      setBusy("");
+    }
+  };
+  const review = async (decision: "approved" | "rejected") => {
+    setReviewError("");
+    const input = {
+      pickupId: pickup.id,
+      decision,
+      purchasePrice: purchasePrice === "" ? null : Number(purchasePrice),
+      commissionAmount: commission === "" ? null : Number(commission),
+      reviewNotes,
+    };
+    const validation = reviewInspectionSchema.safeParse(input);
+    if (!validation.success) {
+      setReviewError("Use whole-number amounts from ₹0 to ₹10,000,000 and notes up to 2,000 characters.");
+      return;
+    }
+    if (decision === "approved" && validation.data.purchasePrice === null) {
+      setReviewError("Enter the final purchase price before approving the inspection.");
+      return;
+    }
+    setBusy("review");
+    try {
+      await reviewInspection({ data: validation.data });
+      await refresh();
+      toast.success(
+        decision === "approved"
+          ? "Inspection approved. You can now mark the pickup completed."
+          : "Inspection marked for re-inspection.",
+      );
+    } catch (error) {
+      setReviewError(error instanceof Error ? error.message : "Could not save the inspection review.");
     } finally {
       setBusy("");
     }
@@ -266,8 +312,8 @@ function VendorInspection({
         <section className="staff-panel">
           <h2>Update pickup status</h2>
           <p className="staff-muted">
-            Move the job forward as you travel and inspect. Completion unlocks after Master Admin
-            approval.
+            Move the job forward as you travel and inspect. Completion unlocks after you approve
+            the inspection and set the final price.
           </p>
           <div className="vendor-status-actions">
             <Button
@@ -303,7 +349,7 @@ function VendorInspection({
             </Button>
           </div>
           {pickup.inspection_status !== "approved" && (
-            <p className="staff-note">Master Admin approval is required before completion.</p>
+            <p className="staff-note">Approve the inspection below before marking this job completed.</p>
           )}
           {pickup.completed_at && (
             <p className="staff-note">
@@ -336,6 +382,12 @@ function VendorInspection({
             </div>
           </div>
           <p>{inspection?.condition_notes}</p>
+          {inspection?.review_notes && (
+            <div className="staff-notes">
+              <strong>Your review notes</strong>
+              <p>{inspection.review_notes}</p>
+            </div>
+          )}
         </section>
       ) : (
         <>
@@ -486,13 +538,66 @@ function VendorInspection({
                 ? "Submitting…"
                 : inspection
                   ? "Resubmit inspection"
-                  : "Submit inspection for approval"}
+                  : "Submit inspection"}
             </Button>
             <p className="staff-note">
               <FileImage /> {evidenceErrors.length ? evidenceErrors.join(" ") : "Device and seller-ID photos uploaded. Ready for submission."}
             </p>
           </section>
         </>
+      )}
+      {inspection && !locked && (
+        <section className="staff-panel vendor-review-panel">
+          <div className="staff-section-heading">
+            <div>
+              <h2>Approve inspection and set commercial terms</h2>
+              <p>These controls belong to you as the assigned vendor. Admin can view them but cannot change them.</p>
+            </div>
+            <StatusBadge value={inspection.status} type="inspection" />
+          </div>
+          <div className="staff-form-grid">
+            <div>
+              <Label htmlFor="vendor-purchase-price">Final purchase price (₹)</Label>
+              <Input
+                id="vendor-purchase-price"
+                type="number"
+                min="0"
+                step="1"
+                value={purchasePrice}
+                onChange={(event) => setPurchasePrice(event.target.value)}
+                placeholder="Required for approval"
+              />
+            </div>
+            <div>
+              <Label htmlFor="vendor-commission">Your commission (₹)</Label>
+              <Input
+                id="vendor-commission"
+                type="number"
+                min="0"
+                step="1"
+                value={commission}
+                onChange={(event) => setCommission(event.target.value)}
+                placeholder="Uses your commission rate if blank"
+              />
+            </div>
+          </div>
+          <Label htmlFor="vendor-review-notes" className="mt-4">Review notes</Label>
+          <Textarea
+            id="vendor-review-notes"
+            value={reviewNotes}
+            onChange={(event) => setReviewNotes(event.target.value)}
+            placeholder="Approval notes or corrections needed for re-inspection"
+          />
+          {reviewError && <div className="staff-form-error" role="alert">{reviewError}</div>}
+          <div className="vendor-review-actions">
+            <Button onClick={() => review("approved")} disabled={busy !== ""}>
+              <CheckCircle2 /> {busy === "review" ? "Saving…" : "Approve inspection"}
+            </Button>
+            <Button variant="outline" onClick={() => review("rejected")} disabled={busy !== ""}>
+              <XCircle /> Reject / request re-inspection
+            </Button>
+          </div>
+        </section>
       )}
       <section className="staff-panel">
         <h2>Pickup activity</h2>

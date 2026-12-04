@@ -1,8 +1,11 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { useMemo, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import {
+  ArrowLeft,
+  CheckCircle2,
+  ClipboardCheck,
   Download,
   Pencil,
   Plus,
@@ -37,12 +40,12 @@ export const Route = createFileRoute("/_authenticated/staff/admin")({
   },
   head: () => ({
     meta: [
-      { title: "Master Admin Dashboard — CellZ" },
+      { title: "Master Admin Operations — CellZ" },
       {
         name: "description",
-        content: "Manage CellZ vendors, pickups, inspections, payments and disputes.",
+        content: "Search CellZ pickups and IMEIs, manage vendors, assignments, payments and disputes.",
       },
-      { property: "og:title", content: "CellZ Master Admin" },
+      { property: "og:title", content: "CellZ Master Admin Operations" },
       { property: "og:description", content: "Restricted CellZ operations dashboard." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -54,13 +57,18 @@ export const Route = createFileRoute("/_authenticated/staff/admin")({
 
 type Tab = "overview" | "pickups" | "vendors" | "customers" | "payments" | "devices";
 type VendorEdit = { userId: string; username: string; commissionRate: number };
+type VendorView = VendorEdit & { status: string; createdAt: string };
+type Pickup = Tables<"pickup_requests">;
+type Inspection = Tables<"inspections">;
 
 function AdminDashboard() {
   const fetchDashboard = useServerFn(getAdminDashboard);
   const dashboard = useQuery({ queryKey: ["admin-dashboard"], queryFn: () => fetchDashboard() });
   const [tab, setTab] = useState<Tab>("overview");
   const [selectedPickup, setSelectedPickup] = useState<string | null>(null);
+  const [selectedVendor, setSelectedVendor] = useState<string | null>(null);
   const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
   const [editor, setEditor] = useState<VendorEdit | null>(null);
   const [creating, setCreating] = useState(false);
   if (dashboard.isLoading)
@@ -71,7 +79,8 @@ function AdminDashboard() {
     );
   const data = dashboard.data;
   const profileMap = new Map(data.profiles.map((profile) => [profile.id, profile.username]));
-  const vendors = data.vendorAccounts.map((vendor) => ({
+  const inspectionByPickup = new Map(data.inspections.map((inspection) => [inspection.pickup_id, inspection]));
+  const vendors: VendorView[] = data.vendorAccounts.map((vendor) => ({
     userId: vendor.user_id,
     username: profileMap.get(vendor.user_id) ?? "Deleted user",
     status: vendor.status,
@@ -79,8 +88,9 @@ function AdminDashboard() {
     createdAt: vendor.created_at,
   }));
   const query = search.trim().toLowerCase();
-  const pickups = data.pickups.filter(
-    (pickup) =>
+  const pickups = data.pickups.filter((pickup) => {
+    const inspection = inspectionByPickup.get(pickup.id);
+    const matchesQuery =
       !query ||
       [
         pickup.request_reference,
@@ -88,8 +98,20 @@ function AdminDashboard() {
         pickup.mobile,
         pickup.device,
         pickup.pincode,
+        pickup.storage,
         profileMap.get(pickup.assigned_vendor_id ?? ""),
-      ].some((value) => value?.toLowerCase().includes(query)),
+        inspection?.imei,
+        inspection?.imei2,
+      ].some((value) => value?.toLowerCase().includes(query));
+    const matchesStatus =
+      statusFilter === "all" ||
+      (statusFilter === "awaiting_review"
+        ? pickup.inspection_status === "pending"
+        : pickup.status === statusFilter);
+    return matchesQuery && matchesStatus;
+  });
+  const visibleVendors = vendors.filter(
+    (vendor) => !query || vendor.username.toLowerCase().includes(query),
   );
   const customers = Array.from(pickupsGroupedByCustomer(data.pickups).values()).filter(
     (customer) =>
@@ -112,6 +134,33 @@ function AdminDashboard() {
       </main>
     );
 
+  const activeVendor = vendors.find((vendor) => vendor.userId === selectedVendor);
+  if (activeVendor)
+    return (
+      <main className="staff-main">
+        <VendorWorkspace
+          vendor={activeVendor}
+          pickups={data.pickups.filter(
+            (pickup) =>
+              pickup.assigned_vendor_id === activeVendor.userId ||
+              pickup.completed_by === activeVendor.userId,
+          )}
+          inspectionByPickup={inspectionByPickup}
+          profileMap={profileMap}
+          onBack={() => setSelectedVendor(null)}
+          onOpen={openDetail}
+          onEdit={() => setEditor(activeVendor)}
+        />
+        <VendorDialog
+          creating={creating}
+          editor={editor}
+          setCreating={setCreating}
+          setEditor={setEditor}
+          refresh={refresh}
+        />
+      </main>
+    );
+
   const completed = data.pickups.filter((pickup) => pickup.status === "completed");
   const paid = data.pickups.filter((pickup) => pickup.payment_status === "paid");
   const exportReport = () => {
@@ -122,31 +171,40 @@ function AdminDashboard() {
         "Seller",
         "Mobile",
         "Device",
+        "IMEI 1",
+        "IMEI 2",
         "Estimate",
         "Purchase price",
         "Commission",
         "Status",
+        "Inspection",
         "Vendor",
         "Completed by",
         "Payment",
         "Dispute",
         "Created",
       ],
-      ...data.pickups.map((pickup) => [
-        pickup.request_reference,
-        pickup.name,
-        pickup.mobile,
-        pickup.device,
-        pickup.estimated_price,
-        pickup.purchase_price,
-        pickup.commission_amount,
-        pickup.status,
-        profileMap.get(pickup.assigned_vendor_id ?? ""),
-        pickup.completed_by_username,
-        pickup.payment_status,
-        pickup.dispute_status,
-        pickup.created_at,
-      ]),
+      ...data.pickups.map((pickup) => {
+        const inspection = inspectionByPickup.get(pickup.id);
+        return [
+          pickup.request_reference,
+          pickup.name,
+          pickup.mobile,
+          pickup.device,
+          inspection?.imei,
+          inspection?.imei2,
+          pickup.estimated_price,
+          pickup.purchase_price,
+          pickup.commission_amount,
+          pickup.status,
+          pickup.inspection_status,
+          profileMap.get(pickup.assigned_vendor_id ?? ""),
+          pickup.completed_by_username,
+          pickup.payment_status,
+          pickup.dispute_status,
+          pickup.created_at,
+        ];
+      }),
     ];
     const url = URL.createObjectURL(
       new Blob([rows.map((row) => row.map(escape).join(",")).join("\n")], {
@@ -164,35 +222,86 @@ function AdminDashboard() {
     <main className="staff-main">
       <div className="staff-page-heading">
         <div>
-          <p className="section-kicker">Full control</p>
+          <p className="section-kicker">Operations command centre</p>
           <h1>Master Admin</h1>
-          <p>Manage vendors, every pickup, inspection, payment and dispute.</p>
+          <p>Assign vendors, trace every device and manage payments from one workspace.</p>
         </div>
         <Button variant="outline" onClick={exportReport}>
           <Download /> Export report
         </Button>
       </div>
       <div className="staff-metrics">
-        <button onClick={() => setTab("pickups")}>
+        <button
+          onClick={() => {
+            setTab("pickups");
+            setStatusFilter("all");
+          }}
+        >
+          <ClipboardCheck />
           <span>All pickups</span>
           <strong>{data.pickups.length}</strong>
         </button>
         <button onClick={() => setTab("vendors")}>
+          <Users />
           <span>Active vendors</span>
           <strong>{vendors.filter((vendor) => vendor.status === "active").length}</strong>
         </button>
-        <button onClick={() => setTab("pickups")}>
-          <span>Awaiting inspection review</span>
+        <button
+          onClick={() => {
+            setTab("pickups");
+            setStatusFilter("awaiting_review");
+          }}
+        >
+          <ClipboardCheck />
+          <span>Awaiting vendor review</span>
           <strong>
             {data.pickups.filter((pickup) => pickup.inspection_status === "pending").length}
           </strong>
         </button>
         <button onClick={() => setTab("payments")}>
+          <CheckCircle2 />
           <span>Completed / paid</span>
           <strong>
             {completed.length} / {paid.length}
           </strong>
         </button>
+      </div>
+      <div className="staff-command-bar">
+        <label className="staff-search">
+          <Search />
+          <Input
+            aria-label="Search admin operations"
+            value={search}
+            onChange={(event) => {
+              setSearch(event.target.value);
+              if (tab === "overview") setTab("pickups");
+            }}
+            placeholder={
+              tab === "vendors"
+                ? "Search vendor username"
+                : tab === "devices"
+                  ? "Search device catalogue"
+                  : "Search reference, customer, mobile, device or IMEI"
+            }
+          />
+        </label>
+        {(tab === "pickups" || tab === "payments") && (
+          <select
+            aria-label="Filter pickups by status"
+            value={statusFilter}
+            onChange={(event) => setStatusFilter(event.target.value)}
+          >
+            <option value="all">All statuses</option>
+            <option value="awaiting_review">Awaiting vendor review</option>
+            {["requested", "assigned", "on_the_way", "arrived", "inspection", "completed", "cancelled"].map(
+              (status) => (
+                <option key={status} value={status}>
+                  {status.replaceAll("_", " ")}
+                </option>
+              ),
+            )}
+          </select>
+        )}
       </div>
       <div className="staff-tabs" role="tablist" aria-label="Admin sections">
         {(["overview", "pickups", "vendors", "customers", "payments", "devices"] as Tab[]).map(
@@ -205,6 +314,7 @@ function AdminDashboard() {
               onClick={() => {
                 setTab(value);
                 setSearch("");
+                setStatusFilter("all");
               }}
             >
               {value === "payments"
@@ -214,37 +324,43 @@ function AdminDashboard() {
           ),
         )}
       </div>
-      {tab !== "overview" && tab !== "vendors" && (
-        <label className="staff-search">
-          <Search />
-          <Input
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder={`Search ${tab}`}
-          />
-        </label>
-      )}
 
       {tab === "overview" && (
         <section className="staff-panel">
           <div className="staff-section-heading">
-            <h2>Recent pickup requests</h2>
+            <div>
+              <h2>Recent pickup requests</h2>
+              <p>Open any job for full seller, device, inspection and payment details.</p>
+            </div>
             <Button variant="ghost" onClick={() => setTab("pickups")}>
               View all
             </Button>
           </div>
           <PickupTable
             pickups={data.pickups.slice(0, 8)}
+            inspectionByPickup={inspectionByPickup}
             profileMap={profileMap}
             onOpen={openDetail}
+            onVendorOpen={setSelectedVendor}
           />
         </section>
       )}
 
       {tab === "pickups" && (
         <section className="staff-panel">
-          <h2>All pickup requests</h2>
-          <PickupTable pickups={pickups} profileMap={profileMap} onOpen={openDetail} />
+          <div className="staff-section-heading">
+            <div>
+              <h2>Pickup operations</h2>
+              <p>{pickups.length} matching jobs, including IMEI 1 and IMEI 2 search.</p>
+            </div>
+          </div>
+          <PickupTable
+            pickups={pickups}
+            inspectionByPickup={inspectionByPickup}
+            profileMap={profileMap}
+            onOpen={openDetail}
+            onVendorOpen={setSelectedVendor}
+          />
         </section>
       )}
 
@@ -253,7 +369,7 @@ function AdminDashboard() {
           <div className="staff-section-heading">
             <div>
               <h2>Vendor accounts</h2>
-              <p>Create, edit, suspend or delete restricted vendor access.</p>
+              <p>Select a username to open that vendor’s assignments, inspections and completed jobs.</p>
             </div>
             <Button onClick={() => setCreating(true)}>
               <Plus /> Create vendor
@@ -272,11 +388,17 @@ function AdminDashboard() {
                 </tr>
               </thead>
               <tbody>
-                {vendors.map((vendor) => (
+                {visibleVendors.map((vendor) => (
                   <tr key={vendor.userId}>
                     <td>
-                      <strong>{vendor.username}</strong>
-                      <small>{formatStaffDate(vendor.createdAt)}</small>
+                      <button
+                        className="staff-vendor-link"
+                        onClick={() => setSelectedVendor(vendor.userId)}
+                        aria-label={`Open ${vendor.username} vendor workspace`}
+                      >
+                        <strong>{vendor.username}</strong>
+                        <small>{formatStaffDate(vendor.createdAt)}</small>
+                      </button>
                     </td>
                     <td>{vendor.commissionRate}%</td>
                     <td>
@@ -292,11 +414,7 @@ function AdminDashboard() {
                       }
                     </td>
                     <td>
-                      {
-                        data.pickups.filter(
-                          (pickup) => pickup.completed_by_username === vendor.username,
-                        ).length
-                      }
+                      {data.pickups.filter((pickup) => pickup.completed_by === vendor.userId).length}
                     </td>
                     <td>
                       <div className="staff-row-actions">
@@ -361,8 +479,8 @@ function AdminDashboard() {
               </tbody>
             </table>
           </div>
-          {!vendors.length && (
-            <p className="staff-empty">No vendors yet. Create the first vendor account.</p>
+          {!visibleVendors.length && (
+            <p className="staff-empty">No matching vendors. Create a vendor account or change your search.</p>
           )}
         </section>
       )}
@@ -418,8 +536,10 @@ function AdminDashboard() {
                 pickup.dispute_status !== "none" ||
                 pickup.payment_status !== "pending",
             )}
+            inspectionByPickup={inspectionByPickup}
             profileMap={profileMap}
             onOpen={openDetail}
+            onVendorOpen={setSelectedVendor}
             payment
           />
         </section>
@@ -451,33 +571,134 @@ function AdminDashboard() {
         </section>
       )}
 
-      <Dialog
-        open={creating || editor !== null}
-        onOpenChange={(open) => {
-          if (!open) {
+      <VendorDialog
+        creating={creating}
+        editor={editor}
+        setCreating={setCreating}
+        setEditor={setEditor}
+        refresh={refresh}
+      />
+    </main>
+  );
+}
+
+function VendorWorkspace({
+  vendor,
+  pickups,
+  inspectionByPickup,
+  profileMap,
+  onBack,
+  onOpen,
+  onEdit,
+}: {
+  vendor: VendorView;
+  pickups: Pickup[];
+  inspectionByPickup: Map<string, Inspection>;
+  profileMap: Map<string, string>;
+  onBack: () => void;
+  onOpen: (id: string) => void;
+  onEdit: () => void;
+}) {
+  const active = pickups.filter(
+    (pickup) => pickup.assigned_vendor_id === vendor.userId && pickup.status !== "completed",
+  );
+  const completed = pickups.filter((pickup) => pickup.completed_by === vendor.userId);
+  const pending = pickups.filter((pickup) => pickup.inspection_status === "pending");
+  const purchaseTotal = completed.reduce((sum, pickup) => sum + (pickup.purchase_price ?? 0), 0);
+  return (
+    <div className="staff-detail-stack">
+      <Button variant="ghost" onClick={onBack} className="self-start">
+        <ArrowLeft /> Back to all vendors
+      </Button>
+      <section className="staff-detail-heading vendor-workspace-heading">
+        <div>
+          <p className="section-kicker">Vendor workspace</p>
+          <h1>{vendor.username}</h1>
+          <p>Joined {formatStaffDate(vendor.createdAt)} · Default commission {vendor.commissionRate}%</p>
+        </div>
+        <div className="staff-row-actions">
+          <StatusBadge value={vendor.status} type="vendor" />
+          <Button variant="outline" onClick={onEdit}>
+            <Pencil /> Edit vendor
+          </Button>
+        </div>
+      </section>
+      <div className="staff-metrics">
+        <div>
+          <span>Active assignments</span>
+          <strong>{active.length}</strong>
+        </div>
+        <div>
+          <span>Awaiting review</span>
+          <strong>{pending.length}</strong>
+        </div>
+        <div>
+          <span>Completed jobs</span>
+          <strong>{completed.length}</strong>
+        </div>
+        <div>
+          <span>Completed purchase value</span>
+          <strong className="staff-money-metric">{money(purchaseTotal)}</strong>
+        </div>
+      </div>
+      <section className="staff-panel">
+        <div className="staff-section-heading">
+          <div>
+            <h2>Vendor job history</h2>
+            <p>Every assigned and completed pickup, with inspection identifiers and current status.</p>
+          </div>
+        </div>
+        <PickupTable
+          pickups={pickups}
+          inspectionByPickup={inspectionByPickup}
+          profileMap={profileMap}
+          onOpen={onOpen}
+        />
+      </section>
+    </div>
+  );
+}
+
+function VendorDialog({
+  creating,
+  editor,
+  setCreating,
+  setEditor,
+  refresh,
+}: {
+  creating: boolean;
+  editor: VendorEdit | null;
+  setCreating: (value: boolean) => void;
+  setEditor: (value: VendorEdit | null) => void;
+  refresh: () => Promise<void>;
+}) {
+  return (
+    <Dialog
+      open={creating || editor !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          setCreating(false);
+          setEditor(null);
+        }
+      }}
+    >
+      <DialogContent>
+        <DialogTitle>{editor ? "Edit vendor" : "Create vendor"}</DialogTitle>
+        <DialogDescription>
+          {editor
+            ? "Update the username, commission or password. Leave password blank to keep it unchanged."
+            : "The vendor can sign in immediately with this username and password."}
+        </DialogDescription>
+        <VendorEditor
+          vendor={editor}
+          onDone={async () => {
             setCreating(false);
             setEditor(null);
-          }
-        }}
-      >
-        <DialogContent>
-          <DialogTitle>{editor ? "Edit vendor" : "Create vendor"}</DialogTitle>
-          <DialogDescription>
-            {editor
-              ? "Update the username, commission or password. Leave password blank to keep it unchanged."
-              : "The vendor can sign in immediately with this username and password."}
-          </DialogDescription>
-          <VendorEditor
-            vendor={editor}
-            onDone={async () => {
-              setCreating(false);
-              setEditor(null);
-              await refresh();
-            }}
-          />
-        </DialogContent>
-      </Dialog>
-    </main>
+            await refresh();
+          }}
+        />
+      </DialogContent>
+    </Dialog>
   );
 }
 
@@ -561,16 +782,19 @@ function VendorEditor({
   );
 }
 
-type Pickup = Tables<"pickup_requests">;
 function PickupTable({
   pickups,
+  inspectionByPickup,
   profileMap,
   onOpen,
+  onVendorOpen,
   payment = false,
 }: {
   pickups: Pickup[];
+  inspectionByPickup: Map<string, Inspection>;
   profileMap: Map<string, string>;
   onOpen: (id: string) => void;
+  onVendorOpen?: (id: string) => void;
   payment?: boolean;
 }) {
   return (
@@ -580,6 +804,7 @@ function PickupTable({
           <tr>
             <th>Request</th>
             <th>Seller / device</th>
+            <th>IMEI</th>
             <th>Vendor</th>
             <th>Status</th>
             {payment ? (
@@ -594,49 +819,65 @@ function PickupTable({
           </tr>
         </thead>
         <tbody>
-          {pickups.map((pickup) => (
-            <tr key={pickup.id}>
-              <td>
-                <strong>{pickup.request_reference.slice(0, 15)}…</strong>
-                <small>{formatStaffDate(pickup.created_at)}</small>
-              </td>
-              <td>
-                {pickup.name}
-                <small>{pickup.device}</small>
-              </td>
-              <td>
-                {pickup.completed_by_username ??
-                  profileMap.get(pickup.assigned_vendor_id ?? "") ??
-                  "Unassigned"}
-              </td>
-              <td>
-                <StatusBadge value={pickup.status} />
-                <small>{pickup.inspection_status.replaceAll("_", " ")}</small>
-              </td>
-              {payment ? (
-                <>
-                  <td>
-                    {money(pickup.purchase_price ?? 0)}
-                    <small>Commission {money(pickup.commission_amount ?? 0)}</small>
-                  </td>
-                  <td>
-                    <StatusBadge value={pickup.payment_status} type="payment" />
-                    <small>Dispute: {pickup.dispute_status}</small>
-                  </td>
-                </>
-              ) : (
+          {pickups.map((pickup) => {
+            const inspection = inspectionByPickup.get(pickup.id);
+            const vendorId = pickup.assigned_vendor_id ?? pickup.completed_by;
+            const vendorName =
+              pickup.completed_by_username ??
+              profileMap.get(pickup.assigned_vendor_id ?? "") ??
+              "Unassigned";
+            return (
+              <tr key={pickup.id}>
                 <td>
-                  {pickup.preferred_date}
-                  <small>{pickup.preferred_slot}</small>
+                  <strong>{pickup.request_reference.slice(0, 15)}…</strong>
+                  <small>{formatStaffDate(pickup.created_at)}</small>
                 </td>
-              )}
-              <td>
-                <Button size="sm" variant="outline" onClick={() => onOpen(pickup.id)}>
-                  Manage
-                </Button>
-              </td>
-            </tr>
-          ))}
+                <td>
+                  {pickup.name}
+                  <small>{pickup.device}</small>
+                </td>
+                <td className="staff-imei-cell">
+                  <strong>{inspection?.imei || "—"}</strong>
+                  <small>{inspection?.imei2 || "No second IMEI"}</small>
+                </td>
+                <td>
+                  {vendorId && onVendorOpen ? (
+                    <button className="staff-table-link" onClick={() => onVendorOpen(vendorId)}>
+                      {vendorName}
+                    </button>
+                  ) : (
+                    vendorName
+                  )}
+                </td>
+                <td>
+                  <StatusBadge value={pickup.status} />
+                  <small>{pickup.inspection_status.replaceAll("_", " ")}</small>
+                </td>
+                {payment ? (
+                  <>
+                    <td>
+                      {money(pickup.purchase_price ?? 0)}
+                      <small>Commission {money(pickup.commission_amount ?? 0)}</small>
+                    </td>
+                    <td>
+                      <StatusBadge value={pickup.payment_status} type="payment" />
+                      <small>Dispute: {pickup.dispute_status}</small>
+                    </td>
+                  </>
+                ) : (
+                  <td>
+                    {pickup.preferred_date}
+                    <small>{pickup.preferred_slot}</small>
+                  </td>
+                )}
+                <td>
+                  <Button size="sm" variant="outline" onClick={() => onOpen(pickup.id)}>
+                    View details
+                  </Button>
+                </td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
       {!pickups.length && <p className="staff-empty">No matching pickup requests.</p>}

@@ -62,3 +62,6 @@ Reference coverage: 113 pages, 779 listings / 778 unique phone models across 14 
 - [x] Reuse the complete phone questionnaire for inspections, with optional IMEI and private device/seller-ID photos
 - [x] Add inspection approval, purchase prices, commissions, completion attribution, payments, disputes and reports
 - [x] Verify authorization, guest pickup regression, mobile/desktop staff flows and 74 automated tests; complete live workflow passes with no console errors and synthetic records are removed
+
+- [x] Move inspection approval, commercial terms, and completion to assigned active vendors; keep Admin assignment and read-only operational detail
+- [x] Add Admin IMEI search, vendor-specific job drill-downs, and a denser operations dashboard; verified both roles on mobile and desktop, including rejection, approval and completion; 78 tests pass
