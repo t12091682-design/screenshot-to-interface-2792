@@ -5,6 +5,7 @@ import {
   conditionFromPhoneAssessment,
   derivePhoneAssessment,
   phoneAccessoryOptions,
+  phonePhysicalChoiceOptions,
   devices,
   quote,
   type PhoneAssessment,
@@ -68,6 +69,19 @@ describe("Cashify-style phone assessment", () => {
     expect(
       derivePhoneAssessment({ originalScreen: true, physicalDefects: [] }).screen,
     ).toBe("flawless");
+  });
+  it.each(phonePhysicalChoiceOptions)("accepts and stores the detailed defect %s without adding a new rate", (defect) => {
+    const assessment = { ...complete, physicalDefects: [defect] };
+    const parsed = phoneAssessmentSchema.parse(derivePhoneAssessment(assessment));
+    expect(parsed.physicalDefects).toEqual([defect]);
+    const screenDefect = defect.includes("screen");
+    const condition = conditionFromPhoneAssessment(assessment);
+    expect(condition.screen).toBe(screenDefect ? 2 : 0);
+    expect(condition.body).toBe(screenDefect ? 0 : 2);
+    expect(condition.issues).toEqual([]);
+    const device = devices.find((item) => item.id === "iphone14pro");
+    if (!device) throw new Error("Missing iPhone 14 Pro");
+    expect(quote(device, "128 GB", condition).total).toBe(screenDefect ? 31875 : 39500);
   });
   it("recalculates price inputs from answers instead of trusting inconsistent derived values", () => {
     const condition = conditionFromPhoneAssessment({

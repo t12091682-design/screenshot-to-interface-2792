@@ -39,7 +39,7 @@ import {
 import { Button } from "@/components/ui/button";
 import {
   phoneFaults,
-  phonePhysicalDefects,
+  phonePhysicalChoiceOptions,
   phoneAccessoryOptions,
   phoneAgeOptions,
   phoneAssessmentStages,
@@ -77,7 +77,20 @@ const faultIcons: Record<string, LucideIcon> = {
   "Rooted / modified software": Code2,
 };
 
-const physicalIcons: LucideIcon[] = [Smartphone, ScanLine, Smartphone, PanelsTopLeft];
+const physicalIcons: Record<string, LucideIcon> = {
+  "Light scratches on device screen": ScanLine,
+  "Deep scratches on device screen": ScanLine,
+  "Cracked/broken device screen": Smartphone,
+  "Dead spots on device screen": Touchpad,
+  "Visible lines on device screen": ScanLine,
+  "Discoloration/patches on device screen": PanelsTopLeft,
+  "Light scratches on device body": Smartphone,
+  "Heavy scratches on device body": Smartphone,
+  "Dents on device body": Smartphone,
+  "Cracked/broken back panel": PanelsTopLeft,
+  "Device panel missing/broken": PanelsTopLeft,
+  "Bent device body/frame": Smartphone,
+};
 const accessoryIcons: Record<string, LucideIcon> = {
   "Original Box": Package,
   Charger: PlugZap,
@@ -111,11 +124,11 @@ function ChoiceGrid<T extends string>({
     );
   return (
     <div className={`assessment-choice-grid assessment-${kind}-grid`} role="group" aria-label={label}>
-      {options.map((option, index) => {
+      {options.map((option) => {
         const active = choices.includes(option);
         const Icon =
           kind === "physical"
-            ? (physicalIcons[index] ?? Smartphone)
+            ? (physicalIcons[option] ?? Smartphone)
             : kind === "accessory"
               ? (accessoryIcons[option] ?? Package)
               : (faultIcons[option] ?? Smartphone);
@@ -253,7 +266,7 @@ export function PhoneAssessmentForm({
         <ChoiceGrid
           kind="physical"
           label="Screen and body defects"
-          options={phonePhysicalDefects}
+          options={phonePhysicalChoiceOptions}
           selected={draft.physicalDefects}
           onChange={(value) => update("physicalDefects", value)}
           noneLabel="No screen or body defects"

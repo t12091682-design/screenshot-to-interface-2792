@@ -62,6 +62,7 @@
   --brand-tecno: oklch(0.52 0.22 263);
   --brand-infinix: oklch(0.59 0.17 137);
   --brand-logo-ink: oklch(0.2 0 0);
+  --brand-cellz: oklch(0.51 0.15 151);
   --brand-logo-paper: oklch(1 0 0);
   --radius: 6px;
   --shadow-search: 0 4px 18px oklch(0.232 0.004 286 / 0.045);
@@ -88,6 +89,7 @@
   --destructive: oklch(0.72 0.17 27);
   --shadow-search: 0 4px 18px oklch(0.1 0 0 / 0.2);
   --verified: oklch(0.74 0.15 155);
+  --brand-cellz: oklch(0.74 0.15 151);
   --verified-surface: oklch(0.28 0.035 155);
   --benefit-privacy: oklch(0.77 0.09 205);
   --benefit-rating: oklch(0.8 0.13 80);
@@ -173,7 +175,7 @@
   white-space: nowrap;
 }
 .wordmark span {
-  color: var(--primary);
+  color: var(--brand-cellz);
 }
 .logo-icon {
   width: 26px;
@@ -2884,7 +2886,8 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); }
 .staff-login-page { display: grid; place-items: center; min-height: 100vh; padding: 32px 18px; background: var(--secondary); }
 .staff-login-card { width: min(420px, 100%); padding: 34px; border: 1px solid var(--border); border-radius: 14px; background: var(--background); box-shadow: var(--shadow-elevated); }
 .staff-login-brand { display: flex; align-items: center; gap: 7px; font-family: var(--font-display); font-size: 23px; font-weight: 800; }
-.staff-login-brand svg, .staff-login-brand span { color: var(--primary); }
+.staff-login-brand svg { color: var(--primary); }
+.staff-login-brand span { color: var(--brand-cellz); }
 .staff-login-icon { display: grid; place-items: center; width: 46px; height: 46px; margin: 34px 0 20px; border-radius: 50%; background: var(--accent); color: var(--primary); }
 .staff-login-card h1 { margin: 6px 0; font-size: 30px; }
 .staff-login-card > p:not(.section-kicker) { color: var(--muted-foreground); }

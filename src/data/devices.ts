@@ -154,11 +154,26 @@ export const phoneCameraOptions = [
     detail: "Spots, broken lens or blurred photos",
   },
 ] as const;
+export const phonePhysicalChoiceOptions = [
+  "Light scratches on device screen",
+  "Deep scratches on device screen",
+  "Cracked/broken device screen",
+  "Dead spots on device screen",
+  "Visible lines on device screen",
+  "Discoloration/patches on device screen",
+  "Light scratches on device body",
+  "Heavy scratches on device body",
+  "Dents on device body",
+  "Cracked/broken back panel",
+  "Device panel missing/broken",
+  "Bent device body/frame",
+] as const;
 export const phonePhysicalDefects = [
+  ...phonePhysicalChoiceOptions,
+  // Retain legacy combined answers for existing pickup requests.
   "Broken/scratch on device screen",
   "Dead Spot/Visible line and Discoloration on screen",
   "Scratch/Dent on device body",
-  "Device panel missing/broken",
 ] as const;
 export const phoneFaults = [
   "Front Camera not working",
