@@ -30,7 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## App architecture
-- Apply the default theme on the root HTML element so all pages, overlays and native controls render consistently before hydration; keep dark token overrides more specific than later shared defaults.
 - Present detailed screen/body choices separately from the accepted legacy defect enum so existing pickup answers remain valid without introducing new deduction rates.
 - Share inspection evidence checks between the vendor form and server submission, and preserve in-progress answers across pickup refreshes so missing evidence is actionable without losing work.
 - Gate valuation output through requestedQuote using the quote/pickup stages, so no device amount appears before Get My Price and returning to assessment hides the prior quote.

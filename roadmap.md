@@ -72,7 +72,3 @@ Reference coverage: 113 pages, 779 listings / 778 unique phone models across 14 
 ## Logo and physical condition options
 - [x] Make the CellZ wordmark Z green across public and staff pages
 - [x] Expand customer screen/body defect choices to twelve while retaining existing stored answers and deduction rules; 54 tests pass and quote flow verified at 390px, 679px and 1280px
-
-## Black theme
-- [x] Apply a consistent black theme with readable controls, green CellZ Z and visible product photography
-- [x] Verify mobile and desktop selling flow, homepage and staff sign-in appearance at 390px, 859px and 1280px; 11 regression tests pass and video playback remains active
