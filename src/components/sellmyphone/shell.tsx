@@ -18,13 +18,11 @@ import { DeviceSearch } from "./search";
 import { PincodeChecker } from "./home";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { BrandMark } from "./brand-mark";
+import { CellZLogo } from "./cellz-logo";
 export function Wordmark() {
   return (
-    <Link to="/" className="wordmark">
-      <Smartphone className="logo-icon" strokeWidth={2.2} />
-      <div>
-        Cell<span>Z</span>
-      </div>
+    <Link to="/" className="wordmark" aria-label="CellZ home">
+      <CellZLogo />
     </Link>
   );
 }

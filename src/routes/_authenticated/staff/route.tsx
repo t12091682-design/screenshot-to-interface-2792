@@ -1,5 +1,6 @@
 import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
-import { LayoutDashboard, LogOut, ShieldCheck, Smartphone, Truck } from "lucide-react";
+import { LayoutDashboard, LogOut, ShieldCheck, Truck } from "lucide-react";
+import { CellZLogo } from "@/components/sellmyphone/cellz-logo";
 import { getStaffSession } from "@/lib/staff.functions";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -31,10 +32,7 @@ function StaffLayout() {
       <header className="staff-header">
         <div className="staff-header-inner">
           <Link to={destination} className="wordmark" aria-label="CellZ staff dashboard">
-            <Smartphone className="logo-icon" />
-            <div>
-              Cell<span>Z</span>
-            </div>
+            <CellZLogo />
           </Link>
           <span className="staff-divider" />
           <span className="staff-role-label">

@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
-import { LockKeyhole, ShieldCheck, Smartphone } from "lucide-react";
+import { LockKeyhole, ShieldCheck } from "lucide-react";
+import { CellZLogo } from "@/components/sellmyphone/cellz-logo";
 import { supabase } from "@/integrations/supabase/client";
 import { getStaffSession } from "@/lib/staff.functions";
 import { staffEmail, staffUsernameSchema } from "@/lib/staff";
@@ -96,7 +97,7 @@ function StaffLogin() {
     <main className="staff-login-page">
       <section className="staff-login-card" aria-labelledby="staff-login-title">
         <div className="staff-login-brand">
-          <Smartphone /> Cell<span>Z</span>
+          <CellZLogo />
         </div>
         <div className="staff-login-icon">
           <LockKeyhole />

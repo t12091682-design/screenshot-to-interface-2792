@@ -177,6 +177,20 @@
 .wordmark span {
   color: var(--brand-cellz);
 }
+.cellz-logo {
+  display: block;
+  width: 156px;
+  height: 49px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.wordmark:has(.cellz-logo) { flex-shrink: 0; }
+.footer-grid .cellz-logo { width: 180px; height: 56px; }
+.staff-login-brand .cellz-logo { width: 200px; height: 63px; }
+@media (max-width: 640px) {
+  .cellz-logo { width: 126px; height: 40px; }
+  .staff-header .cellz-logo { width: 112px; height: 35px; }
+}
 .logo-icon {
   width: 26px;
   height: 32px;
