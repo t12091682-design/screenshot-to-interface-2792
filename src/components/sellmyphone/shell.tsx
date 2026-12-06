@@ -19,6 +19,7 @@ import { PincodeChecker } from "./home";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { BrandMark } from "./brand-mark";
 import { CellZLogo } from "./cellz-logo";
+import { ContactLinks } from "./contact-links";
 export function Wordmark() {
   return (
     <Link to="/" className="wordmark" aria-label="CellZ home">
@@ -287,6 +288,9 @@ export function Footer() {
           <div>
             <h4>We’re here to help</h4>
             <a href="tel:+917065727170">+91 70657 27170</a>
+            <div className="mb-4">
+              <ContactLinks />
+            </div>
             <Link to="/info/$page" params={{ page: "contact-us" }}>
               Contact our support team <ArrowUpRight size={12} className="inline" />
             </Link>

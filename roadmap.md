@@ -9,7 +9,8 @@
 - [x] Mobile/desktop and booking-flow verification
 - [x] Support number supplied: 7065727170 — wire to Quick Call and footer
 
-- [ ] Support email and registered office — awaiting user details
+- [x] Add supplied support email and official Instagram/Facebook icons to the footer and contact page
+- [ ] Registered office — awaiting user details
 - [ ] Dispatch and payments — guest requests are now stored, but pickup confirmation, dispatch and payment services require operational setup
 - [ ] Legal policies and public business metrics — awaiting business approval/verification
 

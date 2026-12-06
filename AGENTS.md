@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## App architecture
+- Share email and social profile links between the footer and contact page so public contact details remain consistent.
 - Render the approved CDN phone symbol with live typography through the shared CellZLogo component in public and staff shells; retain the favicon derived from that same symbol so branding stays consistent and lettering stays crisp.
 - Present detailed screen/body choices separately from the accepted legacy defect enum so existing pickup answers remain valid without introducing new deduction rates.
 - Share inspection evidence checks between the vendor form and server submission, and preserve in-progress answers across pickup refreshes so missing evidence is actionable without losing work.

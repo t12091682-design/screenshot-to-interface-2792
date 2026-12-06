@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PincodeChecker } from "@/components/sellmyphone/home";
+import { ContactLinks } from "@/components/sellmyphone/contact-links";
 const pages: Record<
   string,
   { title: string; description: string; sections: { title: string; text: string }[] }
@@ -38,7 +39,7 @@ const pages: Record<
       },
       {
         title: "Where we pick up",
-        text: "We serve Delhi, Noida, Gurugram, Faridabad, Ghaziabad and Aligarh. Check your pincode below. Support email and registered office details are awaiting confirmation.",
+        text: "We serve Delhi, Noida, Gurugram, Faridabad, Ghaziabad and Aligarh. Check your pincode below. Registered office details are awaiting confirmation.",
       },
     ],
   },
@@ -148,6 +149,9 @@ function Info() {
             <a className="text-primary font-semibold" href="tel:+917065727170">
               Call +91 70657 27170
             </a>
+            <div className="mt-4">
+              <ContactLinks />
+            </div>
             <div className="mt-7">
               <PincodeChecker />
             </div>
