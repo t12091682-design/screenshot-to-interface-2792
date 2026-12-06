@@ -1,4 +1,4 @@
-import symbol from "@/assets/cellz-phone-symbol.webp.asset.json";
+import symbol from "@/assets/cellz-phone-symbol-blue.webp.asset.json";
 
 export function CellZLogo() {
   return (
