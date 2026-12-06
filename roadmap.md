@@ -7,7 +7,7 @@
 - [x] Simulated verification, pickup booking, account and receipt
 - [x] Supporting information and legal pages
 - [x] Mobile/desktop and booking-flow verification
-- [x] Support number supplied: 7011915651 — wire to Quick Call and footer
+- [x] Support number supplied: 7065727170 — wire to Quick Call and footer
 
 - [ ] Support email and registered office — awaiting user details
 - [ ] Dispatch and payments — guest requests are now stored, but pickup confirmation, dispatch and payment services require operational setup

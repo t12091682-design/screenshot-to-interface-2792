@@ -34,7 +34,7 @@ const pages: Record<
     sections: [
       {
         title: "Call our team",
-        text: "Reach us at +91 7011915651 for device enquiries, pickup assistance and questions about your quote.",
+        text: "Reach us at +91 7065727170 for device enquiries, pickup assistance and questions about your quote.",
       },
       {
         title: "Where we pick up",
@@ -48,7 +48,7 @@ const pages: Record<
     sections: [
       {
         title: "Cancel before handover",
-        text: "You may decline the quote before handing over your device. Contact +91 7011915651 with your booking ID to request a pickup cancellation or reschedule.",
+        text: "You may decline the quote before handing over your device. Contact +91 7065727170 with your booking ID to request a pickup cancellation or reschedule.",
       },
       {
         title: "Payment concerns",
@@ -145,8 +145,8 @@ function Info() {
         ))}
         {page === "contact-us" && (
           <div className="mt-6">
-            <a className="text-primary font-semibold" href="tel:+917011915651">
-              Call +91 70119 15651
+            <a className="text-primary font-semibold" href="tel:+917065727170">
+              Call +91 70657 27170
             </a>
             <div className="mt-7">
               <PincodeChecker />

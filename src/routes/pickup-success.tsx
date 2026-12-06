@@ -89,7 +89,7 @@ function PickupSuccess() {
             </Link>
           </Button>
           <Button asChild variant="ghost">
-            <a href="tel:+917011915651">
+            <a href="tel:+917065727170">
               <Phone />
               Call CellZ
             </a>

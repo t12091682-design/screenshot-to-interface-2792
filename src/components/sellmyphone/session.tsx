@@ -36,7 +36,7 @@ export const useSellSession = () => useContext(Context);
 export function downloadReceipt(booking: Booking) {
   const file = new Blob(
     [
-      `CellZ — PICKUP REQUEST\n\nRequest: ${booking.id}\nSeller: ${booking.name}\nDevice: ${booking.device}\nEstimated payout: ₹${booking.total}\nPreferred pickup: ${booking.date}, ${booking.slot}\nAddress: ${booking.address}, ${booking.pincode}\nPayment preference: ${booking.payment}\n\nRequest received. Your preferred time is subject to confirmation by our team. No payment has been made.\nSupport: +91 7011915651`,
+      `CellZ — PICKUP REQUEST\n\nRequest: ${booking.id}\nSeller: ${booking.name}\nDevice: ${booking.device}\nEstimated payout: ₹${booking.total}\nPreferred pickup: ${booking.date}, ${booking.slot}\nAddress: ${booking.address}, ${booking.pincode}\nPayment preference: ${booking.payment}\n\nRequest received. Your preferred time is subject to confirmation by our team. No payment has been made.\nSupport: +91 7065727170`,
     ],
     { type: "text/plain;charset=utf-8" },
   );

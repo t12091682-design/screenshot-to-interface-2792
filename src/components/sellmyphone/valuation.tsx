@@ -834,8 +834,8 @@ export function Valuation({
             </div>
             <p className="text-[10px] text-muted-foreground mt-6">
               Need a hand?{" "}
-              <a className="text-primary" href="tel:+917011915651">
-                Call +91 70119 15651
+              <a className="text-primary" href="tel:+917065727170">
+                Call +91 70657 27170
               </a>
             </p>
           </div>

@@ -114,7 +114,7 @@ export function Header() {
             </DialogContent>
           </Dialog>
           <Button variant="outline" asChild className="header-call">
-            <a href="tel:+917011915651">
+            <a href="tel:+917065727170">
               <Phone />
               Quick Call
             </a>
@@ -205,7 +205,7 @@ export function Header() {
             <Link to="/how-it-works" onClick={() => setMenu(false)}>
               How It Works
             </Link>
-            <a href="tel:+917011915651">Quick Call</a>
+            <a href="tel:+917065727170">Quick Call</a>
           </nav>
         )}
       </header>
@@ -228,7 +228,7 @@ export function Header() {
             </Link>
           </Button>
           <Button asChild variant="ghost">
-            <a href="tel:+917011915651">
+            <a href="tel:+917065727170">
               <Phone />
               <span>Call us</span>
             </a>
@@ -286,7 +286,7 @@ export function Footer() {
           </div>
           <div>
             <h4>We’re here to help</h4>
-            <a href="tel:+917011915651">+91 70119 15651</a>
+            <a href="tel:+917065727170">+91 70657 27170</a>
             <Link to="/info/$page" params={{ page: "contact-us" }}>
               Contact our support team <ArrowUpRight size={12} className="inline" />
             </Link>
