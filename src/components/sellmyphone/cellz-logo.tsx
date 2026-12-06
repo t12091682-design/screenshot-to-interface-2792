@@ -1,5 +1,10 @@
-import logo from "@/assets/cellz-logo-light.webp.asset.json";
+import symbol from "@/assets/cellz-phone-symbol.webp.asset.json";
 
 export function CellZLogo() {
-  return <img className="cellz-logo" src={logo.url} alt="CellZ" width={900} height={280} fetchPriority="high" />;
+  return (
+    <span className="cellz-logo" role="img" aria-label="CellZ">
+      <img className="cellz-logo-symbol" src={symbol.url} alt="" width={285} height={280} fetchPriority="high" />
+      <span className="cellz-logo-text" aria-hidden="true">Cell<span>Z</span></span>
+    </span>
+  );
 }

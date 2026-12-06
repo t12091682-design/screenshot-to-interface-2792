@@ -178,18 +178,34 @@
   color: var(--brand-cellz);
 }
 .cellz-logo {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   width: 156px;
   height: 49px;
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.cellz-logo-symbol {
+  display: block;
+  width: 1.25em;
+  height: 1.25em;
   object-fit: contain;
   flex-shrink: 0;
 }
+.cellz-logo .cellz-logo-text { color: var(--foreground); }
+.cellz-logo .cellz-logo-text > span { color: var(--brand-cellz); }
 .wordmark:has(.cellz-logo) { flex-shrink: 0; }
-.footer-grid .cellz-logo { width: 180px; height: 56px; }
-.staff-login-brand .cellz-logo { width: 200px; height: 63px; }
+.footer-grid .cellz-logo { width: 180px; height: 56px; font-size: 36px; }
+.staff-login-brand .cellz-logo { width: 200px; height: 63px; font-size: 42px; }
 @media (max-width: 640px) {
-  .cellz-logo { width: 126px; height: 40px; }
-  .staff-header .cellz-logo { width: 112px; height: 35px; }
+  .cellz-logo { width: 126px; height: 40px; font-size: 26px; gap: 6px; }
+  .staff-header .cellz-logo { width: 112px; height: 35px; font-size: 23px; }
 }
 .logo-icon {
   width: 26px;
