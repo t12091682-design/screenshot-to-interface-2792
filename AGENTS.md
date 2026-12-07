@@ -30,8 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## App architecture
-- Public pages share a non-interactive, visibility-aware ambient canvas; the full-bleed hero phone loads Three.js after hydration, caps pixel density, disposes resources and provides reduced-motion and poster fallbacks to keep commerce controls usable.
-- Use the shared TrustCounter only to animate existing approved display values, never to generate or change commercial metrics.
 - Share email and social profile links between the footer and contact page so public contact details remain consistent.
 - Render the approved CDN phone symbol with live typography through the shared CellZLogo component in public and staff shells; retain the favicon derived from that same symbol so branding stays consistent and lettering stays crisp.
 - Present detailed screen/body choices separately from the accepted legacy defect enum so existing pickup answers remain valid without introducing new deduction rates.
@@ -49,7 +47,7 @@ use the editor.
 - Paginate phone discovery at 24 models and filter/search before pagination so every imported model remains reachable without loading hundreds of image elements at once.
 - Keep mobile navigation in the shared shell and hide its bottom bar during valuation so it never competes with the selling journey's sticky actions.
 - Keep motion presets shared across homepage and route/step transitions and respect reduced-motion preferences; animate only transform and opacity so every page stays fast and accessible.
-- Homepage device animation uses the shared PhoneScene with pause control, visibility-aware rendering and a static reduced-motion frame; keep legacy video assets available without loading them in the current hero.
+- Homepage device video uses a muted CDN loop with a poster fallback, a pause control and visibility-aware playback; reduced-motion users see only the still to avoid unwanted motion and decoding work.
 - Load variable fonts locally through installed font packages and assign typography through shared CSS role tokens; this keeps all pages consistent without external font requests while preserving company wordmarks.
 - Keep sourced internal-storage capacities and provenance in a separate catalogue manifest, applied through devices.ts; match 4G/5G identities separately, deduplicate RAM pairs into capacities, and preserve established quotes for retained capacities independently of option ordering.
 - Forward each new pickup request to the owner's Telegram (TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID) from src/lib/telegram.server.ts after the row is saved; send failures are logged and never block the request, so leads are always stored.

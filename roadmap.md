@@ -1,6 +1,4 @@
 # CellZ
-- [x] Apply the uploaded dark/silver visual brief, local Geist type, ambient motion, floating phone and final selling CTA without changing business logic
-- [x] Verify mobile/desktop at 320/390/894/1280px, reduced motion, pause/play, search-to-storage and full phone quote; 41 existing tests passed
 - [x] Replace phone assessment with reference-based screen, body, camera, faults, accessories and age questions; verified at 320px, 390px and desktop through quote and simulated booking. Additional faults and warranty are recorded for inspection without inventing new deduction rates.
 - [x] Replace generic storage choices across 788 listings with sourced model capacities and verify selection; 773 listings use the reference catalogue, remaining entries use manufacturer/published specs. Full independent manufacturer verification of reference entries is not completed.
 - [x] Refine mobile homepage headline and video framing; verify playback and search at phone and preview widths
