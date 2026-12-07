@@ -164,7 +164,11 @@ function AdminDashboard() {
   const completed = data.pickups.filter((pickup) => pickup.status === "completed");
   const paid = data.pickups.filter((pickup) => pickup.payment_status === "paid");
   const exportReport = () => {
-    const escape = (value: unknown) => `"${String(value ?? "").replaceAll('"', '""')}"`;
+    const escape = (value: unknown) => {
+      const text = String(value ?? "");
+      const safe = /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;
+      return `"${safe.replaceAll('"', '""')}"`;
+    };
     const rows = [
       [
         "Reference",
