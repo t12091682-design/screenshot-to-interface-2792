@@ -18,6 +18,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { PageTransition } from "@/components/sellmyphone/motion";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { AmbientBackground } from "@/components/sellmyphone/ambient-background";
 
 function NotFoundComponent() {
   return (
@@ -152,6 +153,7 @@ function RootComponent() {
           <Outlet />
         ) : (
           <>
+            <AmbientBackground />
             <Header />
             <main>
               <PageTransition routeKey={pathname}>

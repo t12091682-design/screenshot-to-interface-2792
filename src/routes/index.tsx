@@ -9,7 +9,7 @@ export const Route = createFileRoute("/")({
         content:
           "Get an instant quote for your phone, laptop, tablet or smartwatch. Free doorstep pickup across Delhi NCR and Aligarh.",
       },
-      { property: "og:title", content: "CellZ — Your Old Tech. Your Next Payday." },
+      { property: "og:title", content: "CellZ — Your Old Phone. Your Next Opportunity." },
       {
         property: "og:description",
         content: "Transparent device quotes, free doorstep pickup and instant payment.",

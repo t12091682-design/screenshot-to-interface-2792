@@ -18,6 +18,8 @@ import { useHomeMotion } from "./home-motion";
 import { brands, cities, serviceable } from "@/data/devices";
 import { HomeHero } from "./home-hero";
 import { CategoryShortcuts, PopularDevices, BrandDiscovery, OfferBand } from "./discovery";
+import { TrustCounter } from "./trust-counter";
+import { Reveal } from "./motion";
 export const steps = [
   {
     title: "Get your best price",
@@ -152,7 +154,7 @@ export function Home() {
           ["100%", "Commitment to data security"],
         ].map(([n, t]) => (
           <div key={n}>
-            <strong className="tabular-nums">{n}</strong>
+            <TrustCounter value={n === "50,000+" ? 50000 : n === "4.8 / 5" ? 4.8 : n === "2 hours" ? 2 : 100} suffix={n === "50,000+" ? "+" : n === "4.8 / 5" ? " / 5" : n === "2 hours" ? " hours" : "%"} decimals={n === "4.8 / 5" ? 1 : 0} />
             <p>{t}</p>
           </div>
         ))}
@@ -201,11 +203,11 @@ export function Home() {
             ([Icon, title, text]) =>
               Icon &&
               typeof Icon !== "string" && (
-                <div className="benefit-item" key={String(title)}>
+                <Reveal className="benefit-item" key={String(title)}>
                   <Icon />
                   <h3>{String(title)}</h3>
                   <p>{String(text)}</p>
-                </div>
+                </Reveal>
               ),
           )}
         </div>
@@ -291,7 +293,7 @@ export function Home() {
                 text: "My old laptop was just sitting in a drawer. Booked a pickup in minutes and turned it into money the same afternoon.",
               },
             ].map((r) => (
-              <div className="review" key={r.name}>
+              <Reveal className="review" key={r.name}>
                 <span className="stars">★★★★★</span>
                 <blockquote>“{r.text}”</blockquote>
                 <div className="review-person">
@@ -311,7 +313,7 @@ export function Home() {
                 <div className="review-device">
                   Sold {r.device} · Paid via UPI
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -339,6 +341,14 @@ export function Home() {
           stories are illustrative.
         </p>
       </section>
+      <Reveal>
+        <section className="final-sell-band">
+          <div className="container-smp final-sell-inner">
+            <div><p className="section-kicker">Make room for what’s next</p><h2>A fresh start for your old phone.</h2><p>Free pickup. Transparent value. Payment after inspection.</p></div>
+            <Button asChild size="lg"><Link to="/sell/$category" params={{ category: "phone" }}>Sell Your Phone <ArrowRight /></Link></Button>
+          </div>
+        </section>
+      </Reveal>
     </>
   );
 }
