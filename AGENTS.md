@@ -54,3 +54,5 @@ use the editor.
 - Staff use username/password Auth with roles in user_roles and usernames in profiles; vendor and Master Admin reads stay role-scoped by RLS, while privileged mutations run in server functions only after verifying role, active vendor status and assignment. Inspection device and seller-ID images belong in the private inspection-evidence bucket and are uploaded/downloaded with short-lived signed URLs; never expose seller documents publicly.
 
 - Vendor inspections retain the stored customer assessment without presenting a questionnaire; keep evidence, identifiers, notes and vendor commercial controls independent of questionnaire navigation.
+- Keep model discovery cards photo-and-name only; capacities belong in the selected-device variant panel so mobile browsing stays compact without losing storage selection.
+- Present customer assessment through original conversational copy and illustrative condition previews while preserving stored option values and existing valuation validation.

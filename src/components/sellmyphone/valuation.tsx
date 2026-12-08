@@ -146,14 +146,14 @@ export function Valuation({
     }
   }
   return (
-    <div className="container-smp">
+    <div className="container-smp sell-mobile-first">
       <div className="valuation-layout">
         <div className="valuation-main" id="valuation-start">
           <Link to="/" className="inline-flex items-center gap-2 text-xs text-muted-foreground">
             <ArrowLeft size={14} />
             Back to home
           </Link>
-          <h1 className="mt-5">Sell your old {category}.</h1>
+          <h1 className="mt-5">{step === 0 ? "Your next chapter starts here." : step === 1 ? "Find your device." : step === 2 ? "Your phone. Your story." : step === 3 ? "Your CellZ offer." : "Let’s arrange your pickup."}</h1>
           <div className="flow-progress" aria-label={`Step ${step + 1} of 6`}>
             {[0, 1, 2, 3, 4, 5].map((s) => (
               <span key={s} className={step >= s ? "active" : ""} />
@@ -183,7 +183,7 @@ export function Valuation({
                 <>
                   <h2>Select your brand</h2>
                   <p className="text-muted-foreground text-xs mb-5">
-                    Choose a brand to find your model and get an instant quote.
+                    Find your brand. We’ll take it from there.
                   </p>
                   <Button
                     variant="outline"
@@ -305,7 +305,8 @@ export function Valuation({
                         </div>
                       </div>
                       <div className="selected-variant-options" id="storage-variants">
-                        <label className="form-label">Choose storage</label>
+                        <label className="form-label">Choose your storage variant</label>
+                        <p className="variant-help">Find it in Settings → About your device.</p>
                         <div className="choices">
                           {device.storage.map((option) => (
                             <Button
@@ -380,9 +381,6 @@ export function Valuation({
                       >
                         <DeviceImage device={d} />
                         <strong>{d.name}</strong>
-                        <span className="model-card-price text-muted-foreground">
-                          {d.storage.join(" · ")}
-                        </span>
                         <span className="model-card-cta">
                           Choose <ArrowRight />
                         </span>
@@ -441,7 +439,7 @@ export function Valuation({
                   </p>
                   <div className="field-group">
                     <label className="form-label">
-                      Does the device switch on and function normally?
+                      Power it on. Is everything running normally?
                     </label>
                     <div className="choices">
                       {[true, false].map((v) => (
@@ -460,17 +458,17 @@ export function Valuation({
                     [
                       {
                         key: "screen",
-                        label: "Screen condition",
+                        label: "Take a look at the display. What do you see?",
                         items: ["Flawless", "Minor scratches", "Cracked / Dead pixels"],
                       },
                       {
                         key: "body",
-                        label: "Body condition",
+                        label: "How do the casing and edges look?",
                         items: ["Like new", "Light wear", "Heavy dents / Bent frame"],
                       },
                       {
                         key: "age",
-                        label: "Device age / Warranty",
+                        label: "How long have you had it?",
                         items: [
                           "Under 6 months / In warranty",
                           "6–12 months / In warranty",
@@ -498,7 +496,7 @@ export function Valuation({
                   ))}
                   <div className="field-group">
                     <label className="form-label">
-                      Any functional issues? Select all that apply.
+                      What needs a little attention? Tap anything that isn’t working.
                     </label>
                     <div className="choices">
                       {Object.keys(issueDeductions).map((issue) => (
@@ -516,7 +514,7 @@ export function Valuation({
                     </div>
                   </div>
                   <div className="field-group">
-                    <label className="form-label">What comes with your device?</label>
+                    <label className="form-label">Which extras can you include?</label>
                     <div className="choices">
                       {["Original Box", "Charger", "Valid GST Bill"].map((a) => (
                         <Button
@@ -599,17 +597,19 @@ export function Valuation({
               )}
               {step === 4 && (
                 <>
-                  <h2>Your doorstep. Your time.</h2>
+                  <h2>A few details. We’ll handle the next step.</h2>
                   <p className="text-xs text-muted-foreground mb-5">
                     Enter your details to request a pickup. Your preferred time will be confirmed by
                     our team.
                   </p>
                   <form id="pickup-form" onSubmit={submit}>
+                    <div className="pickup-section-heading"><span>01</span><div><h3>How can we reach you?</h3><p>Your name and number help us coordinate your pickup.</p></div></div>
                     <div className="booking-form">
                       <Field label="Full name">
                         <input
                           required
                           aria-label="Full name"
+                          placeholder="Your full name"
                           value={form.name}
                           onChange={(e) => update("name", e.target.value)}
                           autoComplete="name"
@@ -619,6 +619,7 @@ export function Valuation({
                         <input
                           required
                           aria-label="Mobile number"
+                          placeholder="10-digit mobile number"
                           pattern="[6-9][0-9]{9}"
                           maxLength={10}
                           value={form.mobile}
@@ -627,11 +628,13 @@ export function Valuation({
                           inputMode="tel"
                         />
                       </Field>
+                      <div className="wide pickup-section-heading"><span>02</span><div><h3>Where & when?</h3><p>Choose a convenient address and preferred time.</p></div></div>
                       <div className="wide">
                         <Field label="Pickup address">
                           <textarea
                             required
                             aria-label="Pickup address"
+                            placeholder="House / flat, street, area and landmark"
                             value={form.address}
                             onChange={(e) => update("address", e.target.value)}
                             autoComplete="street-address"
@@ -641,6 +644,7 @@ export function Valuation({
                       <Field label="Pincode">
                         <input
                           aria-label="Pickup pincode"
+                          placeholder="6-digit pincode"
                           required
                           pattern="[0-9]{6}"
                           maxLength={6}

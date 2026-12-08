@@ -74,3 +74,10 @@ Reference coverage: 113 pages, 779 listings / 778 unique phone models across 14 
 - [x] Replace public and staff branding with the approved clean phone-and-Z logo and matching favicon
 - [x] Make the CellZ wordmark Z green across public and staff pages
 - [x] Expand customer screen/body defect choices to twelve while retaining existing stored answers and deduction rules; 54 tests pass and quote flow verified at 390px, 679px and 1280px
+
+## Mobile-first interface refresh
+- [x] Replace circle-style company tiles with squared brand cards and strengthen site-wide typography
+- [x] Compact mobile model discovery without storage labels, keeping a separate variant selector
+- [x] Restyle condition questions with original CellZ wording and illustrative visual guidance
+- [x] Group pickup details for phone entry while preserving request submission
+- [x] Verify updated mobile and desktop journey and assessment regression tests; 38 tests pass and model → variant → assessment → quote → pickup checked at 390px, with catalogue checks at 320px, 750px and 1280px

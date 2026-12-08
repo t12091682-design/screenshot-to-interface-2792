@@ -4,7 +4,6 @@ import {
   BatteryWarning,
   BellOff,
   Bluetooth,
-  Cable,
   Camera,
   Check,
   Circle,
@@ -42,7 +41,6 @@ import {
   phonePhysicalChoiceOptions,
   phoneAccessoryOptions,
   phoneAgeOptions,
-  phoneAssessmentStages,
   type PhoneAssessmentDraft,
 } from "@/data/devices";
 
@@ -97,10 +95,26 @@ const accessoryIcons: Record<string, LucideIcon> = {
   "Original Earphone": Headphones,
 };
 const accessoryLabels: Record<string, string> = {
-  "Original Box": "Original Box with same IMEI",
-  Charger: "Original Charger",
-  "Original Earphone": "Original Earphones",
+  "Original Box": "Matching original box",
+  Charger: "Original charger",
+  "Original Earphone": "Original earphones",
 };
+
+function ConditionPreview({ option }: { option: string }) {
+  const body = option.includes("body") || option.includes("panel") || option.includes("frame");
+  const damage = option.includes("scratches") ? "scratches" : option.includes("Cracked") ? "crack" : option.includes("lines") ? "lines" : option.includes("spots") ? "spots" : option.includes("patches") ? "patches" : "dent";
+  return <span className={`condition-preview ${body ? "preview-back" : "preview-front"} preview-${damage}`} aria-hidden="true"><span className="preview-camera" /><span className="preview-damage" /></span>;
+}
+
+const stageNames = ["Everyday use", "Look & feel", "Quick checks", "The finishing touches"];
+const binaryAnswers = {
+  on: ["It powers on", "It won’t turn on"],
+  calls: ["Calls work fine", "There’s a call issue"],
+  touch: ["Touch works everywhere", "Some touches don’t work"],
+  originalScreen: ["Original / authorised replacement", "Replaced at a local shop"],
+  unlocked: ["I can sign out", "I need to remove a lock"],
+  bill: ["I have the bill", "I don’t have it"],
+} as const;
 
 function ChoiceGrid<T extends string>({
   options,
@@ -144,7 +158,7 @@ function ChoiceGrid<T extends string>({
               {active ? <Check size={13} /> : <Circle size={15} />}
             </span>
             <span className="assessment-card-visual" aria-hidden="true">
-              <Icon size={54} strokeWidth={1.25} />
+              {kind === "physical" ? <ConditionPreview option={option} /> : <Icon size={30} strokeWidth={1.6} />}
             </span>
             <span className="assessment-card-label">
               {kind === "accessory" ? (accessoryLabels[option] ?? option) : option}
@@ -196,7 +210,7 @@ export function PhoneAssessmentForm({
             <span className="assessment-radio" aria-hidden="true">
               {draft[key] === value && <span />}
             </span>
-            {value ? "Yes" : "No"}
+            {binaryAnswers[key][value ? 0 : 1]}
           </Button>
         ))}
       </div>
@@ -204,24 +218,24 @@ export function PhoneAssessmentForm({
   );
   const heading =
     stage === 0
-      ? "Tell us more about your device?"
+      ? "Let’s get to know your phone."
       : stage === 1
-        ? "Select screen/body defects that are applicable!"
+        ? "A closer look at your phone."
         : stage === 2
-          ? "Functional or Physical Problems"
-          : "Do you have the following?";
+          ? "Anything not working as it should?"
+          : "What’s coming with your phone?";
   const subheading =
     stage === 0
-      ? "Please answer a few questions about your device."
+      ? "Grab your phone. Tell us what you notice in everyday use."
       : stage === 1
-        ? "Please provide correct details"
+        ? "Check the front, then the back. Tap every sign of wear you can see."
         : stage === 2
-          ? "Please choose appropriate condition to get accurate quote"
-          : "Please select accessories which are available";
+          ? "Try the camera, buttons and connections. Select only the issues you’ve noticed."
+          : "Gather the extras, then tell us a little about its history.";
   return (
     <section className="phone-assessment" aria-label="Phone condition assessment">
       <div className="assessment-stage-label">
-        Step {stage + 1} of 4 · {phoneAssessmentStages[stage]}
+        CHECK {stage + 1} / 4 · {stageNames[stage]}
       </div>
       <header className="assessment-heading">
         <h2>{heading}</h2>
@@ -231,27 +245,27 @@ export function PhoneAssessmentForm({
         <div className="assessment-basic-list">
           {binary(
             "on",
-            "Does your phone switch on?",
-            "Check that your device powers on and is ready for inspection.",
+            "Press the power button. Does it wake up?",
+            "A working phone should reach its lock screen or home screen.",
           )}
           {binary(
             "calls",
-            "Are you able to make and receive calls?",
-            "Check your device for cellular network connectivity issues.",
+            "Can you have a clear phone call?",
+            "Try calling someone with your SIM, and check that incoming calls connect.",
           )}
           {binary(
             "touch",
-            "Is your device's touch screen working properly?",
-            "Check the touch screen functionality of your phone.",
+            "Does the screen respond wherever you tap?",
+            "Swipe across the screen and type a short message to check for unresponsive areas.",
           )}
           {binary(
             "originalScreen",
-            "Is your phone's screen original?",
+            "Has the screen ever been replaced?",
             'Pick "Yes" if screen was never changed or was changed by an Authorized Service Center. Pick "No" if screen was changed at a local shop.',
           )}
           {binary(
             "unlocked",
-            "Can you remove the screen lock and sign out of iCloud / Google?",
+            "Can you hand it over without an account lock?",
             "Account locks must be removed before the sale can be completed. Never share your password.",
           )}
           {draft.unlocked === false && (
@@ -263,14 +277,17 @@ export function PhoneAssessmentForm({
         </div>
       )}
       {stage === 1 && (
+        <div className="condition-look-section">
+        <div className="condition-guide"><Smartphone size={22} /><div><strong>Front, back & edges</strong><p>Use good light. Look for scratches with the screen off, then turn it on to check the display.</p></div></div>
         <ChoiceGrid
           kind="physical"
           label="Screen and body defects"
           options={phonePhysicalChoiceOptions}
           selected={draft.physicalDefects}
           onChange={(value) => update("physicalDefects", value)}
-          noneLabel="No screen or body defects"
+          noneLabel="My screen and body look good"
         />
+        </div>
       )}
       {stage === 2 && (
         <ChoiceGrid
@@ -279,7 +296,7 @@ export function PhoneAssessmentForm({
           options={phoneFaults}
           selected={draft.faults}
           onChange={(value) => update("faults", value)}
-          noneLabel="No functional or physical problems"
+          noneLabel="Everything works as expected"
         />
       )}
       {stage === 3 && (
@@ -290,17 +307,17 @@ export function PhoneAssessmentForm({
             options={phoneAccessoryOptions}
             selected={draft.accessories}
             onChange={(value) => update("accessories", value)}
-            noneLabel="None of these accessories"
+            noneLabel="Just the phone — no extras"
           />
           <div className="assessment-history">
             {binary(
               "bill",
-              "Do you have a valid purchase bill?",
+              "Is the purchase bill still with you?",
               "Keep the bill ready if it is available.",
             )}
             <fieldset className="assessment-question">
-              <legend>How old is your phone?</legend>
-              <p>Choose the option closest to your purchase date.</p>
+              <legend>When did you start using this phone?</legend>
+              <p>An approximate purchase date is fine.</p>
               <div className="assessment-history-options">
                 {phoneAgeOptions.map((label, age) => (
                   <Button
@@ -319,8 +336,8 @@ export function PhoneAssessmentForm({
               </div>
             </fieldset>
             <fieldset className="assessment-question">
-              <legend>Is your phone under manufacturer warranty?</legend>
-              <p>Select your current warranty status.</p>
+              <legend>Does the manufacturer still cover repairs?</legend>
+              <p>Check the warranty in your device settings or on your purchase bill.</p>
               <div className="assessment-history-options">
                 {(["In warranty", "Out of warranty", "Not sure"] as const).map((value) => (
                   <Button
