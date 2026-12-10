@@ -7,6 +7,9 @@ import {
   CheckCircle2,
   ClipboardCheck,
   Download,
+  LayoutDashboard,
+  RefreshCw,
+  Smartphone,
   Pencil,
   Plus,
   Search,
@@ -32,6 +35,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { AdminPickupDetail } from "@/components/sellmyphone/admin-pickup";
 import { StatusBadge, formatStaffDate } from "@/components/sellmyphone/staff-shared";
+import { matchesOperationsFilters } from "@/lib/admin-operations";
 
 export const Route = createFileRoute("/_authenticated/staff/admin")({
   beforeLoad: async () => {
@@ -69,8 +73,17 @@ function AdminDashboard() {
   const [selectedVendor, setSelectedVendor] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [vendorFilter, setVendorFilter] = useState("all");
+  const [paymentFilter, setPaymentFilter] = useState("all");
   const [editor, setEditor] = useState<VendorEdit | null>(null);
   const [creating, setCreating] = useState(false);
+  const openSection = (section: Tab, status = "all", payment = "all") => {
+    setTab(section);
+    setSearch("");
+    setVendorFilter("all");
+    setStatusFilter(status);
+    setPaymentFilter(payment);
+  };
   if (dashboard.isLoading)
     return <div className="staff-loading">Loading Master Admin dashboard…</div>;
   if (dashboard.error || !dashboard.data)
@@ -103,12 +116,9 @@ function AdminDashboard() {
         inspection?.imei,
         inspection?.imei2,
       ].some((value) => value?.toLowerCase().includes(query));
-    const matchesStatus =
-      statusFilter === "all" ||
-      (statusFilter === "awaiting_review"
-        ? pickup.inspection_status === "pending"
-        : pickup.status === statusFilter);
-    return matchesQuery && matchesStatus;
+    return matchesQuery && matchesOperationsFilters(pickup, {
+      status: statusFilter, vendor: vendorFilter, payment: paymentFilter,
+    });
   });
   const visibleVendors = vendors.filter(
     (vendor) => !query || vendor.username.toLowerCase().includes(query),
@@ -223,37 +233,40 @@ function AdminDashboard() {
   };
 
   return (
-    <main className="staff-main">
+    <main className="staff-main admin-command-centre">
       <div className="staff-page-heading">
         <div>
           <p className="section-kicker">Operations command centre</p>
           <h1>Master Admin</h1>
           <p>Assign vendors, trace every device and manage payments from one workspace.</p>
         </div>
+        <div className="admin-heading-actions">
+        <Button variant="ghost" onClick={refresh} disabled={dashboard.isFetching}>
+          <RefreshCw /> {dashboard.isFetching ? "Refreshing…" : "Refresh dashboard"}
+        </Button>
         <Button variant="outline" onClick={exportReport}>
           <Download /> Export report
         </Button>
+        </div>
       </div>
       <div className="staff-metrics">
         <button
           onClick={() => {
-            setTab("pickups");
-            setStatusFilter("all");
+            openSection("pickups");
           }}
         >
           <ClipboardCheck />
           <span>All pickups</span>
           <strong>{data.pickups.length}</strong>
         </button>
-        <button onClick={() => setTab("vendors")}>
+        <button onClick={() => openSection("vendors")}>
           <Users />
           <span>Active vendors</span>
           <strong>{vendors.filter((vendor) => vendor.status === "active").length}</strong>
         </button>
         <button
           onClick={() => {
-            setTab("pickups");
-            setStatusFilter("awaiting_review");
+            openSection("pickups", "awaiting_review");
           }}
         >
           <ClipboardCheck />
@@ -262,7 +275,7 @@ function AdminDashboard() {
             {data.pickups.filter((pickup) => pickup.inspection_status === "pending").length}
           </strong>
         </button>
-        <button onClick={() => setTab("payments")}>
+        <button onClick={() => openSection("payments")}>
           <CheckCircle2 />
           <span>Completed / paid</span>
           <strong>
@@ -270,6 +283,21 @@ function AdminDashboard() {
           </strong>
         </button>
       </div>
+      <div className="admin-workspace">
+      <aside className="admin-navigation">
+        <p className="admin-navigation-label">WORKSPACE</p>
+        <div className="staff-tabs" role="tablist" aria-label="Admin sections" aria-orientation="vertical">
+          {(["overview", "pickups", "vendors", "customers", "payments", "devices"] as Tab[]).map((value) => {
+            const Icon = { overview: LayoutDashboard, pickups: ClipboardCheck, vendors: Users, customers: UserCheck, payments: WalletCards, devices: Smartphone }[value];
+            return <button key={value} id={`admin-tab-${value}`} role="tab" aria-controls="admin-section-content" aria-selected={tab === value} className={tab === value ? "active" : ""}
+              onClick={() => openSection(value)}>
+              <Icon aria-hidden="true" />{value === "payments" ? "Payments & disputes" : value[0]?.toUpperCase() + value.slice(1)}
+            </button>;
+          })}
+        </div>
+        <p className="admin-navigation-note">Master Admin workspace<br />Vendor decisions remain read-only.</p>
+      </aside>
+      <div className="admin-workspace-content" id="admin-section-content" role="tabpanel" aria-labelledby={`admin-tab-${tab}`}>
       <div className="staff-command-bar">
         <label className="staff-search">
           <Search />
@@ -296,6 +324,7 @@ function AdminDashboard() {
             onChange={(event) => setStatusFilter(event.target.value)}
           >
             <option value="all">All statuses</option>
+            <option value="unassigned">Unassigned pickups</option>
             <option value="awaiting_review">Awaiting vendor review</option>
             {["requested", "assigned", "on_the_way", "arrived", "inspection", "completed", "cancelled"].map(
               (status) => (
@@ -307,36 +336,33 @@ function AdminDashboard() {
           </select>
         )}
       </div>
-      <div className="staff-tabs" role="tablist" aria-label="Admin sections">
-        {(["overview", "pickups", "vendors", "customers", "payments", "devices"] as Tab[]).map(
-          (value) => (
-            <button
-              key={value}
-              role="tab"
-              aria-selected={tab === value}
-              className={tab === value ? "active" : ""}
-              onClick={() => {
-                setTab(value);
-                setSearch("");
-                setStatusFilter("all");
-              }}
-            >
-              {value === "payments"
-                ? "Payments & disputes"
-                : value[0]?.toUpperCase() + value.slice(1)}
-            </button>
-          ),
-        )}
-      </div>
+      {(tab === "pickups" || tab === "payments") && <div className="admin-filter-row">
+        <select aria-label="Filter by assigned vendor" value={vendorFilter} onChange={(event) => setVendorFilter(event.target.value)}>
+          <option value="all">All vendors</option>
+          {vendors.map((vendor) => <option key={vendor.userId} value={vendor.userId}>{vendor.username}</option>)}
+        </select>
+        {tab === "payments" && <select aria-label="Filter payments and disputes" value={paymentFilter} onChange={(event) => setPaymentFilter(event.target.value)}>
+          <option value="all">All payments & disputes</option>
+          <option value="open_disputes">Open disputes</option>
+          {["pending", "processing", "paid", "failed", "on_hold"].map((value) => <option key={value} value={value}>{value.replaceAll("_", " ")}</option>)}
+        </select>}
+        <Button variant="ghost" onClick={() => { setSearch(""); setStatusFilter("all"); setVendorFilter("all"); setPaymentFilter("all"); }}>Clear filters</Button>
+      </div>}
 
       {tab === "overview" && (
+        <>
+        <section className="admin-priority-panel" aria-label="Operations priorities">
+          <div><p className="section-kicker">Needs attention</p><h2>Keep your pickups moving.</h2></div>
+          <button onClick={() => openSection("pickups", "unassigned")}><strong>{data.pickups.filter((pickup) => matchesOperationsFilters(pickup, { status: "unassigned", vendor: "all", payment: "all" })).length}</strong><span>Awaiting assignment</span><ArrowLeft className="admin-queue-arrow" /></button>
+          <button onClick={() => openSection("payments", "all", "open_disputes")}><strong>{data.pickups.filter((pickup) => pickup.dispute_status === "open").length}</strong><span>Open disputes</span><ArrowLeft className="admin-queue-arrow" /></button>
+        </section>
         <section className="staff-panel">
           <div className="staff-section-heading">
             <div>
               <h2>Recent pickup requests</h2>
               <p>Open any job for full seller, device, inspection and payment details.</p>
             </div>
-            <Button variant="ghost" onClick={() => setTab("pickups")}>
+            <Button variant="ghost" onClick={() => openSection("pickups")}>
               View all
             </Button>
           </div>
@@ -348,6 +374,7 @@ function AdminDashboard() {
             onVendorOpen={setSelectedVendor}
           />
         </section>
+        </>
       )}
 
       {tab === "pickups" && (
@@ -522,6 +549,12 @@ function AdminDashboard() {
       )}
 
       {tab === "payments" && (
+        <>
+        <section className="admin-payment-summary" aria-label="Payment summary">
+          <div><span>Total paid purchase value</span><strong>{money(paid.reduce((sum, pickup) => sum + (pickup.purchase_price ?? 0), 0))}</strong><small>{paid.length} paid pickups</small></div>
+          <div><span>Completed, not paid</span><strong>{completed.filter((pickup) => pickup.payment_status !== "paid").length}</strong><small>Check payment records</small></div>
+          <div><span>Open disputes</span><strong>{data.pickups.filter((pickup) => pickup.dispute_status === "open").length}</strong><small>All pickup requests</small></div>
+        </section>
         <section className="staff-panel">
           <div className="staff-section-heading">
             <div>
@@ -547,6 +580,7 @@ function AdminDashboard() {
             payment
           />
         </section>
+        </>
       )}
 
       {tab === "devices" && (
@@ -575,6 +609,8 @@ function AdminDashboard() {
         </section>
       )}
 
+      </div>
+      </div>
       <VendorDialog
         creating={creating}
         editor={editor}

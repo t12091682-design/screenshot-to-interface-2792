@@ -1,4 +1,9 @@
 # CellZ
+## Current interface refinements
+- [x] Fix Sell by brand icons; verified tiles and brand navigation at 320px, 390px and 1280px
+- [x] Upgrade admin navigation, dashboard presentation and narrow-phone layout
+- [x] Add pickup vendor/unassigned filters and payment/dispute summaries; 13 tests passed and temporary admin browser checks passed; test profile/role removed
+
 - [x] Replace phone assessment with reference-based screen, body, camera, faults, accessories and age questions; verified at 320px, 390px and desktop through quote and simulated booking. Additional faults and warranty are recorded for inspection without inventing new deduction rates.
 - [x] Replace generic storage choices across 788 listings with sourced model capacities and verify selection; 773 listings use the reference catalogue, remaining entries use manufacturer/published specs. Full independent manufacturer verification of reference entries is not completed.
 - [x] Refine mobile homepage headline and video framing; verify playback and search at phone and preview widths

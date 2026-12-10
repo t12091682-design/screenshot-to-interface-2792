@@ -1,4 +1,4 @@
-export function BrandMark({ brand }: { brand: string }) {
+export function BrandMark({ brand, compact = false }: { brand: string; compact?: boolean }) {
   return (
     <span className={`brand-mark brand-${brand.toLowerCase()}`} aria-label={brand}>
       {brand === "Apple" ? (
@@ -11,7 +11,7 @@ export function BrandMark({ brand }: { brand: string }) {
         </svg>
       ) : brand === "OnePlus" ? (
         <>
-          <span className="oneplus-symbol">1＋</span>OnePlus
+          <span className="oneplus-symbol">1＋</span>{!compact && "OnePlus"}
         </>
       ) : brand === "Google" ? (
         <>
@@ -21,18 +21,18 @@ export function BrandMark({ brand }: { brand: string }) {
             <path className="google-yellow" d="M12.5 27.5a12.3 12.3 0 0 1 0-7V15H5.7a20 20 0 0 0 0 18l6.8-5.5Z" />
             <path className="google-red" d="M24 12.1c3 0 5.6 1 7.7 3l5.8-5.8A19.6 19.6 0 0 0 24 4 20.4 20.4 0 0 0 5.7 15l6.8 5.5c1.6-4.8 6.2-8.4 11.5-8.4Z" />
           </svg>
-          <span>Google</span>
+          {!compact && <span>Google</span>}
         </>
       ) : brand === "Samsung" ? (
         "SAMSUNG"
       ) : brand === "Xiaomi" ? (
         <>
-          <span className="mi-symbol">mi</span>Xiaomi
+          <span className="mi-symbol">mi</span>{!compact && "Xiaomi"}
         </>
       ) : brand === "Nothing" ? (
         "NOTHING"
       ) : (
-        brand
+        brand === "Vivo" || brand === "Oppo" ? brand.toLowerCase() : brand
       )}
     </span>
   );

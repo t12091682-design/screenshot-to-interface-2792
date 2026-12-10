@@ -112,8 +112,9 @@ export function BrandDiscovery() {
               params={{ category: "phone" }}
               search={{ brand: b }}
               className="brand-discovery-item"
+              aria-label={`Sell ${b} phone`}
             >
-              <BrandMark brand={b} />
+              <span className="brand-discovery-symbol" aria-hidden="true"><BrandMark brand={b} compact /></span>
               <span>{b}</span>
             </Link>
           </motion.div>

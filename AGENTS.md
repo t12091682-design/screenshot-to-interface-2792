@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## App architecture
+- Keep admin queue filters in the client-safe admin-operations module; combine vendor, pickup and payment filters without changing staff permissions or commercial controls.
 - Share email and social profile links between the footer and contact page so public contact details remain consistent.
 - Render the approved CDN phone symbol with live typography through the shared CellZLogo component in public and staff shells; retain the favicon derived from that same symbol so branding stays consistent and lettering stays crisp.
 - Present detailed screen/body choices separately from the accepted legacy defect enum so existing pickup answers remain valid without introducing new deduction rates.
