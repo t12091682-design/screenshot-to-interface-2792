@@ -187,9 +187,9 @@
   flex-shrink: 0;
   font-family: var(--font-editorial);
   font-size: 32px;
-  font-weight: 620;
+  font-weight: 800;
   line-height: 1;
-  letter-spacing: -0.006em;
+  letter-spacing: -0.014em;
   white-space: nowrap;
 }
 .cellz-logo-symbol {
@@ -207,7 +207,7 @@
 /* Staff screens keep the operational sans wordmark; public shells use the editorial serif. */
 .staff-header .cellz-logo, .staff-login-brand .cellz-logo { font-family: var(--font-display); font-weight: 750; letter-spacing: -0.03em; }
 @media (max-width: 640px) {
-  .cellz-logo { height: 40px; font-size: 26px; gap: 6px; }
+  .cellz-logo { height: 44px; font-size: 30px; font-weight: 900; gap: 7px; }
   .staff-header .cellz-logo { height: 35px; font-size: 23px; }
 }
 .logo-icon {
@@ -3264,7 +3264,7 @@ button, a, label, summary { font-weight: 700; }
   .editorial-benefit-card h3 { font-size: 21px; }
 }
 @media (max-width: 640px) {
-  .editorial-header { width: calc(100% - 24px); border-radius: 14px; margin-top: 8px; top: 8px; }
+  .editorial-header { width: calc(100% - 24px); border-radius: 16px; margin-top: 8px; top: 8px; border-color: transparent; box-shadow: none; }
   .editorial-header .container-smp { width: calc(100% - 24px); }
   .editorial-header .header-main { height: 60px; }
   .cellz-editorial-home .section-smp { padding-block: 44px; }
@@ -3563,10 +3563,14 @@ button, a, label, summary { font-weight: 700; }
 }
 @media (max-width: 800px) {
   .main-header.editorial-header {
-    background: color-mix(in oklch, var(--background) 74%, transparent);
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
   .main-header.editorial-header.header-scrolled {
-    background: color-mix(in oklch, var(--background) 92%, transparent);
+    background: color-mix(in oklch, var(--background) 82%, transparent);
+    -webkit-backdrop-filter: blur(22px) saturate(145%);
+    backdrop-filter: blur(22px) saturate(145%);
   }
 }
 @media (max-width: 640px) {
