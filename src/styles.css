@@ -3305,3 +3305,30 @@ button, a, label, summary { font-weight: 700; }
 @media (prefers-reduced-motion: reduce) {
   .cellz-editorial-home *, .editorial-header * { scroll-behavior: auto; }
 }
+
+/* Reversible scroll showcase: native scrolling, transform-only interpolation. */
+.device-scroll-scene { position: relative; height: 115svh; max-height: 1350px; min-height: 650px; margin-top: 32px; }
+.device-scroll-sticky { position: sticky; top: 140px; padding-top: 12px; }
+.device-scroll-sticky .editorial-device-stage { margin-top: 0; height: clamp(320px, 60svh, 650px); transform-origin: center center; }
+.device-scroll-sticky .hero-device-background video, .device-scroll-sticky .hero-device-background img { height: 100%; width: 100%; max-width: none; bottom: 0; object-fit: contain; }
+.device-scroll-sticky .hero-device-background { transform-origin: center center; }
+.device-scroll-instruction { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 18px 12px; font-size: 9px; letter-spacing: 0.14em; color: var(--editorial-soft); }
+@media (max-width: 800px) {
+  .device-scroll-sticky { top: 94px; }
+}
+@media (max-width: 640px) {
+  .device-scroll-scene { height: 100svh; min-height: 580px; max-height: 960px; margin-top: 20px; }
+  .device-scroll-sticky { top: 86px; padding-top: 8px; }
+  .device-scroll-sticky .editorial-device-stage { height: clamp(270px, 54svh, 470px); }
+  .device-scroll-sticky .device-stage-word { top: 28px; }
+  .device-scroll-instruction { font-size: 8px; padding-top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .device-scroll-scene { height: auto; min-height: 0; max-height: none; }
+  .device-scroll-sticky { position: relative; top: auto; }
+  .device-scroll-sticky .editorial-device-stage { height: 390px; }
+  .device-scroll-instruction { display: none; }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .device-scroll-sticky .editorial-device-stage { height: 250px; }
+}

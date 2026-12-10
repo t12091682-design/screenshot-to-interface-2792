@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { motion } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { useRef } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import cluster from "@/assets/hero-phones.png.asset.json";
 import deviceLoop from "@/assets/phones-loop.mp4.asset.json";
@@ -11,6 +12,15 @@ const ease = [0.25, 0.1, 0.25, 1] as const;
 
 export function HomeHero() {
   const { reduced } = useHomeMotion();
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sceneRef,
+    offset: ["start start", "end 0.6"],
+  });
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.4 });
+  const frameScale = useTransform(progress, [0, 0.75, 1], [0.78, 1, 1]);
+  const deviceScale = useTransform(progress, [0, 0.8, 1], [0.86, 1.12, 1.12]);
+  const wordY = useTransform(progress, [0, 1], [20, -28]);
   const fade = (delay: number) => ({
     initial: { opacity: reduced ? 1 : 0, y: reduced ? 0 : 24 },
     animate: { opacity: 1, y: 0 },
@@ -44,16 +54,36 @@ export function HomeHero() {
           </Link>
         </motion.div>
       </div>
-      <motion.div className="editorial-device-stage" {...fade(0.25)}>
-        <span className="device-stage-word" aria-hidden="true">
-          SECOND LIFE
-        </span>
-        <HeroVideo src={deviceLoop.url} poster={cluster.url} reduced={Boolean(reduced)} />
-        <div className="device-stage-caption">
-          <span>Designed to move on.</span>
-          <span>With CellZ.</span>
+      <div ref={sceneRef} className="device-scroll-scene">
+        <div className="device-scroll-sticky">
+          <motion.div
+            className="editorial-device-stage"
+            data-testid="scroll-device-frame"
+            style={{ scale: reduced ? 1 : frameScale }}
+          >
+            <motion.span
+              className="device-stage-word"
+              aria-hidden="true"
+              style={{ y: reduced ? 0 : wordY }}
+            >
+              SECOND LIFE
+            </motion.span>
+            <HeroVideo
+              src={deviceLoop.url}
+              poster={cluster.url}
+              reduced={Boolean(reduced)}
+              mediaStyle={{ scale: reduced ? 1 : deviceScale }}
+            />
+            <div className="device-stage-caption">
+              <span>Designed to move on.</span>
+              <span>With CellZ.</span>
+            </div>
+          </motion.div>
+          <div className="device-scroll-instruction" aria-hidden="true">
+            SCROLL TO SEE THE BIGGER PICTURE <ArrowDown size={12} />
+          </div>
         </div>
-      </motion.div>
+      </div>
       <div className="editorial-scroll-cue">
         <ArrowDown size={14} aria-hidden="true" /> A simpler way to sell
       </div>

@@ -1,8 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { motion, type MotionStyle } from "framer-motion";
 
-export function HeroVideo({ src, poster, reduced }: { src: string; poster: string; reduced: boolean }) {
+export function HeroVideo({
+  src,
+  poster,
+  reduced,
+  mediaStyle,
+}: {
+  src: string;
+  poster: string;
+  reduced: boolean;
+  mediaStyle?: MotionStyle;
+}) {
   const ref = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -18,12 +29,19 @@ export function HeroVideo({ src, poster, reduced }: { src: string; poster: strin
       if (paused || !visible || document.hidden) {
         video.pause();
         setPlaying(false);
-      } else void video.play().then(() => setPlaying(!video.paused)).catch(() => setPlaying(false));
+      } else
+        void video
+          .play()
+          .then(() => setPlaying(!video.paused))
+          .catch(() => setPlaying(false));
     };
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry?.isIntersecting ?? false;
-      sync();
-    }, { threshold: 0.05 });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry?.isIntersecting ?? false;
+        sync();
+      },
+      { threshold: 0.05 },
+    );
     observer.observe(video);
     document.addEventListener("visibilitychange", sync);
     video.addEventListener("canplay", sync);
@@ -38,22 +56,41 @@ export function HeroVideo({ src, poster, reduced }: { src: string; poster: strin
 
   return (
     <>
-      <div className={`hero-device-background${playing ? " is-playing" : ""}`} aria-hidden="true">
+      <motion.div
+        className={`hero-device-background${playing ? " is-playing" : ""}`}
+        aria-hidden="true"
+        style={mediaStyle ?? {}}
+      >
         {reduced || failed ? (
           <img src={poster} alt="" width={1536} height={864} fetchPriority="high" />
         ) : (
-          <video ref={ref} src={src} poster={poster} autoPlay={!paused} muted loop playsInline preload="auto"
-            onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)} />
+          <video
+            ref={ref}
+            src={src}
+            poster={poster}
+            autoPlay={!paused}
+            muted
+            loop
+            playsInline
+            preload="auto"
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+            onError={() => setFailed(true)}
+          />
         )}
-      </div>
+      </motion.div>
       {!reduced && !failed && (
-        <Button className="hero-video-control" variant="outline" size="icon"
+        <Button
+          className="hero-video-control"
+          variant="outline"
+          size="icon"
           aria-label={playing ? "Pause device animation" : "Play device animation"}
           title={playing ? "Pause device animation" : "Play device animation"}
           onClick={() => {
             setPaused(playing);
             if (!playing) void ref.current?.play().catch(() => setPlaying(false));
-          }}>
+          }}
+        >
           {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
         </Button>
       )}

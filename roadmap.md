@@ -1,4 +1,8 @@
 # CellZ
+## Scroll-linked device presentation
+- [x] Add reversible compact-to-large scroll animation with a short sticky device scene
+- [x] Verify scroll growth/reversal at 320px/390px/1141px/1280px and static reduced-motion fallback; playback controls retained
+
 ## Homie-inspired presentation
 - [x] Refresh homepage with editorial typography, an intentional device stage and spacious storytelling
 - [x] Refine navigation and touch-friendly cards without changing selling or staff rules
