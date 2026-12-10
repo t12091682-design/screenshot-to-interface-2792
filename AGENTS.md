@@ -65,4 +65,4 @@ use the editor.
 
 - Scope Playfair Display to public editorial headlines and oversized selling phrases; retain shared sans typography for controls and staff screens so the reference font never reduces operational readability.
 
-- Cloudflare self-hosting: root wrangler.jsonc serves the nitro build in dist/; build with `bun run build:cloudflare`, which copies downloaded pictures from cloudflare-assets/ (refresh via scripts/download-cloudflare-assets.py) and redirects any missing picture to the Lovable site.
+- Cloudflare self-hosting: root wrangler.jsonc serves the nitro build in .output/ (the folder Cloudflare CI produces; local builds use dist/); build with `bun run build:cloudflare`, which copies downloaded pictures from cloudflare-assets/ (refresh via scripts/download-cloudflare-assets.py) and redirects any missing picture to the Lovable site.
