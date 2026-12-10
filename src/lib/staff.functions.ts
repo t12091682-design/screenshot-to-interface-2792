@@ -30,7 +30,7 @@ export const getAdminDashboard = createServerFn({ method: "POST" })
   .handler(async ({ context }) => {
     const { requireAdmin } = await import("./staff.server");
     await requireAdmin(context);
-    const [pickups, vendorAccounts, profiles, inspections, photos] = await Promise.all([
+    const [pickups, vendorAccounts, profiles, inspections, photos, customers] = await Promise.all([
       context.supabase
         .from("pickup_requests")
         .select("*")
@@ -46,8 +46,9 @@ export const getAdminDashboard = createServerFn({ method: "POST" })
         .select(
           "id, pickup_id, vendor_id, vendor_username, kind, path, content_type, size_bytes, created_at",
         ),
+      context.supabase.from("customers").select("*").order("created_at", { ascending: false }),
     ]);
-    for (const result of [pickups, vendorAccounts, profiles, inspections, photos]) {
+    for (const result of [pickups, vendorAccounts, profiles, inspections, photos, customers]) {
       if (result.error) throw new Error("Could not load the Master Admin dashboard.");
     }
     return {
@@ -56,6 +57,7 @@ export const getAdminDashboard = createServerFn({ method: "POST" })
       profiles: profiles.data ?? [],
       inspections: inspections.data ?? [],
       photos: photos.data ?? [],
+      customers: customers.data ?? [],
     };
   });
 
@@ -403,14 +405,14 @@ export const submitInspection = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: pickup } = await supabaseAdmin
       .from("pickup_requests")
-      .select("id, device_id, condition, assigned_vendor_id, status")
+      .select("id, device_id, condition, assessment, assigned_vendor_id, status")
       .eq("id", data.pickupId)
       .maybeSingle();
     if (!pickup || pickup.assigned_vendor_id !== actor.userId || pickup.status === "completed")
       throw new Error("This pickup is not available for inspection.");
     const device = devices.find((item) => item.id === pickup.device_id);
     const assessment =
-      device?.category === "phone"
+      device?.category === "phone" && pickup.assessment !== null
         ? phoneAssessmentSchema.parse(derivePhoneAssessment(data.assessment as never))
         : pickup.condition;
     const { data: photos } = await supabaseAdmin
@@ -526,18 +528,21 @@ export const managePaymentDispute = createServerFn({ method: "POST" })
     const { requireAdmin, recordEvent } = await import("./staff.server");
     const actor = await requireAdmin(context);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin
+    const { data: prior, error: priorError } = await supabaseAdmin.from("pickup_requests").select("id, paid_at").eq("id", data.pickupId).maybeSingle();
+    if (priorError || !prior) throw new Error("Pickup not found.");
+    const { data: saved, error } = await supabaseAdmin
       .from("pickup_requests")
       .update({
         payment_status: data.paymentStatus,
         payment_reference: data.paymentReference || null,
-        paid_at: data.paymentStatus === "paid" ? new Date().toISOString() : null,
+        ...(data.paymentPreference ? { payment: data.paymentPreference } : {}),
+        paid_at: data.paymentStatus === "paid" ? prior.paid_at ?? new Date().toISOString() : null,
         dispute_status: data.disputeStatus,
         dispute_notes: data.disputeNotes || null,
         updated_at: new Date().toISOString(),
       })
-      .eq("id", data.pickupId);
-    if (error) throw new Error("Could not save payment and dispute details.");
+      .eq("id", data.pickupId).select("id").maybeSingle();
+    if (error || !saved) throw new Error("Could not save payment and dispute details.");
     await recordEvent(data.pickupId, actor, "payment_dispute_updated", {
       paymentStatus: data.paymentStatus,
       disputeStatus: data.disputeStatus,

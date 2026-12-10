@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowLeft, Clock3, MailWarning, Save } from "lucide-react";
 import { toast } from "sonner";
@@ -10,6 +10,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { AssessmentReadout, formatStaffDate, PhotoGrid, StatusBadge } from "./staff-shared";
+import { PickupCustomerEditor } from "./customer-details-form";
+import { paymentDisputeSchema } from "@/lib/staff";
+import { pickupIsUnassessed } from "@/lib/admin-operations";
 
 interface VendorChoice {
   userId: string;
@@ -66,9 +69,19 @@ function AdminDetailLoaded({
   const [vendorId, setVendorId] = useState(pickup.assigned_vendor_id ?? "");
   const [paymentStatus, setPaymentStatus] = useState(pickup.payment_status);
   const [paymentReference, setPaymentReference] = useState(pickup.payment_reference ?? "");
+  const [paymentPreference, setPaymentPreference] = useState(pickup.payment);
   const [disputeStatus, setDisputeStatus] = useState(pickup.dispute_status);
   const [disputeNotes, setDisputeNotes] = useState(pickup.dispute_notes ?? "");
   const [busy, setBusy] = useState("");
+  const savePaymentFn = useServerFn(managePaymentDispute);
+  const queryClient = useQueryClient();
+  const paymentMutation = useMutation({ mutationFn: savePaymentFn, onSuccess: async () => {
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ["admin-dashboard"] }),
+      queryClient.invalidateQueries({ queryKey: ["admin-pickup", pickup.id] }),
+    ]);
+    toast.success("Payment and dispute details saved. This records details only; no money is sent.");
+  }, onError: (error) => toast.error(error.message) });
   const assignedName = vendors.find(
     (vendor) => vendor.userId === pickup.assigned_vendor_id,
   )?.username;
@@ -94,21 +107,11 @@ function AdminDetailLoaded({
       },
       "Pickup assigned.",
     );
-  const savePayment = () =>
-    run(
-      "payment",
-      () =>
-        managePaymentDispute({
-          data: {
-            pickupId: pickup.id,
-            paymentStatus: paymentStatus as never,
-            paymentReference,
-            disputeStatus: disputeStatus as never,
-            disputeNotes,
-          },
-        }),
-      "Payment and dispute details saved.",
-    );
+  const savePayment = () => {
+    const parsed = paymentDisputeSchema.safeParse({ pickupId: pickup.id, paymentStatus, paymentReference, paymentPreference, disputeStatus, disputeNotes });
+    if (!parsed.success) { toast.error(parsed.error.issues[0]?.message ?? "Check payment details."); return; }
+    paymentMutation.mutate({ data: parsed.data });
+  };
 
   return (
     <div className="staff-detail-stack">
@@ -165,7 +168,7 @@ function AdminDetailLoaded({
             </div>
             <div>
               <dt>Original estimate</dt>
-              <dd>{money(pickup.estimated_price)}</dd>
+              <dd>{pickupIsUnassessed(pickup) ? "Not assessed" : money(pickup.estimated_price)}</dd>
             </div>
             <div>
               <dt>Assigned vendor</dt>
@@ -210,6 +213,8 @@ function AdminDetailLoaded({
           )}
         </section>
       </div>
+
+      <PickupCustomerEditor pickupId={pickup.id} initial={{ name: pickup.name, mobile: pickup.mobile, address: pickup.address, pincode: pickup.pincode }} />
 
       <section className="staff-panel">
         <div className="staff-section-heading">
@@ -291,7 +296,10 @@ function AdminDetailLoaded({
 
       <section className="staff-panel">
         <h3>Payment and dispute management</h3>
+        <p className="staff-muted">Record or correct payment details here. Saving does not send money. Final price and commission remain vendor-controlled.</p>
+        <p className="staff-muted">Recorded paid at: {formatStaffDate(pickup.paid_at)}</p>
         <div className="staff-form-grid">
+          <div><Label htmlFor="admin-payment-preference">Payment preference</Label><select id="admin-payment-preference" value={paymentPreference} onChange={(event) => setPaymentPreference(event.target.value)}>{["Instant UPI", "IMPS Bank Transfer", "Cash on Pickup"].map((value) => <option key={value}>{value}</option>)}</select></div>
           <div>
             <Label htmlFor="payment-status">Payment status</Label>
             <select
@@ -337,9 +345,12 @@ function AdminDetailLoaded({
           value={disputeNotes}
           onChange={(event) => setDisputeNotes(event.target.value)}
         />
-        <Button className="mt-4" onClick={savePayment} disabled={busy !== ""}>
+        <Button className="mt-4" onClick={savePayment} disabled={busy !== "" || paymentMutation.isPending}>
           <MailWarning /> Save payment and dispute
         </Button>
+        <Button variant="ghost" className="mt-4" disabled={paymentMutation.isPending} onClick={() => {
+          if (window.confirm("Clear the current payment reference and return status to pending? History and disputes are retained. Click Save payment and dispute to confirm the change.")) { setPaymentStatus("pending"); setPaymentReference(""); }
+        }}>Clear payment details</Button>
       </section>
 
       <section className="staff-panel">

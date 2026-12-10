@@ -1,4 +1,10 @@
 # CellZ
+## Customer and payment controls
+- [x] Add Master Admin customer-detail editing and payment preference/reference/status correction and clear controls
+- [x] Add contact-only customers and optional unassessed manual pickups
+- [x] Add reversible archiving while preserving pickup/payment history and restoration
+- [x] Verify creation, contact/pickup editing, payment save/clear, archive/history/restore, refresh, 320px/390px layouts and 26 regression tests; synthetic records removed
+
 ## Current interface refinements
 - [x] Fix Sell by brand icons; verified tiles and brand navigation at 320px, 390px and 1280px
 - [x] Upgrade admin navigation, dashboard presentation and narrow-phone layout

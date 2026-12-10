@@ -86,6 +86,7 @@ export const paymentDisputeSchema = z.object({
   paymentReference: z.string().trim().max(100),
   disputeStatus: z.enum(["none", "open", "resolved", "rejected"]),
   disputeNotes: z.string().trim().max(2000),
+  paymentPreference: z.enum(["Instant UPI", "IMPS Bank Transfer", "Cash on Pickup"]).optional(),
 });
 
 export const pickupStatusLabels: Record<string, string> = {

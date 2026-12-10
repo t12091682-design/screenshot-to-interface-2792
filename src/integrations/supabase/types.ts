@@ -14,6 +14,40 @@ export type Database = {
   }
   public: {
     Tables: {
+      customers: {
+        Row: {
+          address: string
+          archived_at: string | null
+          created_at: string
+          id: string
+          mobile: string
+          name: string
+          pincode: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string
+          archived_at?: string | null
+          created_at?: string
+          id?: string
+          mobile: string
+          name: string
+          pincode?: string
+          updated_at?: string
+        }
+        Update: {
+          address?: string
+          archived_at?: string | null
+          created_at?: string
+          id?: string
+          mobile?: string
+          name?: string
+          pincode?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       inspection_photos: {
         Row: {
           content_type: string
@@ -199,6 +233,7 @@ export type Database = {
           completed_by_username: string | null
           condition: NonNullable<Json>
           created_at: string
+          customer_id: string | null
           device: string
           device_id: string
           dispute_notes: string | null
@@ -235,6 +270,7 @@ export type Database = {
           completed_by_username?: string | null
           condition: NonNullable<Json>
           created_at?: string
+          customer_id?: string | null
           device: string
           device_id: string
           dispute_notes?: string | null
@@ -270,6 +306,7 @@ export type Database = {
           completed_by_username?: string | null
           condition?: NonNullable<Json>
           created_at?: string
+          customer_id?: string | null
           device?: string
           device_id?: string
           dispute_notes?: string | null
@@ -313,6 +350,13 @@ export type Database = {
             columns: ["completed_by"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pickup_requests_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
             referencedColumns: ["id"]
           },
         ]

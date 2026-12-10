@@ -35,7 +35,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { AdminPickupDetail } from "@/components/sellmyphone/admin-pickup";
 import { StatusBadge, formatStaffDate } from "@/components/sellmyphone/staff-shared";
-import { matchesOperationsFilters } from "@/lib/admin-operations";
+import { matchesOperationsFilters, pickupIsUnassessed } from "@/lib/admin-operations";
+import { AdminCustomers } from "@/components/sellmyphone/admin-customers";
 
 export const Route = createFileRoute("/_authenticated/staff/admin")({
   beforeLoad: async () => {
@@ -123,10 +124,6 @@ function AdminDashboard() {
   const visibleVendors = vendors.filter(
     (vendor) => !query || vendor.username.toLowerCase().includes(query),
   );
-  const customers = Array.from(pickupsGroupedByCustomer(data.pickups).values()).filter(
-    (customer) =>
-      !query || customer.name.toLowerCase().includes(query) || customer.mobile.includes(query),
-  );
   const openDetail = (id: string) => setSelectedPickup(id);
   const refresh = async () => {
     await dashboard.refetch();
@@ -207,7 +204,7 @@ function AdminDashboard() {
           pickup.device,
           inspection?.imei,
           inspection?.imei2,
-          pickup.estimated_price,
+          pickupIsUnassessed(pickup) ? "Not assessed" : pickup.estimated_price,
           pickup.purchase_price,
           pickup.commission_amount,
           pickup.status,
@@ -517,35 +514,7 @@ function AdminDashboard() {
       )}
 
       {tab === "customers" && (
-        <section className="staff-panel">
-          <h2>Customers</h2>
-          <div className="staff-table-wrap">
-            <table className="staff-table">
-              <thead>
-                <tr>
-                  <th>Customer</th>
-                  <th>Mobile</th>
-                  <th>Requests</th>
-                  <th>Latest device</th>
-                  <th>Latest request</th>
-                </tr>
-              </thead>
-              <tbody>
-                {customers.map((customer) => (
-                  <tr key={customer.mobile}>
-                    <td>{customer.name}</td>
-                    <td>
-                      <a href={`tel:+91${customer.mobile}`}>+91 {customer.mobile}</a>
-                    </td>
-                    <td>{customer.requests.length}</td>
-                    <td>{customer.requests[0]?.device}</td>
-                    <td>{formatStaffDate(customer.requests[0]?.created_at ?? null)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
+        <AdminCustomers customers={data.customers} pickups={data.pickups} search={query} onOpen={openDetail} />
       )}
 
       {tab === "payments" && (
@@ -925,17 +894,3 @@ function PickupTable({
   );
 }
 
-function pickupsGroupedByCustomer(pickups: Pickup[]) {
-  const map = new Map<string, { name: string; mobile: string; requests: Pickup[] }>();
-  for (const pickup of pickups) {
-    const current = map.get(pickup.mobile) ?? {
-      name: pickup.name,
-      mobile: pickup.mobile,
-      requests: [],
-    };
-    current.name = pickup.name;
-    current.requests.push(pickup);
-    map.set(pickup.mobile, current);
-  }
-  return map;
-}

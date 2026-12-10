@@ -6,6 +6,11 @@ type OperationsPickup = {
   dispute_status: string;
 };
 
+export function pickupIsUnassessed(pickup: { condition: unknown; assessment: unknown }) {
+  return pickup.assessment === null && typeof pickup.condition === "object" && pickup.condition !== null &&
+    "assessmentPending" in pickup.condition && pickup.condition.assessmentPending === true;
+}
+
 export function matchesOperationsFilters(
   pickup: OperationsPickup,
   filters: { status: string; vendor: string; payment: string },

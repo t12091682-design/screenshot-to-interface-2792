@@ -16,6 +16,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { toast } from "sonner";
+import { pickupIsUnassessed } from "@/lib/admin-operations";
 import {
   inspectionEvidenceErrors,
   reviewInspectionSchema,
@@ -286,7 +287,7 @@ function VendorInspection({
             </div>
             <div>
               <dt>Customer estimate</dt>
-              <dd>{money(pickup.estimated_price)}</dd>
+              <dd>{pickupIsUnassessed(pickup) ? "Not assessed" : money(pickup.estimated_price)}</dd>
             </div>
             <div>
               <dt>Payment preference</dt>
