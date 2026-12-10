@@ -1,4 +1,8 @@
 # CellZ
+## Scenic phone-search presentation
+- [x] Unify search, scenic backdrop and a realistic phone with layered scroll motion
+- [x] Verify search, model navigation, reversible motion and pause at 320px/390px/1140px/1280px; reduced motion uses a static still
+
 ## Scroll-linked device presentation
 - [x] Add reversible compact-to-large scroll animation with a short sticky device scene
 - [x] Verify scroll growth/reversal at 320px/390px/1141px/1280px and static reduced-motion fallback; playback controls retained

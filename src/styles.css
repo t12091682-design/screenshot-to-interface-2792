@@ -3332,3 +3332,75 @@ button, a, label, summary { font-weight: 700; }
 @media (max-width: 640px) and (prefers-reduced-motion: reduce) {
   .device-scroll-sticky .editorial-device-stage { height: 250px; }
 }
+
+/* A unified scenic search scene with a dimensional phone, not a separate film box. */
+:root {
+  --scenic-sky: oklch(0.9 0.024 255);
+  --scenic-peach: oklch(0.94 0.029 65);
+  --scenic-letter: oklch(0.99 0.003 85);
+  --phone-metal: oklch(0.65 0.009 265);
+  --phone-edge: oklch(0.19 0.006 265);
+  --phone-highlight: oklch(0.93 0.004 265);
+  --scenic-shadow: oklch(0.22 0.025 250 / 0.25);
+}
+.apple-hero.scenic-search-hero { padding: 0; height: calc(max(820px, 100svh - 125px) + 300px); min-height: 0; background: var(--scenic-sky); position: relative; }
+.scenic-search-sticky { position: sticky; top: 125px; height: max(820px, calc(100svh - 125px)); overflow: clip; isolation: isolate; background: linear-gradient(180deg, var(--scenic-sky), var(--scenic-peach)); }
+.scenic-landscape { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.scenic-landscape img { width: 100%; height: calc(100% + 70px); object-fit: cover; object-position: center 58%; }
+.scenic-landscape::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in oklch, var(--scenic-sky) 70%, transparent), color-mix(in oklch, var(--scenic-peach) 65%, transparent) 38%, transparent 66%); }
+.cellz-editorial-hero .scenic-search-copy { position: relative; z-index: 5; padding-top: 35px; }
+.scenic-search-hero .apple-hero-kicker { color: var(--editorial-ink); font-size: 9px; }
+.scenic-search-hero h1 { font-size: clamp(46px, 5.7vw, 78px); line-height: 1.02; margin: 17px 0 15px; }
+.scenic-search-hero h1 span { color: var(--editorial-ink); }
+.scenic-search-hero .apple-hero-sub { color: var(--editorial-ink); font-size: 15px; }
+.scenic-search-hero .apple-hero-search { margin-top: 20px; max-width: 470px; }
+.scenic-search-hero .search-field { min-height: 58px; border-radius: 16px; background: var(--background); box-shadow: 0 10px 35px var(--scenic-shadow); }
+.scenic-search-hero .apple-hero-links { margin-top: 16px; }
+.scenic-phone-composition { position: relative; height: 460px; margin-top: 30px; display: flex; justify-content: center; }
+.scenic-back-word { position: absolute; top: 145px; left: 0; width: 100%; text-align: center; font-size: clamp(90px, 15.5vw, 230px); font-weight: 800; letter-spacing: -0.075em; line-height: 1; white-space: nowrap; color: var(--scenic-letter); }
+.scenic-phone { position: relative; width: 244px; height: 475px; padding: 7px; border-radius: 43px; background: linear-gradient(120deg, var(--phone-highlight), var(--phone-metal) 35%, var(--phone-edge) 65%, var(--phone-highlight)); box-shadow: 0 30px 65px var(--scenic-shadow), inset 0 0 0 1px var(--phone-highlight); transform-origin: center 70%; }
+.scenic-phone::before, .scenic-phone::after { content: ""; position: absolute; width: 3px; background: var(--phone-metal); border-radius: 3px; }
+.scenic-phone::before { left: -2px; top: 95px; height: 55px; }
+.scenic-phone::after { right: -2px; top: 115px; height: 65px; }
+.scenic-phone-screen { height: 100%; border: 5px solid var(--phone-edge); border-radius: 36px; position: relative; overflow: hidden; background: var(--editorial-paper); }
+.scenic-phone-island { position: absolute; width: 72px; height: 20px; border-radius: 20px; top: 9px; left: 50%; transform: translateX(-50%); background: var(--phone-edge); z-index: 4; }
+.scenic-phone-heading { position: relative; z-index: 2; padding: 63px 12px 0; text-align: center; color: var(--editorial-ink); }
+.scenic-phone-heading span { font-size: 8px; font-weight: 600; }
+.scenic-phone-heading strong { display: block; font-size: 29px; font-weight: 800; letter-spacing: -0.065em; margin-top: 9px; }
+.scenic-phone-screen .hero-device-background { position: absolute; inset: 150px -58px 70px; width: auto; height: auto; margin: 0; }
+.scenic-phone-screen .hero-device-background video, .scenic-phone-screen .hero-device-background img { width: 340px; height: 230px; max-width: none; bottom: 0; object-fit: contain; }
+.scenic-phone-screen .hero-device-background::after { display: none; }
+.scenic-phone-screen .hero-video-control { width: 34px; height: 34px; bottom: 48px; right: 14px; border-radius: 50%; }
+.scenic-phone-screen .hero-video-control svg { width: 13px; }
+.scenic-phone-footer { position: absolute; bottom: 14px; width: 100%; text-align: center; color: var(--editorial-soft); }
+.scenic-phone-footer span { font-size: 6px; letter-spacing: 0.08em; }
+.scenic-phone-footer div { width: 65px; height: 4px; border-radius: 5px; margin: 15px auto 0; background: var(--phone-edge); }
+.scenic-scroll-note { position: absolute; bottom: 0; left: 35px; display: flex; align-items: center; gap: 8px; font-size: 8px; letter-spacing: 0.12em; color: var(--scenic-letter); }
+@media (max-width: 800px) { .scenic-search-sticky { top: 86px; } }
+@media (max-width: 640px) {
+  .apple-hero.scenic-search-hero { height: 125svh; min-height: 940px; max-height: 1200px; }
+  .scenic-search-sticky { top: 76px; height: 710px; }
+  .cellz-editorial-hero .scenic-search-copy { padding-top: 32px; width: calc(100% - 36px); }
+  .scenic-search-hero .apple-hero-kicker { font-size: 7px; letter-spacing: 0.1em; }
+  .scenic-search-hero h1 { font-size: clamp(37px, 10.2vw, 60px); margin-block: 18px 14px; }
+  .scenic-search-hero .apple-hero-sub { font-size: 12px; max-width: 290px; }
+  .scenic-search-hero .apple-hero-search { margin-top: 22px; }
+  .scenic-search-hero .search-field { min-height: 54px; border-radius: 13px; }
+  .scenic-search-hero .search-field input { font-size: 13px; }
+  .scenic-search-hero .apple-hero-links { font-size: 11px; gap: 24px; }
+  .scenic-phone-composition { margin-top: 30px; height: 360px; }
+  .scenic-phone { width: 190px; height: 368px; border-radius: 34px; padding: 5px; }
+  .scenic-phone-screen { border-radius: 29px; border-width: 4px; }
+  .scenic-phone-heading { padding-top: 51px; }
+  .scenic-phone-heading strong { font-size: 24px; }
+  .scenic-phone-screen .hero-device-background { inset: 115px -50px 60px; }
+  .scenic-phone-screen .hero-device-background video, .scenic-phone-screen .hero-device-background img { width: 280px; height: 190px; }
+  .scenic-back-word { font-size: 22vw; top: 140px; }
+  .scenic-scroll-note { left: 18px; bottom: -24px; font-size: 7px; }
+  .scenic-landscape img { object-position: 62% center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .apple-hero.scenic-search-hero { height: auto; min-height: 0; }
+  .scenic-search-sticky { position: relative; top: auto; }
+  .scenic-scroll-note { display: none; }
+}
