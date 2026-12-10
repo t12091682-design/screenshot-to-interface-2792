@@ -3254,6 +3254,7 @@ button, a, label, summary { font-weight: 700; }
 .editorial-end-word { display: block; font-size: clamp(100px, 23vw, 300px); font-weight: 800; letter-spacing: -0.075em; line-height: 0.85; margin-top: 55px; color: color-mix(in oklch, var(--editorial-ink) 13%, transparent); }
 @media (max-width: 800px) {
   .editorial-header .nav-row { display: none; }
+  .editorial-header .mobile-nav { display: flex; align-items: center; }
   .editorial-mission-copy { gap: 30px; }
   .editorial-faq { gap: 30px; }
   .editorial-benefit-card { padding: 22px; }
