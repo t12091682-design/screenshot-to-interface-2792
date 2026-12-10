@@ -2,9 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import cluster from "@/assets/hero-phones.png.asset.json";
-import deviceLoop from "@/assets/phones-loop.mp4.asset.json";
 import coast from "@/assets/cellz-coastal-scene.webp.asset.json";
+import livingCoast from "@/assets/cellz-living-coast.mp4.asset.json";
 import { DeviceSearch } from "./search";
 import { useHomeMotion } from "./home-motion";
 import { HeroVideo } from "./hero-video";
@@ -20,6 +19,8 @@ export function HomeHero() {
   const phoneRotate = useTransform(progress, [0, 1], [-7, 0]);
   const landscapeY = useTransform(progress, [0, 1], [0, -45]);
   const wordX = useTransform(progress, [0, 1], [35, -35]);
+  const logoY = useTransform(progress, [0, 1], [12, -12]);
+  const logoRotate = useTransform(progress, [0, 1], [-12, 8]);
   const fade = (delay: number) => ({
     initial: { opacity: reduced ? 1 : 0, y: reduced ? 0 : 20 },
     animate: { opacity: 1, y: 0 },
@@ -28,9 +29,9 @@ export function HomeHero() {
   return (
     <section ref={sceneRef} className="hero-smp apple-hero cellz-editorial-hero scenic-search-hero" id="home-hero">
       <div className="scenic-search-sticky">
-        <div className="scenic-landscape" aria-hidden="true">
-          <motion.img src={coast.url} alt="" width={1792} height={1008} fetchPriority="high" style={{ y: reduced ? 0 : landscapeY }} />
-        </div>
+        <motion.div className="scenic-living-backdrop" style={{ y: reduced ? 0 : landscapeY }}>
+          <HeroVideo src={livingCoast.url} poster={coast.url} reduced={Boolean(reduced)} subject="nature" />
+        </motion.div>
         <div className="container-smp apple-hero-copy scenic-search-copy">
           <motion.p className="apple-hero-kicker" {...fade(0)}>LESS IN YOUR DRAWER. MORE IN YOUR LIFE.</motion.p>
           <motion.h1 {...fade(0.08)}>Your old phone.<br /><span>A whole new story.</span></motion.h1>
@@ -46,8 +47,13 @@ export function HomeHero() {
           <motion.div className="scenic-phone" data-testid="scroll-device-frame" style={{ scale: reduced ? 1 : phoneScale, rotate: reduced ? 0 : phoneRotate }}>
             <div className="scenic-phone-screen">
               <div className="scenic-phone-island" aria-hidden="true" />
-              <div className="scenic-phone-heading"><span>Meet your next chapter.</span><strong>Hello, again.</strong></div>
-              <HeroVideo src={deviceLoop.url} poster={cluster.url} reduced={Boolean(reduced)} />
+              <div className="scenic-phone-heading"><span>OLD TECH. NEW ENERGY.</span><strong>Make your next move.</strong></div>
+              <motion.div className="phone-cellz-lockup" role="img" aria-label="CellZ — a second life for tech" style={{ y: reduced ? 0 : logoY }}>
+                <span className="phone-cellz-orbit" aria-hidden="true" />
+                <span className="phone-cellz-word" aria-hidden="true">Cell<motion.span style={{ rotate: reduced ? 0 : logoRotate }}>Z</motion.span></span>
+                <span className="phone-cellz-tag">LESS WASTE. MORE WHAT’S NEXT.</span>
+                <span className="phone-cellz-sticker" aria-hidden="true">NEXT CHAPTER ↗</span>
+              </motion.div>
               <div className="scenic-phone-footer"><span>CELLZ / A SECOND LIFE FOR TECH</span><div aria-hidden="true" /></div>
             </div>
           </motion.div>

@@ -8,11 +8,13 @@ export function HeroVideo({
   poster,
   reduced,
   mediaStyle,
+  subject = "device",
 }: {
   src: string;
   poster: string;
   reduced: boolean;
   mediaStyle?: MotionStyle;
+  subject?: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(false);
@@ -84,8 +86,8 @@ export function HeroVideo({
           className="hero-video-control"
           variant="outline"
           size="icon"
-          aria-label={playing ? "Pause device animation" : "Play device animation"}
-          title={playing ? "Pause device animation" : "Play device animation"}
+          aria-label={`${playing ? "Pause" : "Play"} ${subject} animation`}
+          title={`${playing ? "Pause" : "Play"} ${subject} animation`}
           onClick={() => {
             setPaused(playing);
             if (!playing) void ref.current?.play().catch(() => setPlaying(false));

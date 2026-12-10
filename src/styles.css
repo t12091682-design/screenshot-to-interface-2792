@@ -2,6 +2,7 @@
 @import "tw-animate-css";
 @import "@fontsource-variable/manrope";
 @import "@fontsource-variable/source-sans-3";
+@import "@fontsource-variable/playfair-display";
 @source "../src";
 @custom-variant dark (&:is(.dark *));
 @theme inline {
@@ -3404,3 +3405,49 @@ button, a, label, summary { font-weight: 700; }
   .scenic-search-sticky { position: relative; top: auto; }
   .scenic-scroll-note { display: none; }
 }
+
+/* Reference serif is intentionally limited to public editorial headlines. */
+:root { --font-editorial: "Playfair Display Variable", Georgia, serif; }
+.scenic-search-hero h1 { font-family: var(--font-editorial); font-weight: 700; letter-spacing: -0.065em; font-size: clamp(48px, 6.5vw, 90px); line-height: 0.98; }
+.scenic-search-hero .scenic-back-word { font-family: var(--font-display); }
+.phone-cellz-lockup { position: absolute; inset: 160px 0 70px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--editorial-ink); }
+.phone-cellz-word { position: relative; z-index: 1; font-family: var(--font-display); font-size: 65px; font-weight: 850; letter-spacing: -0.09em; line-height: 1; }
+.phone-cellz-word > span { display: inline-block; color: var(--brand-cellz); transform-origin: center; }
+.phone-cellz-orbit { position: absolute; width: 175px; height: 175px; border-radius: 50%; border: 1px solid var(--editorial-line); transform: rotate(-25deg) scaleY(0.65); }
+.phone-cellz-tag { margin-top: 18px; font-size: 6px; font-weight: 700; letter-spacing: 0.12em; }
+.phone-cellz-sticker { background: var(--brand-cellz); color: var(--primary-foreground); border-radius: 6px; font-size: 7px; font-weight: 750; padding: 8px 12px; margin-top: 24px; transform: rotate(-6deg); }
+.scenic-living-backdrop { position: absolute; inset: 0; z-index: -2; }
+.scenic-living-backdrop .hero-device-background { inset: 0; width: 100%; height: 100%; margin: 0; }
+.scenic-living-backdrop .hero-device-background video, .scenic-living-backdrop .hero-device-background img { width: 100%; height: calc(100% + 70px); max-width: none; object-fit: cover; object-position: center 58%; bottom: -40px; mix-blend-mode: normal; }
+.scenic-living-backdrop .hero-device-background::after { background: linear-gradient(180deg, color-mix(in oklch, var(--scenic-sky) 75%, transparent), color-mix(in oklch, var(--scenic-peach) 85%, transparent) 45%, transparent 70%); }
+.scenic-search-sticky > .hero-video-control { z-index: 6; bottom: 18px; right: 22px; border-radius: 50%; }
+.editorial-scroll-story { overflow: clip; padding-block: 40px; border-block: 1px solid var(--editorial-line); }
+.editorial-scroll-story-word { display: block; width: max-content; font-family: var(--font-editorial); font-size: clamp(48px, 9vw, 125px); font-weight: 600; letter-spacing: -0.065em; color: var(--editorial-ink); line-height: 1.2; }
+.editorial-scroll-story-word span { color: var(--editorial-soft); }
+.cellz-editorial-home .editorial-benefit-card, .cellz-editorial-home .step-item { transition: box-shadow 250ms; }
+@media (max-width:640px) {
+ .scenic-search-hero h1 { font-size: clamp(40px, 10.5vw, 66px); line-height: 1.03; }
+ .phone-cellz-lockup { inset: 125px 0 60px; }
+ .phone-cellz-word { font-size: 54px; }
+ .phone-cellz-orbit { width: 145px; height: 145px; }
+ .phone-cellz-sticker { margin-top: 18px; }
+ .scenic-living-backdrop .hero-device-background video, .scenic-living-backdrop .hero-device-background img { object-position: 62% center; }
+ .scenic-search-sticky > .hero-video-control { bottom: 14px; right: 16px; }
+ .editorial-scroll-story { padding-block: 26px; }
+}
+
+.scenic-phone-heading strong { font-size: 21px; line-height: 1.15; letter-spacing: -0.045em; max-width: 180px; margin-inline: auto; }
+@media(max-width:640px) { .scenic-phone-heading strong { font-size: 18px; max-width: 145px; } }
+.cellz-editorial-home .editorial-benefit-card > div:first-child { margin-bottom: 42px; }
+@media(max-width:640px) { .cellz-editorial-home .editorial-benefit-card > div:first-child { margin-bottom: 24px; } }
+
+.scenic-living-backdrop { z-index: -1; }
+.scenic-living-backdrop .hero-device-background video, .scenic-living-backdrop .hero-device-background img { object-position: 70% center; }
+.scenic-living-backdrop .hero-video-control { z-index: 6; bottom: 32px; right: 22px; border-radius: 50%; pointer-events: auto; }
+.scenic-living-backdrop { pointer-events: none; }
+@media(max-width:640px) { .scenic-living-backdrop .hero-video-control { bottom: 22px; right: 16px; } }
+
+.scenic-living-backdrop { z-index: 1; }
+.scenic-phone-composition { z-index: 2; pointer-events: none; }
+
+.scenic-living-backdrop .hero-video-control { top: 52%; bottom: auto; width: 44px; height: 44px; }

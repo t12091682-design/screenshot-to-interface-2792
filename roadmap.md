@@ -1,4 +1,9 @@
 # CellZ
+## Living coastal homepage
+- [x] Match the reference Playfair Display headline typography and animate CellZ inside the phone
+- [x] Generate and add a five-second nature backdrop with moving water, birds, small deer and flowers
+- [x] Add lower-page scroll lettering, card interactions, city/FAQ entrances; verify search, scroll motion, nature pause/resume and reduced motion at 320px/390px/1139px/1280px; 99 tests passed
+
 ## Scenic phone-search presentation
 - [x] Unify search, scenic backdrop and a realistic phone with layered scroll motion
 - [x] Verify search, model navigation, reversible motion and pause at 320px/390px/1140px/1280px; reduced motion uses a static still

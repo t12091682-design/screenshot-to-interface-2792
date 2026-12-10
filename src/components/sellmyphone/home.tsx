@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Zap, Truck, Leaf, IndianRupee, LockKeyhole, Check } from "lucide-react";
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useRef, useState } from "react";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useHomeMotion } from "./home-motion";
 import { Reveal } from "./motion";
@@ -45,7 +45,7 @@ export const faqs = [
   },
 ];
 export function HowSteps() {
-  const { reveal, stagger } = useHomeMotion();
+  const { reduced, reveal, stagger } = useHomeMotion();
   return (
     <motion.div
       className="steps-grid"
@@ -55,7 +55,7 @@ export function HowSteps() {
       variants={stagger}
     >
       {steps.map((s, i) => (
-        <motion.div className="step-item" key={s.title} variants={reveal}>
+        <motion.div className="step-item" key={s.title} variants={reveal} whileHover={{ y: reduced ? 0 : -6 }} whileTap={{ scale: reduced ? 1 : 0.99 }}>
           <span className="step-number">0{i + 1}</span>
           <div>
             <h3>{s.title}</h3>
@@ -110,7 +110,16 @@ export function PincodeChecker() {
     </div>
   );
 }
+function ScrollStory() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { reduced } = useHomeMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const progress = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
+  const x = useTransform(progress, [0, 1], [30, -160]);
+  return <div ref={ref} className="editorial-scroll-story" aria-label="Old tech. New energy."><motion.span className="editorial-scroll-story-word" aria-hidden="true" style={{ x: reduced ? 0 : x }}>Old tech. <span>New energy.</span> Old tech. <span>New energy.</span></motion.span></div>;
+}
 export function Home() {
+  const { reduced } = useHomeMotion();
   return (
     <div className="cellz-editorial-home">
       <HomeHero />
@@ -139,6 +148,7 @@ export function Home() {
       </Reveal>
       <BrandDiscovery />
       <PopularDevices />
+      <ScrollStory />
       <section className="section-smp editorial-process-band">
         <div className="container-smp">
           <Reveal>
@@ -201,7 +211,7 @@ export function Home() {
             },
           ].map(({ Icon, title, text, label }, i) => (
             <Reveal key={title} delay={i * 0.06} className="editorial-benefit-card">
-              <Icon size={28} aria-hidden="true" />
+              <motion.div whileHover={{ rotate: reduced ? 0 : -10, scale: reduced ? 1 : 1.08 }}><Icon size={28} aria-hidden="true" /></motion.div>
               <span>{label}</span>
               <h3>{title}</h3>
               <p>{text}</p>
@@ -223,16 +233,16 @@ export function Home() {
         </Reveal>
         <div className="choices mb-6">
           {cities.map((city) => (
-            <span className="editorial-city" key={city}>
+            <motion.span className="editorial-city" key={city} initial={{ opacity: reduced ? 1 : 0, y: reduced ? 0 : 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
               {city}
               <Check size={12} aria-hidden="true" />
-            </span>
+            </motion.span>
           ))}
         </div>
         <PincodeChecker />
       </section>
       <section className="section-smp container-smp editorial-faq">
-        <div>
+        <Reveal>
           <div className="section-kicker">A FEW GOOD QUESTIONS</div>
           <h2>
             Before you
@@ -243,8 +253,8 @@ export function Home() {
           <Link to="/info/$page" params={{ page: "contact-us" }} className="editorial-text-link">
             Talk to CellZ <ArrowRight size={17} />
           </Link>
-        </div>
-        <div className="faq-smp">
+        </Reveal>
+        <Reveal className="faq-smp" delay={0.08}>
           {faqs.map((f) => (
             <details key={f.q}>
               <summary>
@@ -254,7 +264,7 @@ export function Home() {
               <p className="mt-3">{f.a}</p>
             </details>
           ))}
-        </div>
+        </Reveal>
       </section>
       <Reveal className="container-smp editorial-final-cta">
         <span className="section-kicker">YOUR NEXT CHAPTER STARTS HERE</span>
