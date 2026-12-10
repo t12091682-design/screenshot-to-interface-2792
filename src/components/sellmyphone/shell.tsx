@@ -11,7 +11,7 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { categories, cities, devices } from "@/data/devices";
 import { DeviceSearch } from "./search";
@@ -20,6 +20,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import { BrandMark } from "./brand-mark";
 import { CellZLogo } from "./cellz-logo";
 import { ContactLinks } from "./contact-links";
+import { ScrollProgress } from "./motion";
 export function Wordmark() {
   return (
     <Link to="/" className="wordmark" aria-label="CellZ home">
@@ -63,6 +64,7 @@ export function Header() {
   }, [pathname]);
   return (
     <>
+      <ScrollProgress />
       <div className="top-strip">
         A better home for your old device. A better price for you.{" "}
         <span className="ml-3 inline-flex items-center gap-1">
@@ -71,7 +73,7 @@ export function Header() {
       </div>
       <header
         ref={headerRef}
-        className={`main-header premium-header ${pathname === "/" ? "editorial-header" : ""} ${scrolled ? "header-scrolled" : ""}`}
+        className={`main-header premium-header editorial-header ${scrolled ? "header-scrolled" : ""}`}
       >
         <div className="container-smp header-main">
           <Wordmark />
@@ -191,24 +193,34 @@ export function Header() {
             Your device. Your data. Always safe.
           </span>
         </div>
-        {menu && (
-          <nav id="mobile-menu" aria-label="Mobile menu" className="container-smp mobile-menu">
-            {categories.map((c) => (
-              <Link
-                key={c.id}
-                to="/sell/$category"
-                params={{ category: c.id }}
-                onClick={() => setMenu(false)}
-              >
-                {c.label}
+        <AnimatePresence initial={false}>
+          {menu && (
+            <motion.nav
+              id="mobile-menu"
+              aria-label="Mobile menu"
+              className="container-smp mobile-menu"
+              initial={{ opacity: reduced ? 1 : 0, y: reduced ? 0 : -8, scale: reduced ? 1 : 0.99 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: reduced ? 1 : 0, y: reduced ? 0 : -6, scale: reduced ? 1 : 0.99 }}
+              transition={{ duration: reduced ? 0 : 0.22 }}
+            >
+              {categories.map((c) => (
+                <Link
+                  key={c.id}
+                  to="/sell/$category"
+                  params={{ category: c.id }}
+                  onClick={() => setMenu(false)}
+                >
+                  {c.label}
+                </Link>
+              ))}
+              <Link to="/how-it-works" onClick={() => setMenu(false)}>
+                How It Works
               </Link>
-            ))}
-            <Link to="/how-it-works" onClick={() => setMenu(false)}>
-              How It Works
-            </Link>
-            <a href="tel:+917065727170">Quick Call</a>
-          </nav>
-        )}
+              <a href="tel:+917065727170">Quick Call</a>
+            </motion.nav>
+          )}
+        </AnimatePresence>
       </header>
       {!pathname.startsWith("/sell/") && (
         <nav className="mobile-bottom-nav !grid-cols-3" aria-label="Mobile navigation">

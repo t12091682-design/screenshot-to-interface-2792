@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PincodeChecker } from "@/components/sellmyphone/home";
 import { ContactLinks } from "@/components/sellmyphone/contact-links";
+import { Reveal } from "@/components/sellmyphone/motion";
 const pages: Record<
   string,
   { title: string; description: string; sections: { title: string; text: string }[] }
@@ -131,18 +132,22 @@ function Info() {
   const { page } = Route.useParams();
   const content = pages[page];
   return (
-    <div className="container-smp">
+    <div className="container-smp public-editorial-page">
       <article className="info-page">
-        <div className="section-kicker">CellZ</div>
-        <h1>{content?.title ?? "Page not found"}</h1>
-        {["privacy", "terms", "cookies", "cancellation"].includes(page) && (
-          <span className="eyebrow mt-4">Draft — pending business review</span>
-        )}
-        {content?.sections.map((s) => (
-          <section key={s.title}>
-            <h2>{s.title}</h2>
-            <p>{s.text}</p>
-          </section>
+        <Reveal>
+          <div className="section-kicker">CellZ</div>
+          <h1 className="public-page-title">{content?.title ?? "Page not found"}</h1>
+          {["privacy", "terms", "cookies", "cancellation"].includes(page) && (
+            <span className="eyebrow mt-4">Draft — pending business review</span>
+          )}
+        </Reveal>
+        {content?.sections.map((s, index) => (
+          <Reveal key={s.title} delay={Math.min(index * 0.025, 0.1)}>
+            <section>
+              <h2>{s.title}</h2>
+              <p>{s.text}</p>
+            </section>
+          </Reveal>
         ))}
         {page === "contact-us" && (
           <div className="mt-6">

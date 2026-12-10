@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useHomeMotion } from "./home-motion";
-import { Reveal } from "./motion";
+import { EditorialMarquee, Reveal } from "./motion";
 import { cities, serviceable } from "@/data/devices";
 import { HomeHero } from "./home-hero";
 import { CategoryShortcuts, PopularDevices, BrandDiscovery, OfferBand } from "./discovery";
@@ -124,6 +124,7 @@ export function Home() {
     <div className="cellz-editorial-home">
       <HomeHero />
       <CategoryShortcuts />
+      <EditorialMarquee />
       <Reveal className="container-smp editorial-mission">
         <div className="editorial-section-label">
           <span>01 / THE NEXT CHAPTER</span>

@@ -58,9 +58,9 @@ use the editor.
 - Vendor inspections retain the stored customer assessment without presenting a questionnaire; keep evidence, identifiers, notes and vendor commercial controls independent of questionnaire navigation.
 - Keep model discovery cards photo-and-name only; capacities belong in the selected-device variant panel so mobile browsing stays compact without losing storage selection.
 - Present customer assessment through original conversational copy and illustrative condition previews while preserving stored option values and existing valuation validation.
-- Scope editorial homepage styling and floating navigation to the public homepage; use shared reduced-motion presets and existing device media so staff permissions and selling rules stay independent of presentation.
+- Share editorial styling, floating translucent navigation and scroll-linked selling phrases across public pages; use shared reduced-motion presets and keep staff navigation operational and separate.
 - Drive the homepage device scene with scroll motion values and transform-only springs; keep its sticky duration short and collapse it to a static scene under reduced motion so browsing never requires animation.
 
 - Keep scenic search above decorative layers; use one optimized CDN nature loop with a poster, visible pause control and visibility-aware playback, and a scroll-driven CellZ phone wordmark instead of a second video to limit mobile decoding.
 
-- Scope Playfair Display to the public editorial headline; retain shared sans typography for controls and staff screens so the reference font never reduces operational readability.
+- Scope Playfair Display to public editorial headlines and oversized selling phrases; retain shared sans typography for controls and staff screens so the reference font never reduces operational readability.

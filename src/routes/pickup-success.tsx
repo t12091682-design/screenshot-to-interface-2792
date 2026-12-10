@@ -3,6 +3,7 @@ import { CheckCircle2, Download, ArrowRight, Phone, CalendarDays } from "lucide-
 import { Button } from "@/components/ui/button";
 import { useSellSession, downloadReceipt } from "@/components/sellmyphone/session";
 import { money } from "@/data/devices";
+import { Reveal } from "@/components/sellmyphone/motion";
 
 export const Route = createFileRoute("/pickup-success")({
   validateSearch: (search: Record<string, unknown>): { reference?: string } =>
@@ -30,11 +31,11 @@ function PickupSuccess() {
   const { bookings } = useSellSession();
   const booking = bookings.find((item) => item.id === reference);
   return (
-    <div className="container-smp section-smp">
-      <section className="mx-auto max-w-2xl py-6 sm:py-12">
+    <div className="container-smp section-smp public-editorial-page">
+      <Reveal className="mx-auto max-w-2xl py-6 sm:py-12">
         <CheckCircle2 size={56} strokeWidth={1.5} className="text-primary mb-6" />
         <p className="section-kicker">CellZ pickup</p>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold mt-3 leading-tight">
+        <h1 className="public-page-title mt-3">
           {booking ? "Pickup request received." : "Your pickup request."}
         </h1>
         <p className="text-muted-foreground mt-4 leading-relaxed">
@@ -95,7 +96,7 @@ function PickupSuccess() {
             </a>
           </Button>
         </div>
-      </section>
+      </Reveal>
     </div>
   );
 }

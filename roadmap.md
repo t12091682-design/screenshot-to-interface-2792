@@ -1,4 +1,10 @@
 # CellZ
+## Site-wide editorial motion
+- [x] Add oversized scroll-linked Sell phone/laptop/tablet/watch phrases with original CellZ lines
+- [x] Unify translucent floating navigation and editorial typography across public pages
+- [x] Add lightweight scroll reveals and page-progress motion; verify mobile, desktop and reduced motion
+
+# CellZ
 ## Living coastal homepage
 - [x] Match the reference Playfair Display headline typography and animate CellZ inside the phone
 - [x] Generate and add a five-second nature backdrop with moving water, birds, small deer and flowers

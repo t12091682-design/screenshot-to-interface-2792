@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Valuation } from "@/components/sellmyphone/valuation";
+import { EditorialMarquee } from "@/components/sellmyphone/motion";
 export const Route = createFileRoute("/sell/$category")({
   validateSearch: (
     search: Record<string, unknown>,
@@ -31,12 +32,20 @@ function SellPage() {
   const { category } = Route.useParams();
   const { device, brand, q } = Route.useSearch();
   return (
-    <Valuation
-      key={`${category}-${device ?? ""}-${brand ?? ""}-${q ?? ""}`}
-      category={category}
-      deviceId={device}
-      brandName={brand}
-      query={q}
-    />
+    <div className="public-editorial-page">
+      <Valuation
+        key={`${category}-${device ?? ""}-${brand ?? ""}-${q ?? ""}`}
+        category={category}
+        deviceId={device}
+        brandName={brand}
+        query={q}
+      />
+      <EditorialMarquee
+        compact
+        eyebrow="READY WHEN YOU ARE"
+        phrases={["Sell your phone.", "Sell your laptop.", "Sell your tablet.", "Sell your watch."]}
+        secondLine={["Your device.", "Your price.", "Your next chapter."]}
+      />
+    </div>
   );
 }
