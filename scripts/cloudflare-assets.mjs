@@ -4,8 +4,12 @@ import { readFileSync, readdirSync, existsSync, cpSync, writeFileSync, statSync 
 import { join } from "node:path";
 
 const LOVABLE_SITE = "https://screenshot-to-interface-2792.lovable.app";
-const out = "dist/client";
-if (!existsSync(out)) throw new Error("Run the app build first (dist/client missing)");
+const out = ["dist/client", ".output/public", "dist"].find((d) => existsSync(d));
+if (!out) {
+  console.warn("Cloudflare pictures step skipped: no build output folder found");
+  process.exit(0);
+}
+console.log(`Adding pictures to ${out}`);
 
 const pointers = [];
 const walk = (dir) => {
