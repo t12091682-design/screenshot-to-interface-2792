@@ -35,7 +35,7 @@ export function CategoryShortcuts() {
               to="/sell/$category"
               params={{ category: c.id }}
             >
-              <img src={pictures[c.id].url} alt="" className="shortcut-photo" loading="lazy" />
+              <img src={pictures[c.id].url} alt="" className="shortcut-photo" loading="lazy" width={320} height={240} />
               <span className="shortcut-card-bottom"><span>{c.label}</span><ArrowRight size={16} /></span>
             </Link>
             </Button>

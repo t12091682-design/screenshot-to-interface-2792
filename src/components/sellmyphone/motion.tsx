@@ -1,10 +1,11 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useCellZReducedMotion } from "./home-motion";
 import type { ReactNode } from "react";
 
 export const appleEase = [0.25, 0.1, 0.25, 1] as const;
 
 export function PageTransition({ children, routeKey }: { children: ReactNode; routeKey: string }) {
-  const reduced = useReducedMotion();
+  const reduced = useCellZReducedMotion();
   return (
     <motion.div
       key={routeKey}
@@ -27,7 +28,7 @@ export function Reveal({
   className?: string;
   delay?: number;
 }) {
-  const reduced = useReducedMotion();
+  const reduced = useCellZReducedMotion();
   return (
     <motion.div
       className={className}

@@ -1,4 +1,9 @@
 # CellZ
+## Homie-inspired presentation
+- [x] Refresh homepage with editorial typography, an intentional device stage and spacious storytelling
+- [x] Refine navigation and touch-friendly cards without changing selling or staff rules
+- [x] Verify 320px/390px/918px/1280px layouts, search, FAQs, brand navigation, pause/resume and reduced motion; 99 regression tests passed
+
 ## Customer and payment controls
 - [x] Add Master Admin customer-detail editing and payment preference/reference/status correction and clear controls
 - [x] Add contact-only customers and optional unassessed manual pickups

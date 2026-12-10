@@ -1,21 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import {
-  ArrowRight,
-  ShieldCheck,
-  Zap,
-  Truck,
-  BadgeCheck,
-  Leaf,
-  IndianRupee,
-  LockKeyhole,
-  Check,
-  Smartphone,
-} from "lucide-react";
+import { ArrowRight, Zap, Truck, Leaf, IndianRupee, LockKeyhole, Check } from "lucide-react";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useHomeMotion } from "./home-motion";
-import { brands, cities, serviceable } from "@/data/devices";
+import { Reveal } from "./motion";
+import { cities, serviceable } from "@/data/devices";
 import { HomeHero } from "./home-hero";
 import { CategoryShortcuts, PopularDevices, BrandDiscovery, OfferBand } from "./discovery";
 export const steps = [
@@ -122,226 +112,169 @@ export function PincodeChecker() {
 }
 export function Home() {
   return (
-    <>
+    <div className="cellz-editorial-home">
       <HomeHero />
       <CategoryShortcuts />
+      <Reveal className="container-smp editorial-mission">
+        <div className="editorial-section-label">
+          <span>01 / THE NEXT CHAPTER</span>
+          <Leaf size={18} aria-hidden="true" />
+        </div>
+        <div className="editorial-mission-copy">
+          <h2>
+            Good devices deserve
+            <br />
+            <span>another go.</span>
+          </h2>
+          <div>
+            <p>
+              That phone in your drawer still has a story to tell. We make moving on simple — with a
+              clear estimate, a doorstep inspection and a pickup request that fits your day.
+            </p>
+            <Link to="/how-it-works" className="editorial-text-link">
+              Meet your next move <ArrowRight size={17} />
+            </Link>
+          </div>
+        </div>
+      </Reveal>
       <BrandDiscovery />
       <PopularDevices />
-      <OfferBand />
-      <section className="soft-band section-smp">
+      <section className="section-smp editorial-process-band">
         <div className="container-smp">
-          <div className="section-head">
-            <div>
-              <div className="section-kicker">Simple from start to sold</div>
-              <h2>Three steps. Zero hassle.</h2>
+          <Reveal>
+            <div className="section-head">
+              <div>
+                <div className="section-kicker">02 / FROM DRAWER TO DOORSTEP</div>
+                <h2>
+                  Less effort.
+                  <br />
+                  More possibility.
+                </h2>
+                <p>A clear path from your first answer to your final decision.</p>
+              </div>
+              <Button variant="outline" asChild>
+                <Link to="/how-it-works">
+                  See how it works <ArrowRight />
+                </Link>
+              </Button>
             </div>
-            <Button variant="link" asChild className="hidden sm:flex">
-              <Link to="/how-it-works">
-                How it works <ArrowRight />
-              </Link>
-            </Button>
-          </div>
+          </Reveal>
           <HowSteps />
-        </div>
-      </section>
-      <section className="container-smp stats-grid">
-        {[
-          ["50,000+", "Devices given a second life*"],
-          ["4.8 / 5", "Happy seller rating*"],
-          ["2 hours", "Average pickup time"],
-          ["100%", "Commitment to data security"],
-        ].map(([n, t]) => (
-          <div key={n}>
-            <strong className="tabular-nums">{n}</strong>
-            <p>{t}</p>
+          <div className="editorial-process-note">
+            <ShieldNote />
+            Your estimate is a starting point. The final price is agreed after inspection.
           </div>
-        ))}
+        </div>
       </section>
       <section className="section-smp container-smp">
-        <div className="section-head">
-          <div>
-            <div className="section-kicker">A better way to sell</div>
-            <h2>Why sell with CellZ?</h2>
-            <p>Everything you need. Nothing you don’t.</p>
-          </div>
-        </div>
-        <div className="benefit-grid">
-          {[
-            [
-              IndianRupee,
-              "A price that does your phone justice",
-              "Competitive market-based quotes, with every adjustment explained.",
-            ],
-            [
-              Truck,
-              "Your doorstep. Our responsibility.",
-              "Free pickup with convenient two-hour windows. No travel, no queues.",
-            ],
-            [
-              Zap,
-              "Sold today. Paid today.",
-              "Instant payment after inspection. No waiting days for your money.",
-            ],
-            [
-              LockKeyhole,
-              "Your memories stay yours.",
-              "Safe account removal and device reset before your phone moves on.",
-            ],
-            [
-              BadgeCheck,
-              "No bargaining. No surprises.",
-              "You tell us the condition. We give you a transparent price.",
-            ],
-            [
-              Leaf,
-              "Small device. Bigger difference.",
-              "Give your old tech a second life and keep it out of landfill.",
-            ],
-          ].map(
-            ([Icon, title, text]) =>
-              Icon &&
-              typeof Icon !== "string" && (
-                <div className="benefit-item" key={String(title)}>
-                  <Icon />
-                  <h3>{String(title)}</h3>
-                  <p>{String(text)}</p>
-                </div>
-              ),
-          )}
-        </div>
-      </section>
-      <section className="soft-band section-smp">
-        <div className="container-smp">
+        <Reveal>
           <div className="section-head">
             <div>
-              <h2>All your favourite brands. Welcome.</h2>
-              <p>From everyday essentials to the latest flagships.</p>
+              <div className="section-kicker">03 / THE CELLZ DIFFERENCE</div>
+              <h2>
+                Thought through.
+                <br />
+                From start to finish.
+              </h2>
             </div>
           </div>
-          <div className="brand-grid">
-            {brands.map((brand) => (
-              <Link
-                to="/sell/$category"
-                params={{ category: "phone" }}
-                search={{ brand }}
-                key={brand}
-              >
-                {brand === "Apple" ? "● Apple" : brand}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section className="section-smp container-smp">
-        <div className="section-head">
-          <div>
-            <div className="section-kicker">Right around the corner</div>
-            <h2>Free pickup across Delhi NCR.</h2>
-            <p>Now picking up across Delhi NCR and Aligarh.</p>
-          </div>
-          <MapPinIcon />
-        </div>
-        <div className="choices mb-6">
-          {cities.map((city) => (
-            <Button
-              variant="outline"
-              key={city}
-              onClick={() =>
-                document
-                  .getElementById("service-check")
-                  ?.scrollIntoView({ behavior: "smooth", block: "center" })
-              }
-            >
-              {city}
-              <Check size={12} />
-            </Button>
+        </Reveal>
+        <div className="editorial-benefit-grid">
+          {[
+            {
+              Icon: IndianRupee,
+              title: "Clarity comes first.",
+              text: "See how your model and condition shape the estimate. No price guessing.",
+              label: "TRANSPARENT ESTIMATES",
+            },
+            {
+              Icon: Truck,
+              title: "Your place. Your pace.",
+              text: "Request free doorstep pickup in supported Delhi NCR and Aligarh areas.",
+              label: "DOORSTEP PICKUP",
+            },
+            {
+              Icon: LockKeyhole,
+              title: "Your data stays yours.",
+              text: "Back up, sign out and reset your device. Never share passwords or payment PINs.",
+              label: "PERSONAL DATA",
+            },
+          ].map(({ Icon, title, text, label }, i) => (
+            <Reveal key={title} delay={i * 0.06} className="editorial-benefit-card">
+              <Icon size={28} aria-hidden="true" />
+              <span>{label}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <ArrowRight size={20} aria-hidden="true" />
+            </Reveal>
           ))}
         </div>
-        <div id="service-check">
-          <PincodeChecker />
-        </div>
       </section>
-      <section className="soft-band section-smp">
-        <div className="container-smp">
+      <OfferBand />
+      <section className="section-smp container-smp editorial-coverage">
+        <Reveal>
           <div className="section-head">
             <div>
-              <div className="section-kicker">From phones to happy stories</div>
-              <h2>What our sellers say</h2>
+              <div className="section-kicker">CLOSER THAN YOU THINK</div>
+              <h2>Let’s check your doorstep.</h2>
+              <p>Pickup across Delhi NCR and Aligarh. Check your area before you start.</p>
             </div>
-            <span className="text-xs text-muted-foreground">Illustrative seller stories</span>
           </div>
-          <div className="reviews-grid">
-            {[
-              {
-                name: "Rahul Sharma",
-                city: "Noida",
-                device: "iPhone 14 Pro",
-                text: "The whole process was surprisingly easy. The executive arrived on time, checked my phone and the UPI payment came through before he left.",
-              },
-              {
-                name: "Priya Mehta",
-                city: "Gurugram",
-                device: "Samsung Galaxy S23",
-                text: "No negotiating with random buyers. I knew the price upfront, and they helped me reset my phone safely. Would definitely use it again.",
-              },
-              {
-                name: "Amit Verma",
-                city: "Delhi",
-                device: "MacBook Air M1",
-                text: "My old laptop was just sitting in a drawer. Booked a pickup in minutes and turned it into money the same afternoon.",
-              },
-            ].map((r) => (
-              <div className="review" key={r.name}>
-                <span className="stars">★★★★★</span>
-                <blockquote>“{r.text}”</blockquote>
-                <div className="review-person">
-                  <span className="avatar-smp">
-                    {r.name
-                      .split(" ")
-                      .map((s) => s[0])
-                      .join("")}
-                  </span>
-                  <div>
-                    <strong className="text-xs">{r.name}</strong>
-                    <br />
-                    <small className="muted">{r.city}</small>
-                  </div>
-                  <BadgeCheck size={16} className="text-primary ml-auto" />
-                </div>
-                <div className="review-device">
-                  Sold {r.device} · Paid via UPI
-                </div>
-              </div>
-            ))}
-          </div>
+        </Reveal>
+        <div className="choices mb-6">
+          {cities.map((city) => (
+            <span className="editorial-city" key={city}>
+              {city}
+              <Check size={12} aria-hidden="true" />
+            </span>
+          ))}
         </div>
+        <PincodeChecker />
       </section>
-      <section className="section-smp container-smp">
-        <div className="section-head">
-          <div>
-            <h2>Frequently asked questions</h2>
-            <p>Everything you might want to know before you sell.</p>
-          </div>
+      <section className="section-smp container-smp editorial-faq">
+        <div>
+          <div className="section-kicker">A FEW GOOD QUESTIONS</div>
+          <h2>
+            Before you
+            <br />
+            say goodbye.
+          </h2>
+          <p>Everything you need to feel ready.</p>
+          <Link to="/info/$page" params={{ page: "contact-us" }} className="editorial-text-link">
+            Talk to CellZ <ArrowRight size={17} />
+          </Link>
         </div>
         <div className="faq-smp">
           {faqs.map((f) => (
             <details key={f.q}>
               <summary>
                 {f.q}
-                <span className="text-primary">+</span>
+                <span aria-hidden="true">+</span>
               </summary>
               <p className="mt-3">{f.a}</p>
             </details>
           ))}
         </div>
-        <p className="text-muted-foreground text-[10px] mt-7">
-          *Brand metrics supplied in the project brief; independent verification pending. Seller
-          stories are illustrative.
-        </p>
       </section>
-    </>
+      <Reveal className="container-smp editorial-final-cta">
+        <span className="section-kicker">YOUR NEXT CHAPTER STARTS HERE</span>
+        <h2>
+          Make room
+          <br />
+          for what’s next.
+        </h2>
+        <Button size="lg" asChild>
+          <Link to="/sell/$category" params={{ category: "phone" }}>
+            Find my device <ArrowRight />
+          </Link>
+        </Button>
+        <span className="editorial-end-word" aria-hidden="true">
+          CellZ
+        </span>
+      </Reveal>
+    </div>
   );
 }
-function MapPinIcon() {
-  return <Smartphone className="text-primary hidden sm:block" size={32} />;
+function ShieldNote() {
+  return <Zap size={15} aria-hidden="true" />;
 }

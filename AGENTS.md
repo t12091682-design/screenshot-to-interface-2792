@@ -58,3 +58,4 @@ use the editor.
 - Vendor inspections retain the stored customer assessment without presenting a questionnaire; keep evidence, identifiers, notes and vendor commercial controls independent of questionnaire navigation.
 - Keep model discovery cards photo-and-name only; capacities belong in the selected-device variant panel so mobile browsing stays compact without losing storage selection.
 - Present customer assessment through original conversational copy and illustrative condition previews while preserving stored option values and existing valuation validation.
+- Scope editorial homepage styling and floating navigation to the public homepage; use shared reduced-motion presets and existing device media so staff permissions and selling rules stay independent of presentation.

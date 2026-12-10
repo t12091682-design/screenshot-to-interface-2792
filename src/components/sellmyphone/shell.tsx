@@ -71,7 +71,7 @@ export function Header() {
       </div>
       <header
         ref={headerRef}
-        className={`main-header premium-header ${scrolled ? "header-scrolled" : ""}`}
+        className={`main-header premium-header ${pathname === "/" ? "editorial-header" : ""} ${scrolled ? "header-scrolled" : ""}`}
       >
         <div className="container-smp header-main">
           <Wordmark />

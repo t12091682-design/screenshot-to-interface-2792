@@ -40,7 +40,7 @@ export function HeroVideo({ src, poster, reduced }: { src: string; poster: strin
     <>
       <div className={`hero-device-background${playing ? " is-playing" : ""}`} aria-hidden="true">
         {reduced || failed ? (
-          <img src={poster} alt="" />
+          <img src={poster} alt="" width={1536} height={864} fetchPriority="high" />
         ) : (
           <video ref={ref} src={src} poster={poster} autoPlay={!paused} muted loop playsInline preload="auto"
             onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)} />
