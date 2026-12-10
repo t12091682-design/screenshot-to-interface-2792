@@ -17,7 +17,6 @@ export function HomeHero() {
   const progress = useSpring(scrollYProgress, { stiffness: 110, damping: 28, mass: 0.4 });
   const phoneScale = useTransform(progress, [0, 1], [0.84, 1.08]);
   const phoneRotate = useTransform(progress, [0, 1], [-7, 0]);
-  const landscapeY = useTransform(progress, [0, 1], [0, -45]);
   const wordX = useTransform(progress, [0, 1], [35, -35]);
   const logoY = useTransform(progress, [0, 1], [12, -12]);
   const logoRotate = useTransform(progress, [0, 1], [-12, 8]);
@@ -28,10 +27,10 @@ export function HomeHero() {
   });
   return (
     <section ref={sceneRef} className="hero-smp apple-hero cellz-editorial-hero scenic-search-hero" id="home-hero">
+      <div className="scenic-living-backdrop">
+        <HeroVideo src={livingCoast.url} poster={coast.url} reduced={Boolean(reduced)} subject="nature" />
+      </div>
       <div className="scenic-search-sticky">
-        <motion.div className="scenic-living-backdrop" style={{ y: reduced ? 0 : landscapeY }}>
-          <HeroVideo src={livingCoast.url} poster={coast.url} reduced={Boolean(reduced)} subject="nature" />
-        </motion.div>
         <div className="container-smp apple-hero-copy scenic-search-copy">
           <motion.p className="apple-hero-kicker" {...fade(0)}>LESS IN YOUR DRAWER. MORE IN YOUR LIFE.</motion.p>
           <motion.h1 {...fade(0.08)}>Your old phone.<br /><span>A whole new story.</span></motion.h1>
