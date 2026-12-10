@@ -182,14 +182,14 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  width: 156px;
+  width: auto;
   height: 49px;
   flex-shrink: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-editorial);
   font-size: 32px;
-  font-weight: 750;
+  font-weight: 620;
   line-height: 1;
-  letter-spacing: 0;
+  letter-spacing: -0.006em;
   white-space: nowrap;
 }
 .cellz-logo-symbol {
@@ -202,11 +202,13 @@
 .cellz-logo .cellz-logo-text { color: var(--foreground); }
 .cellz-logo .cellz-logo-text > span { color: var(--brand-cellz); }
 .wordmark:has(.cellz-logo) { flex-shrink: 0; }
-.footer-grid .cellz-logo { width: 180px; height: 56px; font-size: 36px; }
-.staff-login-brand .cellz-logo { width: 200px; height: 63px; font-size: 42px; }
+.footer-grid .cellz-logo { height: 56px; font-size: 36px; }
+.staff-login-brand .cellz-logo { height: 63px; font-size: 42px; }
+/* Staff screens keep the operational sans wordmark; public shells use the editorial serif. */
+.staff-header .cellz-logo, .staff-login-brand .cellz-logo { font-family: var(--font-display); font-weight: 750; letter-spacing: -0.03em; }
 @media (max-width: 640px) {
-  .cellz-logo { width: 126px; height: 40px; font-size: 26px; gap: 6px; }
-  .staff-header .cellz-logo { width: 112px; height: 35px; font-size: 23px; }
+  .cellz-logo { height: 40px; font-size: 26px; gap: 6px; }
+  .staff-header .cellz-logo { height: 35px; font-size: 23px; }
 }
 .logo-icon {
   width: 26px;
@@ -3603,4 +3605,60 @@ button, a, label, summary { font-weight: 700; }
 @media (prefers-reduced-motion: reduce) {
   .site-scroll-progress { display: none; }
   .editorial-marquee-lane { transform: none !important; }
+}
+
+/* ---- CellZ refined type: editorial headlines, softer mobile ink ----
+   Public headlines use the reference serif at a readable weight, and the heavy
+   mobile-first sans weights are eased so black type never looks harsh. */
+:root { --editorial-headline: color-mix(in oklch, var(--editorial-ink) 88%, var(--editorial-paper)); }
+
+.cellz-editorial-home .section-head h2,
+.editorial-mission h2,
+.editorial-faq h2,
+.public-editorial-page .valuation-main h2 {
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  color: var(--editorial-headline);
+}
+.editorial-benefit-card h3,
+.step-item h3,
+.premium-trust-item strong,
+.scenic-phone-heading strong {
+  font-weight: 620;
+  letter-spacing: -0.018em;
+  color: var(--editorial-headline);
+}
+.editorial-mission p,
+.cellz-editorial-home .section-head p,
+.editorial-benefit-card p,
+.step-item p {
+  font-weight: 470;
+}
+
+@media (max-width: 640px) {
+  body { font-weight: 545; }
+  h1, h2, h3, h4 { font-weight: 680; letter-spacing: -0.022em; }
+  p, small { font-weight: 500; }
+  button, a, label, summary { font-weight: 620; }
+  .cellz-editorial-home .section-head h2,
+  .editorial-mission h2,
+  .editorial-faq h2 {
+    font-size: clamp(27px, 8.2vw, 38px);
+    font-weight: 560;
+    letter-spacing: -0.016em;
+    line-height: 1.18;
+  }
+  .editorial-benefit-card h3 { font-size: 19px; font-weight: 600; }
+  .step-item h3 { font-size: 15px; font-weight: 640; }
+  .editorial-mission p, .cellz-editorial-home .section-head p { font-size: 14px; }
+  /* The copy sits on a soft paper veil so it stays readable over the living scene. */
+  .cellz-editorial-hero .scenic-search-copy {
+    padding: 16px 16px 20px;
+    border-radius: 22px;
+    background: color-mix(in oklch, var(--editorial-paper) 68%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(120%);
+    backdrop-filter: blur(16px) saturate(120%);
+    box-shadow: 0 18px 46px color-mix(in oklch, var(--foreground) 8%, transparent);
+  }
 }
