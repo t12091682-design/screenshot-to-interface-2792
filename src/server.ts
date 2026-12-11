@@ -65,7 +65,7 @@ async function splitHosting(request: Request, env: unknown): Promise<Response | 
   return fetch(target, {
     method: request.method,
     headers,
-    body: hasBody ? await request.arrayBuffer() : undefined,
+    body: hasBody ? await request.arrayBuffer() : null,
     redirect: "manual",
   });
 }
