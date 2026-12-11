@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, existsSync, cpSync, writeFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-const LOVABLE_SITE = "https://screenshot-to-interface-2792.lovable.app";
+const LOVABLE_SITE = "https://cellz72828282.lovable.app";
 const out = ["dist/client", ".output/public", "dist"].find((d) => existsSync(d));
 if (!out) {
   console.warn("Cloudflare pictures step skipped: no build output folder found");

@@ -44,11 +44,39 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+// Split hosting (Cloudflare only): when LOVABLE_ORIGIN is set, staff pages redirect to the
+// Lovable site and server-function calls are forwarded there, because privileged keys exist only there.
+async function splitHosting(request: Request, env: unknown): Promise<Response | null> {
+  const origin =
+    (env as { LOVABLE_ORIGIN?: string } | undefined)?.LOVABLE_ORIGIN ?? process.env["LOVABLE_ORIGIN"];
+  if (!origin) return null;
+  const url = new URL(request.url);
+  if (url.origin === origin) return null;
+  const target = `${origin}${url.pathname}${url.search}`;
+  if (url.pathname === "/staff-login" || url.pathname.startsWith("/staff")) {
+    return Response.redirect(target, 302);
+  }
+  if (!url.pathname.startsWith("/_serverFn")) return null;
+  const headers = new Headers(request.headers);
+  headers.delete("host");
+  headers.set("origin", origin);
+  headers.set("referer", `${origin}/`);
+  const hasBody = request.method !== "GET" && request.method !== "HEAD";
+  return fetch(target, {
+    method: request.method,
+    headers,
+    body: hasBody ? await request.arrayBuffer() : undefined,
+    redirect: "manual",
+  });
+}
+
 // Hosting compresses every response at the edge. Never compress a body (gzip, brotli,
 // CompressionStream) or set content-encoding here or in a server route: the body gets encoded
 // twice and renders garbled.
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const split = await splitHosting(request, env);
+    if (split) return split;
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

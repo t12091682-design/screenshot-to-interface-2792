@@ -6,5 +6,6 @@
   "compatibility_flags": ["nodejs_compat"],
   "no_bundle": true,
   "rules": [{ "type": "ESModule", "globs": ["**/*.mjs", "**/*.js"] }],
+  "vars": { "LOVABLE_ORIGIN": "https://cellz72828282.lovable.app" },
   "assets": { "binding": "ASSETS", "directory": ".output/public" }
 }
