@@ -1,3 +1,11 @@
+## Current full-project health check
+- [x] Run all automated tests and validate all picture pointers and Cloudflare copies
+- [x] Check browser rendering, mobile/desktop navigation, search and complete guest pickup submission; confirmation download and refresh privacy passed with no failed requests
+- [x] Correct and recheck the animated header's server/client initial state; no hydration or runtime errors in mobile/desktop reduced-motion and normal-motion checks
+- [x] Review staff access guards, code-quality results and final build status; build and all 116 tests pass, signed-out Admin access is guarded, and synthetic pickup/contact cleanup is verified
+- Search storage remains unchanged because the owner skipped the display-choice question
+- Non-blocking formatting cleanup remains in 52 files: the full lint run reports 8,490 Prettier formatting findings and no other code-quality errors
+
 ## Current Cashify catalogue expansion
 - [x] Compare Cashify's phone brands and models with the existing catalogue; owner confirmed existing 14 brands only
 - [x] Add 533 missing unique models from those existing brands with matching photos, real storage and variant values while preserving established IDs, prices and quotes; 522 use published Cashify values and 11 are marked comparable-model estimates

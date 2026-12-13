@@ -79,7 +79,7 @@ export function Header() {
           <Wordmark />
           <motion.div
             className={`header-search ${showSearch ? "header-search-visible" : ""}`}
-            initial={false}
+            initial={{ opacity: showSearch ? 1 : 0, y: 0 }}
             animate={{ opacity: showSearch ? 1 : 0, y: showSearch || reduced ? 0 : -6 }}
             transition={{ duration: reduced ? 0 : 0.3 }}
             inert={!showSearch}
