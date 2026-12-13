@@ -313,10 +313,6 @@ export function Footer() {
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} CellZ. All rights reserved.</span>
-          <span className="flex items-center gap-2">
-            <ShieldCheck size={13} />
-            Built on trust. Powered by a greener tomorrow.
-          </span>
         </div>
       </div>
     </footer>

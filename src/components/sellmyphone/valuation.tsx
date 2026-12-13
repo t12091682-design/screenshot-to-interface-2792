@@ -63,7 +63,7 @@ export function Valuation({
   const [device, setDevice] = useState<Device | undefined>(preset);
   const [storage, setStorage] = useState(preset?.storage[0] ?? "");
   const [filter, setFilter] = useState(query);
-  const [sort, setSort] = useState("name");
+  const [sort, setSort] = useState("popular");
   const [series, setSeries] = useState("All series");
   const [cataloguePage, setCataloguePage] = useState(1);
   const [brandFilter, setBrandFilter] = useState("");
@@ -338,7 +338,6 @@ export function Valuation({
                       <option value="popular">Recommended</option>
                       <option value="high">Price: high to low</option>
                       <option value="low">Price: low to high</option>
-                      <option value="name">Name: A to Z</option>
                     </select>
                   </div>
                   {seriesOptions.length > 0 && (
