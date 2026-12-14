@@ -1,8 +1,14 @@
-import { initialCondition, quote, type Condition, type Device } from "./devices";
+import { initialCondition, phoneAccessoryOptions, quote, type Condition, type Device } from "./devices";
 
 // The selected device and variant can show their best-case value before assessment.
 export function maximumQuote(device: Device | undefined, storage: string) {
-  return device ? quote(device, storage, initialCondition).total : undefined;
+  if (!device) return undefined;
+  // Best case includes every extra the assessment can credit for this category.
+  const extras =
+    device.category === "phone"
+      ? [...phoneAccessoryOptions, "Valid GST Bill"]
+      : ["Original Box", "Charger", "Valid GST Bill"];
+  return quote(device, storage, { ...initialCondition, accessories: extras }).total;
 }
 
 // The condition-adjusted quote remains available from the quote stage onward.

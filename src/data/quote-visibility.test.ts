@@ -6,17 +6,17 @@ const phone = devices.find((device) => device.id === "iphone14pro");
 if (!phone) throw new Error("Missing iPhone 14 Pro fixture");
 
 describe("Pre-assessment maximum estimate", () => {
-  it("shows the iPhone 14 Pro 128 GB maximum as ₹42,500 before condition answers", () => {
-    expect(maximumQuote(phone, "128 GB")).toBe(42500);
+  it("shows the iPhone 14 Pro 128 GB maximum as ₹43,500 (pristine, all extras and bill) before condition answers", () => {
+    expect(maximumQuote(phone, "128 GB")).toBe(43500);
   });
 
   it("updates the maximum when the visitor chooses another storage variant", () => {
     const pro = devices.find((device) => device.id === "iphone18pro");
     if (!pro) throw new Error("Missing iPhone 18 Pro fixture");
-    expect(maximumQuote(pro, "256 GB")).toBe(124000);
-    expect(maximumQuote(pro, "512 GB")).toBe(127000);
-    expect(maximumQuote(pro, "1 TB")).toBe(140000);
-    expect(maximumQuote(pro, "2 TB")).toBe(160000);
+    expect(maximumQuote(pro, "256 GB")).toBe(125000);
+    expect(maximumQuote(pro, "512 GB")).toBe(128000);
+    expect(maximumQuote(pro, "1 TB")).toBe(141000);
+    expect(maximumQuote(pro, "2 TB")).toBe(161000);
   });
 
   it("has no estimate until a device is selected", () => {
@@ -41,7 +41,7 @@ describe("Condition-adjusted quote", () => {
   it("applies the same adjusted-quote rule to non-phone devices", () => {
     const laptop = devices.find((device) => device.category === "laptop");
     if (!laptop || !laptop.storage[0]) throw new Error("Missing laptop fixture");
-    expect(maximumQuote(laptop, laptop.storage[0])).toBe(laptop.price);
+    expect(maximumQuote(laptop, laptop.storage[0])).toBe(laptop.price + 750);
     expect(requestedQuote(2, laptop, laptop.storage[0], initialCondition)).toBeUndefined();
     expect(requestedQuote(3, laptop, laptop.storage[0], initialCondition)?.total).toBe(laptop.price);
   });
