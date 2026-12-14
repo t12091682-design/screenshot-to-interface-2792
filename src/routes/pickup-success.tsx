@@ -32,8 +32,8 @@ function PickupSuccess() {
   const booking = bookings.find((item) => item.id === reference);
   return (
     <div className="container-smp section-smp public-editorial-page">
-      <Reveal className="mx-auto max-w-2xl py-6 sm:py-12">
-        <CheckCircle2 size={56} strokeWidth={1.5} className="text-primary mb-6" />
+      <Reveal className="pickup-success-card mx-auto max-w-2xl py-6 sm:py-12">
+        <CheckCircle2 size={56} strokeWidth={1.5} className="pickup-success-icon text-primary mb-6" />
         <p className="section-kicker">CellZ pickup</p>
         <h1 className="public-page-title mt-3">
           {booking ? "Pickup request received." : "Your pickup request."}
