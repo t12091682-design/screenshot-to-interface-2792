@@ -1,6 +1,6 @@
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useCellZReducedMotion } from "./home-motion";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 
 export const appleEase = [0.25, 0.1, 0.25, 1] as const;
 
@@ -29,32 +29,13 @@ export function Reveal({
   delay?: number;
 }) {
   const reduced = useCellZReducedMotion();
-  const hostRef = useRef<HTMLDivElement>(null);
-  const [tiltIn, setTiltIn] = useState(false);
-
-  // Only content still below the fold gets the tilt-in, so nothing already on screen flashes.
-  useEffect(() => {
-    const el = hostRef.current;
-    if (!el || reduced) return;
-    if (el.getBoundingClientRect().top > window.innerHeight) setTiltIn(true);
-  }, [reduced]);
-
-  if (!tiltIn) {
-    return (
-      <div ref={hostRef} className={className}>
-        {children}
-      </div>
-    );
-  }
-
   return (
     <motion.div
       className={className}
-      style={{ transformPerspective: 900 }}
-      initial={{ opacity: 0, y: 28, scale: 0.99, rotateX: 7 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
+      initial={{ opacity: reduced ? 1 : 0, y: reduced ? 0 : 28, scale: reduced ? 1 : 0.99 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.65, delay, ease: appleEase }}
+      transition={{ duration: reduced ? 0 : 0.65, delay: reduced ? 0 : delay, ease: appleEase }}
     >
       {children}
     </motion.div>
