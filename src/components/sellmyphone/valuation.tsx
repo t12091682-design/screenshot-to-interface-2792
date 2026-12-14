@@ -43,7 +43,6 @@ import {
 } from "@/data/catalogue";
 import { PhoneAssessmentForm } from "./phone-assessment";
 import { maximumQuote, requestedQuote } from "@/data/quote-visibility";
-import { estimateIsComparable } from "@/data/resale-estimates";
 export function Valuation({
   category,
   deviceId,
@@ -331,12 +330,7 @@ export function Valuation({
                         <div className="selected-device-estimate" aria-live="polite">
                           <span>Get up to</span>
                           <strong className="tabular-nums">{money(maximumPrice)}</strong>
-                          <p>
-                            {estimateIsComparable(device.id, storage)
-                              ? "Approximate estimate based on comparable Cashify resale references."
-                              : "Approximate estimate based on Cashify resale references."}
-                            {" "}Includes best-case accessories. Answer the condition questions for your adjusted estimate. Final value is confirmed after inspection.
-                          </p>
+                          <p>Answer a few condition questions for your adjusted estimate. Final value is confirmed after inspection.</p>
                         </div>
                       )}
                       <Button className="selected-device-continue" onClick={() => setStep(2)}>

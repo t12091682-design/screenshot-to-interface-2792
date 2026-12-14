@@ -1,11 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { sourcedDevices } from "./sourced-devices";
 import { devices, initialCondition, quote, serviceable, timeSlots } from "./devices";
 describe("Device pricing", () => {
-  const selected = devices.find((d) => d.id === "iphone14pro");
-  // Fixed-value fixture keeps condition/promo rules independent of reference refreshes.
-  const device = selected ? { ...selected, price: 42500, storagePriceOffsets: { "128 GB": 0 } } : undefined;
-  it("uses the explicit ₹42,500 fixture base", () => {
+  const device = devices.find((d) => d.id === "iphone14pro");
+  it("uses the realistic 42500 base value for iPhone 14 Pro", () => {
     if (!device) throw new Error("Missing device");
     expect(quote(device, "128 GB", initialCondition).total).toBe(42500);
   });
@@ -33,8 +30,8 @@ describe("Device pricing", () => {
       expect(serviceable(pin)).toBe(true);
     for (const pin of ["400001", "11000", "11000x"]) expect(serviceable(pin)).toBe(false);
   });
-  it("preserves device identities when refreshing estimates", () => {
-    expect(devices.find((d) => d.id === "iphone15pro")?.name).toBe("iPhone 15 Pro");
+  it("preserves existing values when expanding the reference catalogue", () => {
+    expect(devices.find((d) => d.id === "iphone15pro")?.price).toBe(52000);
     expect(devices.find((d) => d.id === "iphone11")?.name).toBe("iPhone 11");
     expect(new Set(devices.map((d) => d.id)).size).toBe(devices.length);
   });
@@ -45,7 +42,7 @@ describe("Device pricing", () => {
     ["iphone18pro", [124000, 127000, 140000, 160000]],
     ["iphone18promax", [131000, 136000, 144000, 164000]],
   ] as const)("uses sourced Cashify variant values for %s", (id, values) => {
-    const model = sourcedDevices.find((d) => d.id === id);
+    const model = devices.find((d) => d.id === id);
     if (!model) throw new Error(`Missing ${id}`);
     expect(model.storage).toEqual(["256 GB", "512 GB", "1 TB", "2 TB"]);
     expect(model.storage.map((storage) => quote(model, storage, initialCondition).total)).toEqual(values);
