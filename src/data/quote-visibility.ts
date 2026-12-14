@@ -1,6 +1,17 @@
-import { quote, type Condition, type Device } from "./devices";
+import { initialCondition, quote, type Condition, type Device } from "./devices";
 
-// Only the Get My Price action advances the selling journey to the quote stage.
-export function requestedQuote(step: number, device: Device | undefined, storage: string, condition: Condition, promo = "") {
+// The selected device and variant can show their best-case value before assessment.
+export function maximumQuote(device: Device | undefined, storage: string) {
+  return device ? quote(device, storage, initialCondition).total : undefined;
+}
+
+// The condition-adjusted quote remains available from the quote stage onward.
+export function requestedQuote(
+  step: number,
+  device: Device | undefined,
+  storage: string,
+  condition: Condition,
+  promo = "",
+) {
   return step >= 3 && device ? quote(device, storage, condition, promo) : undefined;
 }

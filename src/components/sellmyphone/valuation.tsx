@@ -35,9 +35,14 @@ import { requestPickup } from "@/lib/pickup.functions";
 import { pickupToday } from "@/data/pickup-request";
 import { BrandMark } from "./brand-mark";
 import { DeviceImage } from "./device-image";
-import { availableSeries, browseDevices, cataloguePageSize } from "@/data/catalogue";
+import {
+  availableSeries,
+  browseDevices,
+  cataloguePageSize,
+  defaultCatalogueSort,
+} from "@/data/catalogue";
 import { PhoneAssessmentForm } from "./phone-assessment";
-import { requestedQuote } from "@/data/quote-visibility";
+import { maximumQuote, requestedQuote } from "@/data/quote-visibility";
 export function Valuation({
   category,
   deviceId,
@@ -63,7 +68,7 @@ export function Valuation({
   const [device, setDevice] = useState<Device | undefined>(preset);
   const [storage, setStorage] = useState(preset?.storage[0] ?? "");
   const [filter, setFilter] = useState(query);
-  const [sort, setSort] = useState("popular");
+  const [sort, setSort] = useState(defaultCatalogueSort);
   const [series, setSeries] = useState("All series");
   const [cataloguePage, setCataloguePage] = useState(1);
   const [brandFilter, setBrandFilter] = useState("");
@@ -92,6 +97,7 @@ export function Valuation({
     setForm((old) => ({ ...old, [key]: value }));
   };
   const price = requestedQuote(step, device, storage, condition, applied);
+  const maximumPrice = maximumQuote(device, storage);
   const eligibleBrands = brands.filter((b) =>
     devices.some((d) => d.category === category && d.brand === b),
   );
@@ -320,6 +326,13 @@ export function Valuation({
                           ))}
                         </div>
                       </div>
+                      {maximumPrice !== undefined && (
+                        <div className="selected-device-estimate" aria-live="polite">
+                          <span>Get up to</span>
+                          <strong className="tabular-nums">{money(maximumPrice)}</strong>
+                          <p>Answer a few condition questions for your adjusted estimate. Final value is confirmed after inspection.</p>
+                        </div>
+                      )}
                       <Button className="selected-device-continue" onClick={() => setStep(2)}>
                         Continue to condition <ArrowRight />
                       </Button>
@@ -335,7 +348,6 @@ export function Valuation({
                         setCataloguePage(1);
                       }}
                     >
-                      <option value="popular">Recommended</option>
                       <option value="high">Price: high to low</option>
                       <option value="low">Price: low to high</option>
                     </select>

@@ -1,5 +1,6 @@
 import { type Device } from "./devices";
 export type CatalogueSort = "popular" | "name" | "high" | "low";
+export const defaultCatalogueSort = "high";
 export const cataloguePageSize = 24;
 export function deviceSeries(device: Device): string | undefined {
   if (device.category !== "phone" || device.brand === "Apple") return undefined;

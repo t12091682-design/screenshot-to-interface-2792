@@ -2509,6 +2509,10 @@ input::placeholder, textarea::placeholder { color: var(--muted-foreground); opac
 .selected-device-label { display: flex; align-items: center; gap: 5px; color: var(--primary); font-size: 11px; font-weight: 600; }
 .selected-variant-options { grid-column: 1 / -1; grid-row: 2; }
 .selected-variant-options .form-label { margin-bottom: 9px; }
+.selected-device-estimate { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px 16px; padding: 16px 18px; border: 1px solid color-mix(in oklch, var(--primary) 22%, var(--border)); border-radius: 14px; background: var(--accent); }
+.selected-device-estimate > span { color: var(--muted-foreground); font-size: 12px; font-weight: 650; }
+.selected-device-estimate > strong { color: var(--primary); font-family: var(--font-display); font-size: clamp(25px, 4vw, 34px); line-height: 1; letter-spacing: -0.035em; }
+.selected-device-estimate > p { margin: 0 0 0 auto; max-width: 230px; color: var(--muted-foreground); font-size: 11px; line-height: 1.5; text-align: right; }
 .selected-device-continue { grid-column: 2; grid-row: 1; align-self: center; white-space: nowrap; }
 .catalogue-toolbar { margin-top: 20px; font-size: 12px; }
 .catalogue-toolbar select { border: 0; background: var(--secondary); border-radius: 999px; }
@@ -3066,6 +3070,9 @@ button, a, label, summary { font-weight: 700; }
   .sell-mobile-first .brand-option-label { font-size: 9px; }
   .sell-mobile-first .selected-device-panel { display: flex; flex-direction: column; gap: 16px; padding: 18px; scroll-margin-top: 90px; }
   .sell-mobile-first .selected-device-overview h3 { font-size: 18px; }
+  .sell-mobile-first .selected-device-estimate { display: grid; grid-template-columns: auto 1fr; gap: 7px 12px; padding: 15px; }
+  .sell-mobile-first .selected-device-estimate > strong { justify-self: end; font-size: 28px; }
+  .sell-mobile-first .selected-device-estimate > p { grid-column: 1 / -1; max-width: none; text-align: left; }
   .sell-mobile-first .selected-device-continue { width: 100%; min-height: 50px; }
   .sell-mobile-first .selected-variant-options { width: 100%; padding: 14px; }
   .sell-mobile-first .selected-variant-options .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }

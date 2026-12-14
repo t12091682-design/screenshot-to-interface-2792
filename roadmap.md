@@ -1,3 +1,8 @@
+## Current pre-assessment estimate and model ordering
+- [x] Show the selected storage variant's best-case “Get up to” estimate before condition questions, while keeping browsing cards price-free
+- [x] Remove Recommended and open model discovery in high-to-low price order
+- [x] Verify pricing, ordering, condition-to-quote flow and mobile/desktop presentation; 120 tests pass
+
 ## Current full-project health check
 - [x] Run all automated tests and validate all picture pointers and Cloudflare copies
 - [x] Check browser rendering, mobile/desktop navigation, search and complete guest pickup submission; confirmation download and refresh privacy passed with no failed requests
@@ -114,8 +119,8 @@ Reference coverage: 113 pages, 779 listings / 778 unique phone models across 14 
 - [x] Verify guest request submission, stored assessment, confirmation download and mobile/desktop layout; 60 tests pass
 
 ## Price reveal
-- [x] Remove upfront price amounts from browsing and search across all pages
-- [x] Show valuations only after Get My Price; verified phone, laptop, tablet and watch flows at 390px, 855px and 1280px; returning to condition hides the quote; 27 tests pass
+- [x] Keep price amounts off browsing, search and model cards
+- [x] Show the selected variant's best-case estimate before condition questions, then the condition-adjusted quote after Get My Price; returning to condition hides the adjusted quote
 
 ## Cashify-style assessment
 - [x] Match the researched Cashify question sequence, option cards and live evaluation summary while retaining CellZ branding and safety questions

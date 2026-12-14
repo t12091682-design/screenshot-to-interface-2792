@@ -1,5 +1,11 @@
 import { describe, it, expect } from "vitest";
-import { availableSeries, browseDevices, cataloguePageSize, deviceSeries } from "./catalogue";
+import {
+  availableSeries,
+  browseDevices,
+  cataloguePageSize,
+  defaultCatalogueSort,
+  deviceSeries,
+} from "./catalogue";
 import { devices } from "./devices";
 describe("Phone catalogue series", () => {
   it("filters by company and model search", () => {
@@ -60,5 +66,13 @@ describe("Phone catalogue series", () => {
       rows.map((d) => d.name).sort((a, b) => a.localeCompare(b, "en", { numeric: true })),
     );
     expect(cataloguePageSize).toBe(24);
+  });
+  it("opens in high-to-low price order without changing the result count", () => {
+    expect(defaultCatalogueSort).toBe("high");
+    const rows = browseDevices(devices, "phone", "All brands", "", defaultCatalogueSort);
+    expect(rows).toHaveLength(devices.filter((device) => device.category === "phone").length);
+    expect(rows.map((device) => device.price)).toEqual(
+      rows.map((device) => device.price).sort((a, b) => b - a),
+    );
   });
 });
