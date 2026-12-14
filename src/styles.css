@@ -201,6 +201,40 @@
 }
 .cellz-logo .cellz-logo-text { color: var(--foreground); }
 .cellz-logo .cellz-logo-text > span { color: var(--brand-cellz); }
+/* A short brand entrance, not a distracting continuous loop. */
+.main-header .cellz-logo-text,
+.main-header .cellz-logo-text > span { display: inline-block; }
+@keyframes cellz-brand-arrive {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes cellz-z-arrive {
+  0% { opacity: 0; transform: translateY(7px) rotate(-12deg) scale(0.88); }
+  65% { opacity: 1; transform: translateY(-2px) rotate(3deg) scale(1.05); }
+  100% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .main-header .cellz-logo-symbol {
+    animation: cellz-brand-arrive 0.65s ease-out backwards;
+    transition: transform 0.35s ease;
+  }
+  .main-header .cellz-logo-text {
+    animation: cellz-brand-arrive 0.65s ease-out 0.08s both;
+  }
+  .main-header .cellz-logo-text > span {
+    transform-origin: 50% 80%;
+    animation: cellz-z-arrive 0.85s ease-out 0.2s both;
+    transition: transform 0.35s ease;
+  }
+  .main-header .wordmark:focus-visible .cellz-logo-symbol {
+    transform: translateY(-2px) rotate(-5deg);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .main-header .wordmark:hover .cellz-logo-symbol {
+    transform: translateY(-2px) rotate(-5deg);
+  }
+}
 .wordmark:has(.cellz-logo) { flex-shrink: 0; }
 .footer-grid .cellz-logo { height: 56px; font-size: 36px; }
 .staff-login-brand .cellz-logo { height: 63px; font-size: 42px; }
