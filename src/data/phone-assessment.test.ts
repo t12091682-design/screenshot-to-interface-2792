@@ -126,10 +126,10 @@ describe("Cashify-style phone assessment", () => {
     ).toBe(false);
     expect(phoneAssessmentSchema.safeParse({ ...complete, age: 4 }).success).toBe(false);
   });
-  it("preserves the existing flawless iPhone 14 Pro estimate", () => {
+  it("uses the refreshed base for a flawless iPhone 14 Pro assessment", () => {
     const device = devices.find((item) => item.id === "iphone14pro");
     if (!device) throw new Error("Missing iPhone 14 Pro");
-    expect(quote(device, "128 GB", conditionFromPhoneAssessment(complete)).total).toBe(42500);
+    expect(quote(device, "128 GB", conditionFromPhoneAssessment(complete)).total).toBe(device.price);
   });
   it("does not double-deduct camera and audio faults in the expanded flow", () => {
     const derived = derivePhoneAssessment({

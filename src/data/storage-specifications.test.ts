@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { devices, deviceStorageSpecifications, initialCondition, quote } from "./devices";
+import { maximumQuote } from "./quote-visibility";
+import { resaleEstimates } from "./resale-estimates";
+import { devices, deviceStorageSpecifications } from "./devices";
 
 describe("Model-specific internal storage", () => {
   it("covers every device with sourced, unique internal capacities", () => {
@@ -26,10 +28,10 @@ describe("Model-specific internal storage", () => {
   ])("uses published capacities for %s", (id, capacities) => {
     expect(devices.find((device) => device.id === id)?.storage).toEqual(capacities);
   });
-  it("preserves an established quote when unsupported lower options are removed", () => {
+  it("uses the refreshed capacity-specific ceiling after storage assembly", () => {
     const device = devices.find((item) => item.id === "s24ultra");
     if (!device) throw new Error("Missing Galaxy S24 Ultra");
-    expect(quote(device, "256 GB", initialCondition).total).toBe(61500);
-    expect(quote(device, "512 GB", initialCondition).total).toBe(65000);
+    expect(maximumQuote(device, "256 GB")).toBe(resaleEstimates[device.id]?.values["256 GB"]);
+    expect(maximumQuote(device, "512 GB")).toBe(resaleEstimates[device.id]?.values["512 GB"]);
   });
 });

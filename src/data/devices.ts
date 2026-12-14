@@ -2,6 +2,7 @@ import { expandedDevices } from "./expanded-devices";
 import { referenceDevices } from "./reference-devices";
 import storageSpecifications from "./storage-specifications.json";
 import { sourcedDevices, sourcedStorageSpecifications } from "./sourced-devices";
+import { applyResaleEstimate } from "./resale-estimates";
 import { z } from "zod";
 export type Category = "phone" | "laptop" | "tablet" | "watch";
 export const categories: { id: Category; name: string; label: string }[] = [
@@ -101,7 +102,7 @@ export const deviceStorageSpecifications: Record<
 > = { ...storageSpecifications, ...sourcedStorageSpecifications };
 export const devices: Device[] = catalogueDevices.map((device) => {
   const specification = deviceStorageSpecifications[device.id];
-  if (!specification) return device;
+  if (!specification) return applyResaleEstimate(device);
   const storage = [...specification.storage];
   const storagePriceOffsets = Object.fromEntries(
     storage.map((capacity, index) => {
@@ -109,12 +110,12 @@ export const devices: Device[] = catalogueDevices.map((device) => {
       return [capacity, device.storagePriceOffsets?.[capacity] ?? (originalIndex >= 0 ? originalIndex : index) * 3500];
     }),
   );
-  return {
+  return applyResaleEstimate({
     ...device,
     ...(device.id === "ipadpro" ? { name: "iPad Pro 11-inch (4th gen, 2022)" } : {}),
     storage,
     storagePriceOffsets,
-  };
+  });
 });
 export const money = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
 export interface Condition {

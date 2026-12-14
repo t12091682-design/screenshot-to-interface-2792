@@ -1,3 +1,8 @@
+## Current Cashify estimate refresh
+- [ ] Refresh public resale references across existing CellZ devices and storage variants
+- [ ] Generate clearly marked comparable estimates where exact references are unavailable; keep prices after selection only
+- [ ] Verify quote calculations, coverage and mobile/desktop selection
+
 ## Current site-wide premium depth
 - [x] Add shared raised surfaces, product shadows and layered editorial styling across public and staff pages
 - [x] Add gentle scroll-linked phone perspective; preserve reduced-motion alternatives and steady staff forms
