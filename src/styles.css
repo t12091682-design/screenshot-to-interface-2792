@@ -3398,14 +3398,7 @@ button, a, label, summary { font-weight: 700; }
 @media (max-width: 800px) {
   .scenic-search-hero { --hero-bleed: 84px; }
   .scenic-search-sticky { top: 86px; }
-  .scenic-search-hero .scenic-phone-composition { padding-top: 100px; height: 560px; }
-  .scenic-search-hero .scenic-back-word {
-    top: 0;
-    left: 40px;
-    width: calc(100% - 80px);
-    font-size: clamp(28px, 7vw, 56px);
-    letter-spacing: -0.04em;
-  }
+  .scenic-search-hero .scenic-back-word { display: none; }
 }
 @media (max-width: 640px) {
   .scenic-search-hero { --hero-bleed: 70px; }
@@ -3420,7 +3413,6 @@ button, a, label, summary { font-weight: 700; }
   .scenic-search-hero .search-field input { font-size: 13px; }
   .scenic-search-hero .apple-hero-links { font-size: 11px; gap: 24px; }
   .scenic-phone-composition { margin-top: 30px; height: 360px; }
-  .scenic-search-hero .scenic-phone-composition { height: 460px; }
   .scenic-phone { width: 190px; height: 368px; border-radius: 34px; padding: 5px; }
   .scenic-phone-screen { border-radius: 29px; border-width: 4px; }
   .scenic-phone-heading { padding-top: 51px; }
