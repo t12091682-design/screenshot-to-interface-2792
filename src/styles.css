@@ -3676,7 +3676,7 @@ button, a, label, summary { font-weight: 700; }
 .scenic-phone {
   box-shadow: 9px 12px 0 -7px var(--phone-edge), 0 38px 58px -15px var(--scenic-shadow), inset 0 0 0 1px var(--phone-highlight);
 }
-.scenic-search-hero h1 { text-shadow: var(--depth-ink-shadow); }
+.scenic-search-hero h1 { text-shadow: none; }
 .scenic-phone-composition::after {
   content: "";
   position: absolute;
