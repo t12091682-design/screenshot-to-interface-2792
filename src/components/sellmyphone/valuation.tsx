@@ -330,7 +330,9 @@ export function Valuation({
                         <div className="selected-device-estimate" aria-live="polite">
                           <span>Get up to</span>
                           <strong className="tabular-nums">{money(maximumPrice)}</strong>
-                          <p>Answer a few condition questions for your adjusted estimate. Final value is confirmed after inspection.</p>
+                          <p>
+                            Answer a few condition questions for your adjusted estimate. Final value is confirmed after inspection.
+                          </p>
                         </div>
                       )}
                       <Button className="selected-device-continue" onClick={() => setStep(2)}>
