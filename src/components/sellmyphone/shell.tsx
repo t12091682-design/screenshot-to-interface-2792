@@ -39,8 +39,27 @@ export function Header() {
   const reduced = useReducedMotion();
   const showSearch = pathname !== "/" || heroPassed;
   useEffect(() => {
-    const updateScroll = () => setScrolled(window.scrollY > 12);
-    updateScroll();
+    let lastScrollY = window.scrollY;
+    let jiggle: Animation | undefined;
+    setScrolled(lastScrollY > 12);
+    const updateScroll = () => {
+      const nextScrollY = window.scrollY;
+      setScrolled(nextScrollY > 12);
+      const moved = Math.abs(nextScrollY - lastScrollY) > 1;
+      lastScrollY = nextScrollY;
+      if (reduced !== false || !moved || jiggle?.playState === "running") return;
+      const z = headerRef.current?.querySelector<HTMLElement>(".cellz-logo-text > span");
+      jiggle = z?.animate(
+        [
+          { transform: "translateY(0) rotate(0deg)" },
+          { transform: "translateY(-1px) rotate(-6deg)" },
+          { transform: "translateY(0) rotate(5deg)" },
+          { transform: "translateY(-0.5px) rotate(-3deg)" },
+          { transform: "translateY(0) rotate(0deg)" },
+        ],
+        { duration: 520, easing: "ease-in-out" },
+      );
+    };
     window.addEventListener("scroll", updateScroll, { passive: true });
     const heroElement = document.getElementById("home-hero");
     let observer: IntersectionObserver | undefined;
@@ -59,9 +78,10 @@ export function Header() {
     }
     return () => {
       observer?.disconnect();
+      jiggle?.cancel();
       window.removeEventListener("scroll", updateScroll);
     };
-  }, [pathname]);
+  }, [pathname, reduced]);
   return (
     <>
       <ScrollProgress />
