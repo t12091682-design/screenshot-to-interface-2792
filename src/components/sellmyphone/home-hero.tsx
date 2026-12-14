@@ -17,6 +17,8 @@ export function HomeHero() {
   const progress = useSpring(scrollYProgress, { stiffness: 110, damping: 28, mass: 0.4 });
   const phoneScale = useTransform(progress, [0, 1], [0.84, 1.08]);
   const phoneRotate = useTransform(progress, [0, 1], [-7, 0]);
+  const phoneRotateY = useTransform(progress, [0, 1], [-15, 7]);
+  const phoneRotateX = useTransform(progress, [0, 1], [6, 0]);
   const wordX = useTransform(progress, [0, 1], [35, -35]);
   const logoY = useTransform(progress, [0, 1], [12, -12]);
   const logoRotate = useTransform(progress, [0, 1], [-12, 8]);
@@ -43,7 +45,7 @@ export function HomeHero() {
         </div>
         <div className="scenic-phone-composition">
           <motion.span className="scenic-back-word" aria-hidden="true" style={{ x: reduced ? 0 : wordX }}>SECOND LIFE</motion.span>
-          <motion.div className="scenic-phone" data-testid="scroll-device-frame" style={{ scale: reduced ? 1 : phoneScale, rotate: reduced ? 0 : phoneRotate }}>
+          <motion.div className="scenic-phone" data-testid="scroll-device-frame" style={{ scale: reduced ? 1 : phoneScale, rotate: reduced ? 0 : phoneRotate, rotateY: reduced ? 0 : phoneRotateY, rotateX: reduced ? 0 : phoneRotateX }}>
             <div className="scenic-phone-screen">
               <div className="scenic-phone-island" aria-hidden="true" />
               <div className="scenic-phone-heading"><span>OLD TECH. NEW ENERGY.</span><strong>Make your next move.</strong></div>

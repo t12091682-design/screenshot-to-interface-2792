@@ -3626,6 +3626,117 @@ button, a, label, summary { font-weight: 700; }
   .editorial-marquee-lane { transform: none !important; }
 }
 
+/* ---- CellZ premium depth: shared surfaces, not a heavy 3D renderer ---- */
+:root {
+  --depth-surface: linear-gradient(145deg, var(--background), color-mix(in oklch, var(--secondary) 65%, var(--background)));
+  --depth-edge: color-mix(in oklch, var(--background) 72%, var(--border));
+  --depth-shadow: 0 2px 3px color-mix(in oklch, var(--foreground) 4%, transparent), 0 16px 32px -20px color-mix(in oklch, var(--foreground) 24%, transparent), inset 0 1px 0 var(--background);
+  --depth-shadow-lifted: 0 4px 8px color-mix(in oklch, var(--foreground) 5%, transparent), 0 26px 42px -22px color-mix(in oklch, var(--foreground) 27%, transparent), inset 0 1px 0 var(--background);
+  --depth-ink-shadow: 0 2px 0 color-mix(in oklch, var(--background) 70%, transparent), 0 8px 22px color-mix(in oklch, var(--foreground) 9%, transparent);
+}
+
+.cellz-editorial-home .shortcut-item,
+.cellz-editorial-home .brand-discovery-item,
+.cellz-editorial-home .popular-device,
+.cellz-editorial-home .step-item,
+.editorial-benefit-card,
+.public-editorial-page .brand-options button,
+.public-editorial-page .model-option,
+.selected-device-panel,
+.valuation-summary,
+.staff-panel,
+.staff-metrics > *,
+.staff-login-card {
+  background: var(--depth-surface);
+  box-shadow: var(--depth-shadow);
+  border-color: var(--depth-edge);
+}
+
+.public-editorial-page .model-option.choice-selected,
+.public-editorial-page .brand-options button.choice-selected,
+.selected-device-panel {
+  border-color: color-mix(in oklch, var(--primary) 42%, var(--border));
+}
+.public-editorial-page .model-option.choice-selected,
+.public-editorial-page .brand-options button.choice-selected {
+  background: var(--accent);
+}
+.assessment-choice-grid .assessment-choice-card {
+  box-shadow: var(--depth-shadow);
+}
+.assessment-choice-grid .assessment-choice-card.choice-selected {
+  box-shadow: inset 0 0 0 1px var(--primary), var(--depth-shadow);
+}
+.cellz-editorial-home .shortcut-photo,
+.cellz-editorial-home .popular-device .device-photo,
+.public-editorial-page .model-option .device-photo {
+  filter: drop-shadow(0 10px 7px color-mix(in oklch, var(--foreground) 12%, transparent));
+}
+.scenic-phone-composition { perspective: 1100px; }
+.scenic-phone {
+  box-shadow: 9px 12px 0 -7px var(--phone-edge), 0 38px 58px -15px var(--scenic-shadow), inset 0 0 0 1px var(--phone-highlight);
+}
+.scenic-search-hero h1 { text-shadow: var(--depth-ink-shadow); }
+.scenic-phone-composition::after {
+  content: "";
+  position: absolute;
+  width: 210px;
+  height: 28px;
+  bottom: -24px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, var(--scenic-shadow), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+.editorial-marquee-lane > span,
+.editorial-end-word { text-shadow: var(--depth-ink-shadow); }
+.editorial-benefit-card > div:first-child {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 30px;
+  border-radius: 18px;
+  color: var(--primary);
+  background: linear-gradient(145deg, var(--background), var(--accent));
+  box-shadow: var(--depth-shadow);
+}
+.editorial-final-cta {
+  background: linear-gradient(155deg, var(--background), var(--editorial-stage));
+  box-shadow: var(--depth-shadow);
+}
+.main-header.editorial-header.header-scrolled,
+.staff-header { box-shadow: var(--depth-shadow); }
+.footer-smp { border-top: 1px solid var(--depth-edge); box-shadow: inset 0 1px 0 var(--background); }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cellz-editorial-home .shortcut-item,
+  .cellz-editorial-home .brand-discovery-item,
+  .cellz-editorial-home .popular-device,
+  .editorial-benefit-card,
+  .public-editorial-page .model-option {
+    transition: translate 0.3s ease, rotate 0.3s ease;
+  }
+  .cellz-editorial-home .shortcut-item:hover,
+  .cellz-editorial-home .brand-discovery-item:hover,
+  .cellz-editorial-home .popular-device:hover,
+  .editorial-benefit-card:hover,
+  .public-editorial-page .model-option:hover {
+    translate: 0 -4px;
+    rotate: x 2deg;
+    box-shadow: var(--depth-shadow-lifted);
+  }
+}
+@media (max-width: 800px) {
+  :root { --depth-shadow: 0 2px 2px color-mix(in oklch, var(--foreground) 4%, transparent), 0 10px 20px -14px color-mix(in oklch, var(--foreground) 22%, transparent), inset 0 1px 0 var(--background); }
+  .scenic-phone-composition { perspective: 1400px; }
+  .scenic-phone-composition::after { width: 160px; height: 20px; bottom: -18px; }
+  .editorial-benefit-card > div:first-child { width: 48px; height: 48px; border-radius: 14px; margin-bottom: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scenic-phone-composition { perspective: none; }
+}
+
 /* ---- CellZ refined type: editorial headlines, softer mobile ink ----
    Public headlines use the reference serif at a readable weight, and the heavy
    mobile-first sans weights are eased so black type never looks harsh. */

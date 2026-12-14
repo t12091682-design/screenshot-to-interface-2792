@@ -68,6 +68,7 @@ use the editor.
 - Keep scenic search above decorative layers; use one optimized CDN nature loop with a poster, visible pause control and visibility-aware playback, and a scroll-driven CellZ phone wordmark instead of a second video to limit mobile decoding.
 
 - Scope Playfair Display to public editorial headlines and oversized selling phrases; retain shared sans typography for controls and staff screens so the reference font never reduces operational readability.
+- Use shared CSS depth tokens for raised public cards and static staff surfaces; keep perspective motion transform-only, desktop interactions pointer-gated and reduced-motion safe so forms stay steady and mobile rendering stays light.
 
 - Cloudflare self-hosting: root wrangler.jsonc serves the nitro build in .output/ (the folder Cloudflare CI produces; local builds use dist/); build with `bun run build:cloudflare`, which copies downloaded pictures from cloudflare-assets/ (refresh via scripts/download-cloudflare-assets.py) and redirects any missing picture to the Lovable site.
 - Cloudflare split hosting: src/server.ts forwards /_serverFn calls and redirects /staff pages to LOVABLE_ORIGIN (wrangler.jsonc vars) because privileged keys exist only on the Lovable site; unset on Lovable so it is a no-op there.

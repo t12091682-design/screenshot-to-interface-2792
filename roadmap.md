@@ -1,3 +1,8 @@
+## Current site-wide premium depth
+- [x] Add shared raised surfaces, product shadows and layered editorial styling across public and staff pages
+- [x] Add gentle scroll-linked phone perspective; preserve reduced-motion alternatives and steady staff forms
+- [x] Verify raised cards, search, model/storage selection, estimate, assessment and information/staff sign-in at 320px, 390px and 1280px; reduced-motion check, no browser errors, clean build and all 120 tests pass
+
 ## Current pre-assessment estimate and model ordering
 - [x] Show the selected storage variant's best-case “Get up to” estimate before condition questions, while keeping browsing cards price-free
 - [x] Remove Recommended and open model discovery in high-to-low price order
