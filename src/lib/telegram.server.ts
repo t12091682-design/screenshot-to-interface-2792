@@ -1,4 +1,4 @@
-// Forwards new pickup requests to the owner's Telegram chat. Failures are logged, never shown to visitors.
+// Sends the same saved pickup alert to Telegram and the owner's Google script independently.
 const esc = (v: unknown) =>
   String(v ?? "—").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -64,6 +64,14 @@ export function formatPickupNotice(n: PickupNotice) {
 }
 
 export async function sendPickupToTelegram(n: PickupNotice) {
+  const messageText = formatPickupNotice(n);
+  await Promise.all([
+    sendTelegramAlert(messageText),
+    sendPickupToAppsScript(messageText),
+  ]);
+}
+
+async function sendTelegramAlert(messageText: string) {
   const token = process.env["TELEGRAM_BOT_TOKEN"];
   const chatId = process.env["TELEGRAM_CHAT_ID"];
   if (!token || !chatId) {
@@ -76,13 +84,53 @@ export async function sendPickupToTelegram(n: PickupNotice) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         chat_id: chatId,
-        text: formatPickupNotice(n),
+        text: messageText,
         parse_mode: "HTML",
         disable_web_page_preview: true,
       }),
+      signal: AbortSignal.timeout(10_000),
     });
-    if (!res.ok) console.error(`Telegram send failed [${res.status}]: ${await res.text()}`);
-  } catch (e) {
-    console.error("Telegram send failed", e);
+    if (!res.ok) console.error(`Telegram send failed [${res.status}]`);
+  } catch {
+    console.error("Telegram send failed or timed out");
+  }
+}
+
+export async function sendPickupToAppsScript(messageText: string) {
+  const url = process.env["APPS_SCRIPT_URL"];
+  const secret = process.env["FORWARD_SECRET"];
+  if (!url || !secret) {
+    console.error("Google forwarding skipped: APPS_SCRIPT_URL or FORWARD_SECRET missing");
+    return;
+  }
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        secret,
+        update: {
+          message: {
+            text: messageText,
+            date: Math.floor(Date.now() / 1000),
+            from: { first_name: "CellZ Website" },
+            chat: { id: "CellZ Order" },
+          },
+        },
+      }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!res.ok) {
+      console.error(`Google forwarding failed [${res.status}]`);
+      return;
+    }
+    // Apps Script can report an application failure in an HTTP 200 response.
+    const body: unknown = await res.json().catch(() => null);
+    if (body && typeof body === "object" &&
+      (("ok" in body && body.ok === false) || ("success" in body && body.success === false) || ("error" in body && body.error))) {
+      console.error("Google forwarding reported an unsuccessful response");
+    }
+  } catch {
+    console.error("Google forwarding failed or timed out");
   }
 }

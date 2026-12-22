@@ -1,3 +1,9 @@
+## Google pickup alert forwarding
+- [x] Keep Telegram and add the identical alert to the owner's Apps Script using private settings
+- [x] Verify independent delivery and failure handling; all 129 tests pass and build is clean
+- [x] Send one labeled Google test without customer data; HTTP 200 received
+- [ ] Confirm the test reached Gmail — awaiting the owner checking the script's configured inbox (response was not JSON)
+
 ## Uploaded MOP price sheet
 - [x] Match existing phone models and storage to the uploaded MOP prices; preserve unmatched variants and adjusted calculations
 - [ ] Verify exact sheet maximums, fallback behavior, and mobile/desktop selection
