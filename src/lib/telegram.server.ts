@@ -71,7 +71,14 @@ export function formatPickupEmail(n: PickupNotice) {
     .replace(/<[^>]+>/g, "")
     .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
     .split("\n")
-    .map((line) => line.replace(/ · /g, "\n"))
+    .map((line, i) => {
+      // Mail clients in the owner's script garble emoji, so section icons become plain headings.
+      const heading = /^[\u{10000}-\u{10FFFF}]\uFE0F?\s*/u.test(line);
+      const clean = line.replace(/[\u{10000}-\u{10FFFF}]\uFE0F?\s*/gu, "");
+      if (heading) return i === 0 ? clean.toUpperCase() : `${clean.toUpperCase()}\n${"-".repeat(clean.length)}`;
+      if (i === 1) return `Reference: ${clean}`;
+      return clean.replace(/ · /g, "\n");
+    })
     .join("\n");
 }
 

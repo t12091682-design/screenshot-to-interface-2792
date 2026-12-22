@@ -38,6 +38,8 @@ describe("saved pickup alert forwarding", () => {
     } } });
     expect(fetchMock.mock.calls[1]?.[0]).toBe("https://script.google.com/test/exec");
     expect(google.update.message.text).not.toMatch(/<\/?(b|code|a)\b|&amp;|&lt;/);
+    expect(google.update.message.text).not.toMatch(/[\u{10000}-\u{10FFFF}]/u);
+    expect(google.update.message.text.startsWith("NEW CELLZ PICKUP REQUEST\nReference: CZ-TEST\n\nSELLER\n")).toBe(true);
     expect(google.update.message.text).toContain("Name: Test Seller");
     expect(google.update.message.text).toContain("Mobile: +91 0000000000");
   });
