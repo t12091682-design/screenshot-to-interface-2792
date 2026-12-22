@@ -63,11 +63,22 @@ export function formatPickupNotice(n: PickupNotice) {
   return lines.join("\n");
 }
 
+export const PICKUP_EMAIL_SUBJECT = "Cellz new lead";
+
+// Mail shows Telegram's markup as raw tags, so the same lines are sent as readable plain text.
+export function formatPickupEmail(n: PickupNotice) {
+  return formatPickupNotice(n)
+    .replace(/<[^>]+>/g, "")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
+    .split("\n")
+    .map((line) => line.replace(/ · /g, "\n"))
+    .join("\n");
+}
+
 export async function sendPickupToTelegram(n: PickupNotice) {
-  const messageText = formatPickupNotice(n);
   await Promise.all([
-    sendTelegramAlert(messageText),
-    sendPickupToAppsScript(messageText),
+    sendTelegramAlert(formatPickupNotice(n)),
+    sendPickupToAppsScript(formatPickupEmail(n)),
   ]);
 }
 
@@ -109,8 +120,10 @@ export async function sendPickupToAppsScript(messageText: string) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         secret,
+        subject: PICKUP_EMAIL_SUBJECT,
         update: {
           message: {
+            subject: PICKUP_EMAIL_SUBJECT,
             text: messageText,
             date: Math.floor(Date.now() / 1000),
             from: { first_name: "CellZ Website" },
