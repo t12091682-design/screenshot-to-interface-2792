@@ -33,6 +33,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { RemovePickupButton } from "@/components/sellmyphone/remove-pickup-button";
 import { AdminPickupDetail } from "@/components/sellmyphone/admin-pickup";
 import { StatusBadge, formatStaffDate } from "@/components/sellmyphone/staff-shared";
 import { matchesOperationsFilters, pickupIsUnassessed } from "@/lib/admin-operations";
@@ -880,9 +881,12 @@ function PickupTable({
                   </td>
                 )}
                 <td>
-                  <Button size="sm" variant="outline" onClick={() => onOpen(pickup.id)}>
-                    View details
-                  </Button>
+                  <div className="staff-row-actions">
+                    <Button size="sm" variant="outline" onClick={() => onOpen(pickup.id)}>
+                      View details
+                    </Button>
+                    <RemovePickupButton pickup={pickup} />
+                  </div>
                 </td>
               </tr>
             );

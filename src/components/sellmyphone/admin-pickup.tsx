@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { ArrowLeft, Clock3, MailWarning, Save, Trash2 } from "lucide-react";
+import { ArrowLeft, Clock3, MailWarning, Save } from "lucide-react";
 import { toast } from "sonner";
 import { money } from "@/data/devices";
-import { assignPickup, deleteFakePickup, getPickupDetail, managePaymentDispute } from "@/lib/staff.functions";
+import { assignPickup, getPickupDetail, managePaymentDispute } from "@/lib/staff.functions";
 import { canDeleteFakePickup } from "@/lib/staff-rules";
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
+import { RemovePickupButton } from "./remove-pickup-button";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -76,23 +76,7 @@ function AdminDetailLoaded({
   const [disputeNotes, setDisputeNotes] = useState(pickup.dispute_notes ?? "");
   const [busy, setBusy] = useState("");
   const savePaymentFn = useServerFn(managePaymentDispute);
-  const deleteRequestFn = useServerFn(deleteFakePickup);
   const queryClient = useQueryClient();
-  const deleteMutation = useMutation({
-    mutationFn: deleteRequestFn,
-    onSuccess: async (result) => {
-      onBack();
-      queryClient.removeQueries({ queryKey: ["admin-pickup", pickup.id] });
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["admin-dashboard"] }),
-        queryClient.invalidateQueries({ queryKey: ["vendor-dashboard"] }),
-        queryClient.invalidateQueries({ queryKey: ["vendor-pickup", pickup.id] }),
-      ]);
-      if (result.photoCleanupPending) toast.warning("Request deleted. Some private photo files still need cleanup.");
-      else toast.success("Fake request permanently deleted. Saved customer contacts are retained.");
-    },
-    onError: (error) => toast.error(error.message),
-  });
   const paymentMutation = useMutation({ mutationFn: savePaymentFn, onSuccess: async () => {
     await Promise.all([
       queryClient.invalidateQueries({ queryKey: ["admin-dashboard"] }),
@@ -398,25 +382,9 @@ function AdminDetailLoaded({
         )}
       </section>
       <section className="staff-panel">
-        <h3>Remove fake request</h3>
+        <h3>Remove lead</h3>
         <p className="staff-muted">Permanently delete this pickup and its inspection records, activity history and private photos. Saved customer contacts and other pickups are retained. This cannot be undone.</p>
-        <AlertDialog>
-          <AlertDialogTrigger asChild>
-            <Button variant="destructive" disabled={!canDeleteFakePickup(pickup, data.events) || deleteMutation.isPending}>
-              <Trash2 /> {deleteMutation.isPending ? "Deleting…" : "Delete fake request"}
-            </Button>
-          </AlertDialogTrigger>
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>Permanently delete this request?</AlertDialogTitle>
-              <AlertDialogDescription>Delete {pickup.request_reference} for {pickup.name}, including its inspection, activity history and private photos? This cannot be undone. Saved customer contacts and other pickups will not be deleted.</AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>Keep request</AlertDialogCancel>
-              <AlertDialogAction onClick={() => deleteMutation.mutate({ data: { pickupId: pickup.id } })}>Permanently delete</AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
+        <RemovePickupButton pickup={pickup} events={data.events} onRemoved={onBack} />
         {!canDeleteFakePickup(pickup, data.events) && <p className="staff-note">Completed jobs and requests with commercial terms, payment records or disputes are protected from fake-request deletion, including previously recorded payment changes.</p>}
       </section>
     </div>

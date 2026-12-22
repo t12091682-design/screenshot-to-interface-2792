@@ -1,3 +1,7 @@
+## Incoming lead removal
+- [x] Add a shared Remove lead action to Admin queues and pickup details with Yes/No confirmation
+- [x] Test Yes/No confirmation, cancellation, failure handling, protection and dashboard invalidation; all 124 tests pass and build is clean. Live signed-in deletion was not exercised.
+
 ## Current site-wide premium depth
 - [x] Add shared raised surfaces, product shadows and layered editorial styling across public and staff pages
 - [x] Add gentle scroll-linked phone perspective; preserve reduced-motion alternatives and steady staff forms
