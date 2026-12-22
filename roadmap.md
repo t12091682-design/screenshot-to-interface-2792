@@ -1,3 +1,7 @@
+## Uploaded MOP price sheet
+- [x] Match existing phone models and storage to the uploaded MOP prices; preserve unmatched variants and adjusted calculations
+- [ ] Verify exact sheet maximums, fallback behavior, and mobile/desktop selection
+
 ## Incoming lead removal
 - [x] Add a shared Remove lead action to Admin queues and pickup details with Yes/No confirmation
 - [x] Test Yes/No confirmation, cancellation, failure handling, protection and dashboard invalidation; all 124 tests pass and build is clean. Live signed-in deletion was not exercised.
